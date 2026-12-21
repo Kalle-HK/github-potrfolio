@@ -16,8 +16,8 @@ Static portfolio showcasing engineering projects across robotics, control system
 ├── about.html                                  # Profile, technical stack, and scouting leadership highlights
 ├── assets/
 │   ├── favicon.svg                             # K monogram tab favicon
-│   ├── css/style.css                           # Light/dark responsive stylesheet and lightbox viewer
-│   ├── js/main.js                              # Theme toggle, category filters, and click-to-zoom lightbox
+│   ├── css/style.css                           # Dark-mode responsive stylesheet and lightbox viewer
+│   ├── js/main.js                              # Category filters and click-to-zoom lightbox
 │   ├── docs/                                   # Downloadable technical reports (PDF)
 │   └── media/<project-slug>/                   # Project demos, plots, schematics, and screenshots
 └── projects/
