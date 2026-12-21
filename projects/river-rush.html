@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>River Rush (2D Indie Game) — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Solo-built 2D pixel-art Unity 6.3 LTS game (~48k LOC C#) with modular grid-based raft building, keel/rudder hydrodynamics, procedural river chunks, and an F1 debug CLI.">
+  <meta name="description" content="Solo-developed 2D pixel-art Unity 6.3 LTS game (48,601 LOC C#, 312 files, 95 asmdefs, 227 items, 51 recipes) featuring modular raft building, keel/rudder hydrodynamics, procedural multithreaded rivers, and 75% save-file optimization.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -42,17 +42,16 @@
         </div>
         <div class="card-meta">
           <span class="badge badge--flagship">Flagship</span>
-          <span class="badge badge--gamedev">Game Development &amp; Interactive Prototypes</span>
-          <span class="badge badge--cleanup">Needs Cleanup</span>
+          <span class="badge badge--gamedev">Game Development · Systems Architecture · Solo Indie</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
         <h1>River Rush (2D Indie Game)</h1>
         <p class="project-subtitle">
-          Solo-built 2D pixel-art Unity 6.3 LTS game with modular grid-based raft building, keel/rudder hydrodynamics, procedural river chunks, multi-town delivery contracts, custom pixel font rendering, an F1 debug CLI, and 4× save-file optimization.
+          <em>"Navigate the current, conquer the rapids, and connect the world — one delivery at a time."</em> Solo-developed 2D pixel-art postal delivery, town-restoration, and modular raft-building game in Unity 6.3 LTS targeting a commercial Steam release (Late Alpha: 93% core systems complete across 48,601 LOC C#).
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Personal</span>
-          <span><strong>Priority:</strong> Flagship (V1)</span>
-          <span><strong>Engine:</strong> Unity 6.3 LTS · C#</span>
+          <span><strong>Span:</strong> ~18 months (~536 tracked days since mid-2025)</span>
+          <span><strong>Engine:</strong> Unity 6.3 LTS · C# · Burst/Jobs · Addressables · URP 2D</span>
           <span><strong>Origin R&amp;D:</strong> <a href="./unity-systems-prototypes.html#mergetest">MergeTest Prototype →</a></span>
         </div>
       </div>
@@ -61,83 +60,177 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Hydrodynamics, Town Loop &amp; Custom UI</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/river-rush.gif" data-asset-alt="River Rush gameplay GIF">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/river-rush.gif</div>
-              <div class="thumb-placeholder-note">Planned media: 2–3 crisp gameplay GIFs (raft hydrodynamics, modular grid building, F1 debug CLI) &amp; physics/architecture diagrams.</div>
-            </div>
+          <div class="visual-hook-stage visual-hook-stage--media">
+            <video controls muted loop playsinline poster="../assets/media/river-rush/cover-river-rapids.jpg">
+              <source src="../assets/media/river-rush/river-rapids-hydrodynamics-cut.mp4" type="video/mp4">
+              <img src="../assets/media/river-rush/river-rush-rapids-preview.gif" alt="River Rush modular raft navigating procedural rapids">
+            </video>
           </div>
           <div class="visual-hook-caption">
-            <span>Drop <code>river-rush.gif</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Unity Version Control / Git</span>
+            <span><strong>Drive Phase — River Hydrodynamics (20 s cut):</strong> Steering a custom modular raft through spline-based river currents, wakes, and river islands.</span>
+            <span>Looping GIF preview generated for home card.</span>
           </div>
+        </div>
+
+        <div class="media-gallery">
+          <figure class="media-card">
+            <video controls muted loop playsinline>
+              <source src="../assets/media/river-rush/town-foraging-inventory-cut.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Town Phase &amp; Tabbed Inventory (18 s):</strong> Clearing overgrown post-office grounds, chopping trees, and managing wooden/parchment UI tabs.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls muted loop playsinline>
+              <source src="../assets/media/river-rush/downstream-town-dialogue-cut.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Downstream Town Arrival &amp; Dialogue (18 s):</strong> Docking at Town B, Hiker NPC cutscene, and custom 16×16 animated pixel font.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls muted loop playsinline>
+              <source src="../assets/media/river-rush/character-customization-cut.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>8-Layer Character Customization (20 s):</strong> Mix-and-match modular appearance layers with persistent directional/action animations.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls muted loop playsinline>
+              <source src="../assets/media/river-rush/weather-rapids-exploration-cut.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Dusk Weather, Rapids &amp; Shoreline Foraging (18 s):</strong> Dynamic atmospheric lighting, island channels, and river swimming.</figcaption>
+          </figure>
         </div>
       </section>
 
       <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Core Gameplay Loop</h2>
         <div class="panel">
           <p>
-            Build a responsive, systems-heavy 2D indie game solo from scratch where arbitrary player-constructed rafts interact believably with flowing procedural rivers while keeping architecture modular, debuggable, and performant.
-            The goal was to scale an early raft-merging R&amp;D concept into a full multi-town delivery and crafting loop backed by clean assembly boundaries and internal developer tooling.
+            You arrive in a quiet riverside town to find its post office abandoned and overgrown. Your goal is to restore the post office, connect with scheduled AI townspeople, gather and smelt materials, build custom modular boats tile-by-tile, and pilot them down procedurally generated rivers to deliver mail across interconnected settlements.
+          </p>
+          <p>
+            Rather than managing a static base on dry land, your raft is a physics-driven vessel where every hull tile, bow plate, rudder, anchor, and storage chest alters mass, center of mass, balance, and handling in flowing water — structured around a seamless <strong>Town Phase → Shipyard Build Phase → Drive Phase ("River Rush")</strong> loop.
           </p>
         </div>
       </section>
 
-      <!-- 3. System & Trade-offs -->
+      <!-- 3. Systems Architecture & Trade-offs -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> Systems Architecture, Custom Physics &amp; Engineering Highlights</h2>
         <div class="panel">
           <ul class="tag-list">
-            <li class="tag">C#</li>
+            <li class="tag">C# (48,601 LOC)</li>
             <li class="tag">Unity 6.3 LTS</li>
+            <li class="tag">95 .asmdef Modules</li>
             <li class="tag">Burst / Jobs</li>
-            <li class="tag">Custom 2D Physics</li>
-            <li class="tag">CLI Tooling</li>
-            <li class="tag">Serialization Optimization</li>
-            <li class="tag">Pixel Art</li>
+            <li class="tag">Addressables</li>
+            <li class="tag">Custom 2D Hydrodynamics</li>
+            <li class="tag">URP 2D Lighting &amp; Shader Graph</li>
+            <li class="tag">Newtonsoft.Json Save Opt.</li>
+            <li class="tag">Aseprite &amp; MuseScore</li>
           </ul>
-          <p>
-            <em>Detailed architecture &amp; trade-offs content coming soon.</em> Planned deep-dive topics:
-          </p>
+
           <ul class="bullet-list">
-            <li><strong>Modular Architecture:</strong> Splitting ~48,000 LOC across 295 code files and 93 Unity Assembly Definitions (<code>.asmdef</code>) to enforce clean boundaries and keep compile times fast.</li>
-            <li><strong>Hydrodynamics &amp; Grid Rafts:</strong> Custom keel/rudder force model interacting with procedural river chunk currents via Burst/Jobs.</li>
-            <li><strong>Internal Tooling &amp; Save Optimization:</strong> Custom pixel font renderer, runtime F1 debug CLI for rapid testing, and binary/structured serialization cutting save payloads from 1,200 KB down to 300 KB.</li>
+            <li><strong>Modular Architecture (95 <code>.asmdef</code> Assemblies):</strong> Single-entry-point bootstrap isolating nearly every subsystem into compiled DLL assemblies — cutting early editor reload times from ~25 s down to ~5 s and keeping full builds at 23–40 s even at 48,600+ LOC.</li>
+            <li><strong>Bespoke 2D Boat Hydrodynamics:</strong> Relative velocity between vessel and spline-centered river currents (eliminating "ice-cube" drift), directional keel drag anchored by helm orientation, rotatable-keel rudders computing angle-of-attack lift &amp; lever-arm torque around a dynamic Center of Mass (using <code>GetPointVelocity</code>), 4-tier paddles with right-click braking, and mid-river anchors.</li>
+            <li><strong>Grid-Based Raft Construction &amp; Blueprint Persistence:</strong> Multi-tile pickup/rotation with valid/invalid visual previews, expandable Boat Build Area Permits, custom Shader Graph tile-damage overlays, and an in-world Boat Save/Load Block verifying owned materials and refunding stripped parts.</li>
+            <li><strong>Multithreaded Chunk Rivers &amp; Addressables:</strong> Background-threaded procedural river chunks (Burst/Jobs) linking towns (Main Town, Town B, Sawmill Town D) with floating debris hazards, spyglass scouting, interactive river maps, and Addressable on-demand asset loading.</li>
+            <li><strong>Deep Economy, AI &amp; World Simulation:</strong> 227 ScriptableObject items with automatic persistent IDs, 51 recipes (Furnace smelting, 10-color Dye Presser, drawable Stamp Printer), 10-tier dynamic contracts, A* scheduled villager AI, dynamic rain/lightning with indoor masking, and weather-aware wildlife.</li>
+            <li><strong>Steam Cloud Save Optimization &amp; Dev Tooling:</strong> Refactored ~50 scripts from <code>Vector3</code> to <code>Vector2</code> and compressed JSON persistence to cut save files by <strong>75% (1,200 KB → 300 KB)</strong>; built an F1/Escape in-game CLI (<code>TP</code>, <code>AddItem</code>, <code>SaveGame</code>, <code>EndDay</code>) and custom Unity Editor icon/ID tools.</li>
           </ul>
-          <div class="callout" style="margin-top: 1rem;">
-            <strong>Early R&amp;D / Origins:</strong> River Rush evolved from an earlier raft-splitting and auto-merging prototype. See <a href="./unity-systems-prototypes.html#mergetest">MergeTest inside Unity Systems &amp; Prototypes →</a>
+
+          <h3 class="sub-heading">Shipyard Construction, UI &amp; World Inspector Captures</h3>
+          <div class="media-gallery">
+            <figure class="media-card">
+              <img src="../assets/media/river-rush/raft-building-valid.png" alt="Valid modular raft tile placement preview">
+              <figcaption>Shipyard Build Phase: green valid placement preview on the modular raft grid.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/river-rush/raft-building-invalid.png" alt="Invalid raft tile placement highlight">
+              <figcaption>Obstacle/edge placement validation preventing invalid tile overlaps.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/river-rush/raft-rotatable-bow.png" alt="Modular raft with rotated bow tiles and controls">
+              <figcaption>Multi-tile rotatable bow plates and functional components mounted on the hull.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/river-rush/shop-ui.png" alt="River Rush shop UI">
+              <figcaption>Town shop UI for purchasing hull tiles, tools, and expandable permits.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/river-rush/inventory-ui.png" alt="River Rush inventory UI">
+              <figcaption>Wooden-and-parchment inventory interface supporting stack splitting and drag-and-drop.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/river-rush/inspector-river-overview.png" alt="Procedural river channel overview in Unity Inspector">
+              <figcaption>Full first procedural river layout with multi-channel islands in Unity Inspector.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/river-rush/inspector-main-town.png" alt="Main town layout in Unity Inspector">
+              <figcaption>Main Town layout showing road networks, buildings, and surrounding riverbanks.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/river-rush/inspector-docked-town.png" alt="Downstream town dock overview in Inspector">
+              <figcaption>Downstream settlement dock arrival zone viewed in Unity Inspector.</figcaption>
+            </figure>
+          </div>
+
+          <div class="callout" style="margin-top: 1.25rem;">
+            <strong>Early R&amp;D / Origins:</strong> River Rush evolved from an earlier raft-splitting and auto-merging proof of concept. See <a href="./unity-systems-prototypes.html#mergetest">MergeTest inside Unity Systems &amp; Prototypes →</a>
           </div>
         </div>
       </section>
 
-      <!-- 4. Concrete Outcomes -->
+      <!-- 4. Quantitative Telemetry -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <h2 class="template-block-heading"><span class="step-num">4</span> Engineering Telemetry (59 Tracked Logs Across 536 Days)</h2>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-card-value">~48,000</div>
-            <div class="metric-card-label">Lines of C# across 295 files</div>
+            <div class="metric-card-value">48,601</div>
+            <div class="metric-card-label">Lines of C# across 312 code files</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">93</div>
-            <div class="metric-card-label">Assembly definitions (.asmdef)</div>
+            <div class="metric-card-value">95 / 5,860</div>
+            <div class="metric-card-label">.asmdef assemblies / total project files</div>
           </div>
           <div class="metric-card">
             <div class="metric-card-value">1,200 → 300 KB</div>
-            <div class="metric-card-label">Save-file size optimization (4×)</div>
+            <div class="metric-card-label">Save-file size cut by 75% (Steam Cloud)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">170+ / 5,750</div>
-            <div class="metric-card-label">Commits / project assets</div>
+            <div class="metric-card-value">227 / 51</div>
+            <div class="metric-card-label">ScriptableObject items / crafting recipes</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">60+ / 40+</div>
-            <div class="metric-card-label">Items / crafting recipes</div>
+            <div class="metric-card-value">93% Systems</div>
+            <div class="metric-card-label">Late Alpha · 172+ commits · 23–40 s builds</div>
           </div>
+        </div>
+
+        <div class="data-table-wrap" style="margin-top: 1.25rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Milestone Date</th>
+                <th>C# LOC</th>
+                <th>Code Files</th>
+                <th>.asmdef</th>
+                <th>Commits</th>
+                <th>Features %</th>
+                <th>Build Size / Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Jul 2025</td><td>3,518</td><td>30</td><td>—</td><td>12</td><td>12%</td><td>—</td></tr>
+              <tr><td>Oct 2025</td><td>10,637</td><td>70</td><td>—</td><td>44</td><td>25%</td><td>Editor reload 25 s → ~5 s</td></tr>
+              <tr><td>Jan 2026</td><td>15,382</td><td>115</td><td>—</td><td>66</td><td>50%</td><td>—</td></tr>
+              <tr><td>Jun 2026</td><td>24,195</td><td>161</td><td>60</td><td>88</td><td>75%</td><td>180 MB / 37 s</td></tr>
+              <tr><td>Aug 2026</td><td>35,094</td><td>223</td><td>89</td><td>128</td><td>75%*</td><td>187 MB / 31 s</td></tr>
+              <tr><td>Oct 2026</td><td>38,997</td><td>239</td><td>90</td><td>147</td><td>90%</td><td>201 MB / 39 s</td></tr>
+              <tr><td>Dec 2026</td><td><strong>48,601</strong></td><td><strong>312</strong></td><td><strong>95</strong></td><td><strong>172+</strong></td><td><strong>93%</strong></td><td><strong>211 MB / 23–37 s</strong></td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -145,19 +238,15 @@
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">GitHub / Repo (Add URL)</span>
-          <span class="btn btn--disabled">Playable Build / Trailer (Add URL)</span>
+          <span class="btn btn--disabled">Steam Page / Gameplay Trailer (Coming Soon)</span>
+          <span class="btn btn--disabled">Full Uncut Day 1 &amp; Day 2 Runs on YouTube/Drive (Add URL)</span>
           <a class="btn btn--secondary" href="./unity-systems-prototypes.html#mergetest">Early R&amp;D: MergeTest →</a>
         </div>
       </section>
 
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Record 2–3 crisp GIFs (raft hydrodynamics, modular building, F1 CLI), add physics/architecture diagrams, and attach playable build or trailer link.
-      </div>
-
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./index.html">← All Projects</a>
-        <a class="btn btn--secondary" href="./llm-soft-plc-robotic-arm.html">Next: LLM-Driven Soft-PLC Robotic Arm →</a>
+        <a class="btn btn--secondary" href="./llm-soft-plc-robotic-arm.html">Next: Pick-and-Place IEC 61499 →</a>
       </nav>
     </div>
   </main>

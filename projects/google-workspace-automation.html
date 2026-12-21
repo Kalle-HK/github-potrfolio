@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Google Workspace Automation — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Production Google Apps Script pipelines built for Toimen Pojat: automated Drive-to-Website newsletter sync and Calendar-triggered meeting agenda generation.">
+  <meta name="description" content="Three production Google Apps Script automation pipelines built for the Toimen Pojat scout troop: Newsletter-to-Website Sync, Calendar-Driven Meeting Reminder & Minutes Generator, and Event Lifecycle & Attendance Automation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -41,17 +41,17 @@
           <span>google-workspace-automation</span>
         </div>
         <div class="card-meta">
-          <span class="badge badge--bundle">Bundled Showcase · 2 Production Pipelines</span>
+          <span class="badge badge--bundle">Bundled Showcase · 3 Production Pipelines</span>
           <span class="badge badge--scouting">Scouting Technical Automations</span>
-          <span class="badge badge--draft">Draft</span>
+          <span class="badge badge--ready">Updated (2 of 3 Complete)</span>
         </div>
         <h1>Google Workspace Automation</h1>
         <p class="project-subtitle">
-          Zero-maintenance Google Apps Script automations built for the Toimen Pojat scout troop — eliminating manual newsletter publishing and automating leadership meeting agenda generation.
+          Zero-infrastructure serverless Google Apps Script automations running in production for the Toimen Pojat scout troop — automating weekly newsletter web syncing, governance meeting prep &amp; minutes provisioning, and year-round event lifecycle &amp; attendance tracking across 40+ annual events.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Scouting Production Ops</span>
-          <span><strong>Jump to:</strong> <a href="#scout-newsletter-sync">Newsletter-to-Website Sync</a> · <a href="#automated-meeting-agendas">Meeting Agenda Generator</a></span>
+          <span><strong>Type:</strong> Scouting Production Ops (2024 – Present)</span>
+          <span><strong>Jump to:</strong> <a href="#scout-newsletter-sync">1. Newsletter Sync</a> · <a href="#automated-meeting-agendas">2. Meeting Reminder</a> · <a href="#event-calendar-reminders">3. Event Lifecycle Automation</a></span>
         </div>
       </div>
     </section>
@@ -63,22 +63,18 @@
           <div>
             <div class="card-meta">
               <span class="badge badge--scouting">Production Sync</span>
-              <span class="badge badge--supporting">Drive API → Web</span>
+              <span class="badge badge--draft">Needs Summary &amp; Diagram</span>
             </div>
             <h2>1. Scout Newsletter-to-Website Sync Pipeline</h2>
           </div>
         </div>
 
         <div class="visual-hook" style="margin-bottom: 1.25rem;">
-          <div class="visual-hook-stage" style="min-height: 230px;" data-asset-src="../assets/images/workspace-automation.png" data-asset-alt="Scout Newsletter-to-Website Sync Pipeline diagram">
+          <div class="visual-hook-stage" style="min-height: 200px;" data-asset-src="../assets/media/google-workspace-automation/newsletter-sync-diagram.png" data-asset-alt="Scout Newsletter-to-Website Sync Pipeline diagram">
             <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/workspace-automation.png</div>
-              <div class="thumb-placeholder-note">Planned media: Before/after workflow diagram showing Google Drive newsletter detection syncing to the Toimen Pojat website.</div>
+              <div class="visual-hook-path">assets/media/google-workspace-automation/newsletter-sync-diagram.png</div>
+              <div class="thumb-placeholder-note">Visual pending: Before/after workflow diagram showing Google Drive newsletter detection syncing to the Toimen Pojat website.</div>
             </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>workspace-automation.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Apps Script / GitHub</span>
           </div>
         </div>
 
@@ -92,54 +88,117 @@
           <li class="tag">Workflow Automation</li>
           <li class="tag">Web Integration</li>
         </ul>
-        <div class="links-row">
-          <span class="btn btn--disabled">Sanitized Apps Script Repo (Add URL)</span>
-          <span class="btn btn--disabled">Live Toimen Pojat Site (Add URL)</span>
-        </div>
       </article>
 
-      <!-- Pipeline 2: Automated Meeting Agendas -->
+      <!-- Pipeline 2: Meeting Reminder -->
       <article class="bundle-item" id="automated-meeting-agendas">
         <div class="bundle-item-header">
           <div>
             <div class="card-meta">
-              <span class="badge badge--scouting">Event-Driven</span>
-              <span class="badge badge--supporting">Calendar → Docs API</span>
+              <span class="badge badge--scouting">Event-Driven Governance Ops</span>
+              <span class="badge badge--ready">Updated</span>
             </div>
-            <h2>2. Automated Meeting Agenda Generator (JH x/2026)</h2>
+            <h2>2. Meeting Reminder — Calendar-Driven Meeting Prep &amp; Minutes Automation</h2>
           </div>
-        </div>
-
-        <div class="visual-hook" style="margin-bottom: 1.25rem;">
-          <div class="visual-hook-stage" style="min-height: 230px;" data-asset-src="../assets/images/agenda-automation.png" data-asset-alt="Automated Meeting Agenda Generator workflow diagram">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/agenda-automation.png</div>
-              <div class="thumb-placeholder-note">Planned media: Trigger-to-doc architecture diagram &amp; anonymized generated agenda template screenshot.</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>agenda-automation.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Apps Script</span>
-          </div>
+          <span class="stat-label">Dec 2026 – Present</span>
         </div>
 
         <p>
-          Event-driven Google Apps Script triggered by Google Calendar events that automatically generates, numbers (<code>JH x/2026</code>), and formats scout leadership meeting agendas directly in Google Drive.
+          Event-driven, serverless Google Apps Script pipeline eliminating manual administrative prep for recurring Toimen Pojat governance meetings — including monthly board meetings (<em>Järjestönhallitus, JH</em>) and biannual general assemblies (<em>Kansalaiskokous</em>). Driven by a lightweight Google Sheets rulebook (<code>Automatisoidut Muistutukset</code>), it scans a 10-day Google Calendar lookahead daily to provision Drive folders, clone &amp; populate official minutes templates, and send formatted HTML reminder emails with direct links.
         </p>
-        <div class="card-metric">Calendar-triggered automated document generation for leadership meetings</div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Components</th>
+                <th>Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Configuration &amp; Rules</strong></td>
+                <td><code>CONFIG</code> JSON + Sheets (<code>Automatisoidut Muistutukset</code>)</td>
+                <td>Maps title keywords (<code>JH</code>, <code>Kansalaisten</code>) to Drive roots and step-by-step checklists (<code>Ohjeet 1–10</code>) without editing JavaScript.</td>
+              </tr>
+              <tr>
+                <td><strong>Orchestration &amp; State</strong></td>
+                <td>Daily trigger, <code>CalendarApp</code>, regex parser, <code>LockService</code>, <code>PropertiesService</code></td>
+                <td>Parses meeting codes (<code>JH x/26</code>, <code>JH x/27</code>), prevents concurrent race conditions, and stores composite keys (<code>eventId + startTime</code>) for strict idempotency.</td>
+              </tr>
+              <tr>
+                <td><strong>Provisioning &amp; Email</strong></td>
+                <td><code>DriveApp</code>, <code>DocumentApp</code>, <code>Utilities.formatDate</code>, <code>MailApp</code></td>
+                <td>Creates annual/numbered meeting folders, clones yearly templates (<code>JH x/27 POHJA</code>), updates body/header/footer placeholders independently while preserving layout/signature tables, and dispatches HTML emails.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-metric">5 native Workspace APIs · Composite-key idempotency + LockService · Timezone-safe Finnish date formatting</div>
         <ul class="tag-list">
           <li class="tag">Google Apps Script</li>
-          <li class="tag">Google Calendar API</li>
-          <li class="tag">Google Docs API</li>
-          <li class="tag">Event-Driven Automation</li>
+          <li class="tag">CalendarApp / DriveApp / DocumentApp</li>
+          <li class="tag">SpreadsheetApp / MailApp</li>
+          <li class="tag">PropertiesService &amp; LockService</li>
+          <li class="tag">Regex &amp; HTML Templating</li>
         </ul>
-        <div class="links-row">
-          <span class="btn btn--disabled">Sanitized Apps Script Repo (Add URL)</span>
+      </article>
+
+      <!-- Pipeline 3: Tapahtuma Kalenteri Automaatti Muistutukset (NEW) -->
+      <article class="bundle-item" id="event-calendar-reminders">
+        <div class="bundle-item-header">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge--scouting">2-Phase Event Lifecycle</span>
+              <span class="badge badge--ready">NEW · Production Since Feb 2024</span>
+            </div>
+            <h2>3. Tapahtuma Kalenteri Automaatti Muistutukset — Event Lifecycle &amp; Attendance Automation</h2>
+          </div>
+          <span class="stat-label">Feb 2024 – Present (v2 May 2026)</span>
         </div>
+
+        <p>
+          Container-bound Google Apps Script embedded directly inside the Toimen Pojat master event register (<code>Tapahtuma kalenteri 202x</code>) managing the before-and-after communication lifecycle for <strong>40+ annual scout troop events</strong> (weekend hikes, overnight camps, skills competitions, and assemblies). Running every Tuesday evening (~17:59 EET/EEST), it resolves pre-event planning slippage and missing post-event attendance records required for the troop's annual report (<em>toimintakertomus</em>) and municipal youth-activity grants.
+        </p>
+
+        <ul class="bullet-list">
+          <li><strong>Phase 1 — Pre-Event Readiness (~30 Days Out):</strong> When an event enters the ~1-month lookahead window and <code>Muistutus Lähetetty</code> is blank, dispatches a personalized countdown and 3-point operational readiness checklist (registration opened, WhatsApp promotion, program framework) to 1–4 co-organizers extracted from the <code>Järjestäjä</code> field, then marks an auditable <code>x</code> flag in the mirror control tab (<code>Kalan automaatti viestit 2026/2027</code>).</li>
+          <li><strong>Phase 2 — Post-Event Attendance Check:</strong> On the Tuesday after an event concludes, if participant counts (Cub Scouts, Scouts, Leaders, Total) are still unrecorded and <code>Tapahtuman jälkeinen tarkistus</code> is empty, sends a nudge with a direct <code>#gid=...</code> spreadsheet deep link so organizers log attendance while fresh.</li>
+          <li><strong>Defensive Data Engineering:</strong> Formula helper columns normalize freeform Finnish single-day, same-month (<code>18.-20.9.2026</code>), and cross-month (<code>31.10.-1.11.2026</code>) date spans; resilient multi-recipient parsing fans out to all valid emails while safely skipping external organizations; fixed an EDT timezone off-by-one bug during the May 2026 v2 rollout.</li>
+        </ul>
+
+        <div class="metrics-grid" style="margin: 1rem 0;">
+          <div class="metric-card">
+            <div class="metric-card-value">40+ / yr</div>
+            <div class="metric-card-label">Annual troop events managed (2024–2027 tabs)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">30+ Emails</div>
+            <div class="metric-card-label">Automated lifecycle runs (May–Dec 2026)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">20+ Events</div>
+            <div class="metric-card-label">Covered reliably on Tuesday schedule</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">~3 Years</div>
+            <div class="metric-card-label">Continuous serverless production runtime</div>
+          </div>
+        </div>
+
+        <ul class="tag-list">
+          <li class="tag">Container-Bound Apps Script</li>
+          <li class="tag">SpreadsheetApp &amp; MailApp</li>
+          <li class="tag">Weekly Time Triggers</li>
+          <li class="tag">Date Normalization</li>
+          <li class="tag">Auditable Sheet State Flags</li>
+        </ul>
       </article>
 
       <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Sanitize Google Drive/Calendar IDs before publishing scripts; add before/after and trigger-to-doc diagrams plus live troop website link.
+        <strong>Remaining Visuals:</strong> Add clean trigger-to-action diagrams or anonymized screenshots for Pipelines 1–3, plus sanitized script repo links and live Toimen Pojat site URL when ready.
       </div>
 
       <nav class="page-nav" aria-label="Project navigation">

@@ -43,7 +43,7 @@
         <div class="card-meta">
           <span class="badge badge--flagship">Flagship / Supporting</span>
           <span class="badge badge--software">Software, Web &amp; Database Engineering</span>
-          <span class="badge badge--cleanup">Needs Cleanup</span>
+          <span class="badge badge--cleanup">Needs Cleanup &amp; Live UI Shots</span>
         </div>
         <h1>Full-Stack Course &amp; Q&amp;A Web App</h1>
         <p class="project-subtitle">
@@ -60,18 +60,20 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
-        <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/webapp-architecture.png" data-asset-alt="Full-Stack Course and Q&A Web App architecture and UI">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/webapp-architecture.png</div>
-              <div class="thumb-placeholder-note">Planned media: 5-container Docker architecture diagram + 2–3 UI screenshots (courses list, nested Q&amp;A thread with upvotes, auth view).</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>webapp-architecture.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: <code>Web-software-development/overarching-Project</code></span>
-          </div>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Layered Full-Stack Project Structure</h2>
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/fullstack-course-qa-webapp/sveltekit-routes-structure.png" alt="SvelteKit nested routes for auth, courses, and course questions">
+            <figcaption><strong>Client Routes (SvelteKit 2):</strong> Nested dynamic pages under <code>/courses/[id]/questions/[qid]</code> and <code>/auth/*</code>.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/fullstack-course-qa-webapp/migrations-docker-structure.png" alt="Flyway V1-V4 SQL migrations, Dockerfiles, and Playwright E2E setup">
+            <figcaption><strong>Migrations &amp; DevOps:</strong> Versioned Flyway SQL migrations (<code>V1</code>–<code>V4</code>), Dockerfiles, Tailwind/Vite config, and Playwright E2E runner.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/fullstack-course-qa-webapp/deno-server-structure.png" alt="Deno Hono backend controller and repository layers">
+            <figcaption><strong>Server Layer (Deno + Hono):</strong> Dedicated controllers, repositories, Zod validators, and Docker Compose orchestration.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -80,8 +82,10 @@
         <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
         <div class="panel">
           <p>
-            Architect and containerize a full-stack academic Q&amp;A platform where users browse courses, post and upvote nested questions, and authenticate to contribute and vote on answers.
-            The design prioritizes strict layering (controllers, Zod validators, parameterized SQL repositories), reproducible schema evolution via Flyway, and one-command multi-container orchestration.
+            Architect and containerize a full-stack academic Q&amp;A platform where users browse courses, create nested pages and question sub-pages, upvote questions/answers, and register/log in with accounts stored securely in a relational database.
+          </p>
+          <p>
+            The design prioritizes strict layering (controllers, Zod validators, parameterized SQL repositories), reproducible schema evolution via Flyway, and one-command multi-container orchestration via Docker Compose.
           </p>
         </div>
       </section>
@@ -138,21 +142,16 @@
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
           <span class="btn btn--disabled">Cleaned GitHub Repo (Add URL)</span>
-          <span class="btn btn--disabled">Docker Setup / Demo (Add URL)</span>
+          <span class="btn btn--disabled">Live UI Screenshots / Demo (Add URL)</span>
         </div>
       </section>
 
       <div class="callout callout--pending">
-        <strong>Pre-Launch Hygiene (Verified in Workspace):</strong>
-        <ul class="bullet-list" style="margin-top: 0.45rem;">
-          <li>Delete scratch files &amp; zip backups before publishing: <code>server/a</code>, <code>server/aa</code>, <code>server/aasas</code>, <code>server/app*.zip</code>, <code>database-migrations/V1__todos.zip</code>, <code>client/src.zip</code>, and the 21 <code>client/src/hooks.server (*.zip)</code> archives.</li>
-          <li>Move hardcoded <code>JWT_SECRET</code> into environment config (<code>Deno.env.get(...)</code>) and replace the walking-skeleton <code>e2e-tests/tests/example.spec.js</code> with real course/Q&amp;A/auth Playwright assertions.</li>
-          <li>Add a quick-start <code>README.md</code> and capture 2–3 UI screenshots.</li>
-        </ul>
+        <strong>Pre-Launch Hygiene Remaining:</strong> Strip scratch files/zip backups (<code>a</code>, <code>aa</code>, <code>aasas</code>, <code>*.zip</code>) before publishing the repo, move hardcoded <code>JWT_SECRET</code> to environment config, expand Playwright tests, and optionally capture live browser UI screenshots.
       </div>
 
       <nav class="page-nav" aria-label="Project navigation">
-        <a class="btn btn--secondary" href="./job-search-automation-pipeline.html">← Previous: Job-Search Pipeline</a>
+        <a class="btn btn--secondary" href="./job-search-automation-pipeline.html">← Previous: Job Scout</a>
         <a class="btn btn--secondary" href="./bsc-thesis-object-search.html">Next: B.Sc. Thesis →</a>
       </nav>
     </div>

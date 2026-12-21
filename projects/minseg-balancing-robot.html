@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MinSeg Self-Balancing Robot (LQR) — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="LQR state-feedback controller designed and tuned in MATLAB/Simulink for a physical self-balancing robot, bridging sim-to-real discrepancies.">
+  <title>Self-Balancing Robot (MinSeg) — Digital &amp; Optimal Control — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Model-based digital and optimal control (Pole Placement, Luenberger Observer, Discrete-Time LQR + custom embedded Kalman Filter) deployed at 70 Hz on an Arduino Mega 2560 MinSeg balancing robot.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -42,17 +42,16 @@
         </div>
         <div class="card-meta">
           <span class="badge badge--flagship">Flagship</span>
-          <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
-          <span class="badge badge--draft">Draft</span>
+          <span class="badge badge--robotics">Control Systems · State Estimation · Embedded Robotics</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
-        <h1>MinSeg Self-Balancing Robot (LQR)</h1>
+        <h1>Self-Balancing Robot (MinSeg) — Digital &amp; Optimal Control</h1>
         <p class="project-subtitle">
-          Designed and tuned an LQR state-feedback controller in MATLAB/Simulink for a physical balancing robot, analyzing and bridging sim-to-real discrepancies.
+          Model-based digital control and state-estimation architectures — progressing from discrete-time pole placement and a full-order Luenberger observer to discrete-time LQR paired with a custom embedded Kalman Filter (LQE) — deployed at 70 Hz onto a physical Arduino Mega 2560 balancing robot for 38–45+ second untethered runs.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Course</span>
-          <span><strong>Priority:</strong> Flagship (V1)</span>
-          <span><strong>Tools:</strong> MATLAB · Simulink · Physical Hardware</span>
+          <span><strong>Context:</strong> Aalto University — ELEC-E8101 Digital &amp; Optimal Control (Nov–Dec 2026)</span>
+          <span><strong>Hardware:</strong> MinSeg · Arduino Mega 2560 · MPU IMU · Dual DC Encoders</span>
         </div>
       </div>
     </section>
@@ -60,52 +59,123 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
-        <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/minseg-lqr.png" data-asset-alt="MinSeg LQR response plots">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/minseg-lqr.png</div>
-              <div class="thumb-placeholder-note">Planned media: Key LQR state response plots (simulated vs. hardware) &amp; short physical balancing clip.</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>minseg-lqr.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: MATLAB/Simulink files &amp; course report (Drive)</span>
-          </div>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Untethered Physical Hardware Demonstrations</h2>
+        <div class="media-gallery">
+          <figure class="media-card">
+            <video controls muted loop playsinline poster="../assets/media/minseg-balancing-robot/cover-minseg-balancing.jpg">
+              <source src="../assets/media/minseg-balancing-robot/minseg-full-observer-cut.mp4" type="video/mp4">
+              <img src="../assets/media/minseg-balancing-robot/minseg-full-observer-preview.gif" alt="MinSeg full-order Luenberger observer balancing demo">
+            </video>
+            <figcaption><strong>Full-Order Luenberger Observer + Pole Placement</strong> (20 s clip from 45+ s untethered run at 70 Hz with complementary filter <code>K_obs = 0.5</code>).</figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls muted loop playsinline>
+              <source src="../assets/media/minseg-balancing-robot/minseg-lqr-kalman-cut.mp4" type="video/mp4">
+              <img src="../assets/media/minseg-balancing-robot/minseg-lqr-kalman-preview.gif" alt="MinSeg discrete LQR and custom Kalman filter balancing demo">
+            </video>
+            <figcaption><strong>Discrete-Time LQR + Custom Embedded Kalman Filter (LQE)</strong> (20 s clip from 38 s untethered run holding tilt within ~5.7° / ~0.1 rad).</figcaption>
+          </figure>
         </div>
       </section>
 
       <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
         <div class="panel">
           <p>
-            Stabilize an inherently unstable two-wheeled inverted pendulum robot (MinSeg) using optimal state-feedback control.
-            Beyond simulation, the goal was to deploy the controller onto physical hardware and diagnose the root causes of sim-to-real divergence.
+            A two-wheeled self-balancing robot behaves like an inverted pendulum on wheels: it is naturally unstable and tips over under gravity unless active torque control continuously accelerates the wheels underneath its center of mass. Bridging control theory with physical mechatronics introduces practical challenges absent from idealized models — including sensor noise, gear backlash, battery voltage sag, microcontroller loop timing limits, and actuator responsiveness.
+          </p>
+          <p>
+            Following an end-to-end Model-Based Design (MBD) workflow in MATLAB/Simulink and RASPLib, I designed, simulated, tuned, and deployed complete digital control and state-estimation architectures onto physical battery-powered hardware, mapping real-world stability boundaries and quadrupling stable untethered balance duration from ~10 s to 45+ seconds.
           </p>
         </div>
       </section>
 
       <!-- 3. System & Trade-offs -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> Control Architectures, Sampling-Rate Bounds &amp; Sim-to-Real Lessons</h2>
         <div class="panel">
           <ul class="tag-list">
-            <li class="tag">Control Theory</li>
-            <li class="tag">LQR</li>
-            <li class="tag">State-Space Modeling</li>
-            <li class="tag">MATLAB</li>
-            <li class="tag">Simulink</li>
-            <li class="tag">Hardware Testing</li>
+            <li class="tag">MATLAB &amp; Simulink</li>
+            <li class="tag">Discrete-Time LQR</li>
+            <li class="tag">Kalman Filter (LQE)</li>
+            <li class="tag">Luenberger Observer</li>
+            <li class="tag">Pole Placement</li>
+            <li class="tag">Arduino Mega 2560</li>
+            <li class="tag">RASPLib</li>
+            <li class="tag">ZOH Discretization</li>
           </ul>
-          <p>
-            <em>Detailed derivation, Q/R tuning trade-offs &amp; sim-to-real notes coming soon.</em> Planned breakdown:
-          </p>
+
+          <h3 class="sub-heading">Architecture Comparison on Physical Hardware</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Architecture</th>
+                  <th>Estimation Strategy</th>
+                  <th>Rate &amp; Tuning</th>
+                  <th>Real-Hardware Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pole-Placement State Feedback</strong> (Baseline)</td>
+                  <td>Numerical differentiation observer</td>
+                  <td>70 Hz (<code>Ts = 1/70 s</code>); discrete poles mapped from continuous dynamics</td>
+                  <td>Balanced untethered for <strong>~10 s</strong>; sensitive to measurement noise and derivative jitter.</td>
+                </tr>
+                <tr>
+                  <td><strong>Pole-Placement + Full-Order Observer</strong></td>
+                  <td>Full-order Luenberger observer blended via complementary filter (<code>K_obs = 0.5</code>)</td>
+                  <td>70 Hz; observer poles placed 1.7× faster than controller poles</td>
+                  <td>Smooth, robust untethered balancing for <strong>45+ seconds</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Optimal Control (Discrete LQR + LQE)</strong></td>
+                  <td>Custom embedded discrete-time Kalman Filter (MATLAB Function block)</td>
+                  <td>70 Hz; low control-effort penalty (<code>R = 0.005</code>) prioritizing upright hold</td>
+                  <td>Stable untethered balancing for <strong>38 seconds</strong>; telemetry held max tilt within <strong>~5.7° (~0.1 rad)</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Experimental Sampling-Rate &amp; Stability Boundary Sweep (2 Hz Increments)</h3>
           <ul class="bullet-list">
-            <li><strong>Linearized State-Space Model:</strong> Coupled cart-pendulum dynamics around the upright equilibrium.</li>
-            <li><strong>LQR Q/R Weighting Trade-offs:</strong> Balancing fast tilt-angle recovery against actuator saturation, motor deadzone, and oscillation.</li>
-            <li><strong>Sim-to-Real Gap Analysis:</strong> Sensor noise, gear backlash, unmodeled friction, and discrete-time sampling effects observed on physical hardware.</li>
+            <li><strong>Lower Critical Bound (44 Hz):</strong> Below 46 Hz, discrete updates become too infrequent to catch inverted-pendulum divergence — the robot falls within ~3.5 seconds.</li>
+            <li><strong>Optimal Operating Point (70 Hz):</strong> Best trade-off between fast disturbance rejection and reliable microcontroller execution, keeping tilt tightly bounded around equilibrium.</li>
+            <li><strong>Upper Critical Bound (72 Hz+):</strong> Despite a 200 Hz sensor limit and stable linear simulations at ≥72 Hz, real hardware fails due to embedded CPU / sensor I/O overhead and loop timing overruns.</li>
           </ul>
+
+          <h3 class="sub-heading">Key Sim-to-Real Engineering Challenges &amp; Solutions</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Challenge</th>
+                  <th>Root Cause</th>
+                  <th>Implemented Solution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Noisy Derivatives &amp; Backlash</strong></td>
+                  <td>Numerical differentiation amplified IMU/encoder noise and drivetrain backlash, causing jerky wheel motion.</td>
+                  <td>Replaced numerical derivatives with a complementary-filtered Luenberger observer and a custom Kalman Filter, quadrupling stable balance duration (~10 s → 45+ s).</td>
+                </tr>
+                <tr>
+                  <td><strong>Conservative vs. Decisive LQR</strong></td>
+                  <td>100× higher <code>R</code> looked cleaner in ideal simulation but reacted too slowly on hardware past recoverable tilt angles.</td>
+                  <td>Paired an automated MATLAB grid search with physical hardware sweeps to tune <code>R = 0.005</code> for decisive recovery before nonlinearities dominate.</td>
+                </tr>
+                <tr>
+                  <td><strong>Serial Telemetry Conflict</strong></td>
+                  <td>Simulink External Mode conflicted with the serial telemetry block on the same COM port while USB cables limited motion.</td>
+                  <td>Used two-stage validation: standalone battery runs via <em>Build, Deploy &amp; Start</em> plus controlled short-tether telemetry runs logging displacement, tilt, and motor voltage.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -114,16 +184,20 @@
         <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-card-value">Hardware LQR</div>
-            <div class="metric-card-label">Physical stabilization validated</div>
+            <div class="metric-card-value">45+ s / 38 s</div>
+            <div class="metric-card-label">Untethered Observer / LQR+Kalman runs</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">Sim vs. Real</div>
-            <div class="metric-card-label">Discrepancy analysis documented</div>
+            <div class="metric-card-value">70 Hz</div>
+            <div class="metric-card-label">Mapped optimal rate (44–72 Hz physical bounds)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">TBD Metrics</div>
-            <div class="metric-card-label">Add settling time &amp; tilt RMS</div>
+            <div class="metric-card-value">~5.7°</div>
+            <div class="metric-card-label">Max LQR tilt bound (~0.1 rad telemetry)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">4.5× Gain</div>
+            <div class="metric-card-label">Stability duration over baseline (~10 s → 45+ s)</div>
           </div>
         </div>
       </section>
@@ -132,14 +206,10 @@
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">GitHub / MATLAB Files (Add URL)</span>
-          <span class="btn btn--disabled">Course Report PDF on Drive (Add URL)</span>
+          <span class="btn btn--disabled">MATLAB / Simulink Files (Add URL)</span>
+          <span class="btn btn--disabled">Full Uncut Balancing Videos &amp; Report on Drive (Add URL)</span>
         </div>
       </section>
-
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Pull key LQR response plots, summarize sim-vs-real takeaways, and attach Drive report + balancing clip.
-      </div>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./piirtobotti.html">← Previous: Piirtobotti</a>

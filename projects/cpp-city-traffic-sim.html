@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C++ City Traffic Simulation — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Object-oriented C++17 urban traffic simulator (~2,975 LOC, 34 files) featuring A* road-graph routing, daily commuter schedules, templated CSV analytics, decoupled SFML visualization, and CTest suites.">
+  <meta name="description" content="Object-oriented C++17 urban traffic simulator (~2,975 LOC, 34 files) featuring A* road-graph routing, daily commuter schedules, smart traffic lights, templated CSV analytics, decoupled SFML visualization, and CTest suites.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -43,16 +43,15 @@
         <div class="card-meta">
           <span class="badge badge--supporting">Supporting</span>
           <span class="badge badge--software">Software, Web &amp; Database Engineering</span>
-          <span class="badge badge--draft">Needs Visuals &amp; Repo Check</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
         <h1>C++ City Traffic Simulation</h1>
         <p class="project-subtitle">
-          Team-built C++17 urban traffic simulator (~2,975 LOC across 34 files) modeling JSON-configured road networks, A* commuter routing, time-based daily schedules, building parking capacities, decoupled SFML 2D rendering, and templated CSV traffic analytics.
+          Team-built C++17 urban traffic simulator (~2,975 LOC across 34 files) designed for configurable JSON city networks (extensible to Finnish Digiroad GeoJSON), featuring A* commuter routing, Gaussian-distributed daily schedules, smart adaptive traffic lights, templated CSV analytics, and a decoupled SFML 2D GUI.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Course (4-person team)</span>
+          <span><strong>Type:</strong> Course (4-person team: Kalle Huhta-Koivisto, Otso Aksela, Niklas Tuura, Alvar Lares)</span>
           <span><strong>Stack:</strong> C++17 · CMake / CTest · SFML · nlohmann/json</span>
-          <span><strong>Scale:</strong> 34 C++ files · ~2,975 LOC</span>
         </div>
       </div>
     </section>
@@ -60,35 +59,39 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
-        <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/cpp-traffic-sim.png" data-asset-alt="C++ City Traffic Simulation SFML visualization and class architecture">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/cpp-traffic-sim.png</div>
-              <div class="thumb-placeholder-note">Planned media: SFML simulation screenshot (roads, cars &amp; buildings) alongside UML class diagram or CSV congestion output plot.</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>cpp-traffic-sim.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: <code>cpp-course-traffic-simulator-6</code> (C++17 / CMake)</span>
-          </div>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Class Architecture &amp; Traffic Analytics Output</h2>
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/cpp-city-traffic-sim/uml-class-diagram.png" alt="C++ City Traffic Simulator UML class diagram">
+            <figcaption><strong>UML Class Architecture:</strong> <code>City</code>, <code>Renderer</code>, <code>Analyze&lt;T&gt;</code>, <code>WorldTime</code>/<code>Schedule</code>, <code>Person</code>, <code>Car</code>, <code>Road</code>, <code>Intersection</code>, and polymorphic <code>Building</code> subclasses.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/cpp-city-traffic-sim/junction-queue-analysis.png" alt="Multi-day junction queue congestion plot across avenues">
+            <figcaption><strong>Junction Queue Analysis:</strong> Cars waiting in a junction over 7 simulated days by incoming direction (17th, 18th &amp; 4th Avenue), capturing rush-hour waves and emergent congestion recovery.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/cpp-city-traffic-sim/cumulative-traffic-flow.png" alt="Cumulative vehicle throughput measured at a junction">
+            <figcaption><strong>Cumulative Road Throughput:</strong> Accumulated vehicle flow measured through a junction analysis checkpoint.</figcaption>
+          </figure>
         </div>
       </section>
 
       <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
         <div class="panel">
           <p>
-            Simulate nonlinear city traffic flow from configurable JSON city maps to study congestion bottlenecks at roads, intersections, and parking facilities.
-            The architecture intentionally decouples the core discrete-time simulation engine from the optional SFML 2D renderer so large-scale traffic runs and CSV analytics can execute headlessly without GUI overhead.
+            Simulate nonlinear city traffic flow from arbitrarily sized JSON city designs — structured so real Finnish city networks from Digiroad GeoJSON can be ingested simply by adapting the coordinate parser.
+          </p>
+          <p>
+            Two-way single-lane roads connect smart intersections that prioritize busier or long-waiting approaches, while people commute between residential, commercial, and public buildings on automatically generated Gaussian-like schedules. Core simulation remains decoupled from the SFML 2D renderer so heavy headless runs and CSV analytics execute without GUI bottlenecks.
           </p>
         </div>
       </section>
 
-      <!-- 3. System & Trade-offs -->
+      <!-- 3. System Architecture & Contributions -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System Architecture &amp; My Contributions</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> System Architecture &amp; My Engineering Contributions</h2>
         <div class="panel">
           <ul class="tag-list">
             <li class="tag">C++17</li>
@@ -100,17 +103,17 @@
             <li class="tag">SFML GUI</li>
             <li class="tag">nlohmann/json</li>
           </ul>
-          <p>
-            Built in a 4-person Aalto C++ project team with weekly sprint reviews and Doxygen-documented headers. Core domain classes include <code>City</code>, <code>Road</code>, <code>Intersection</code>, <code>Car</code>, <code>Person</code>, polymorphic <code>Building</code> subclasses (<code>Residential</code>, <code>Commercial</code>, <code>Public</code>), <code>WorldTime</code>/<code>Schedule</code>, <code>Analyze&lt;T&gt;</code>, and <code>Renderer</code>.
-          </p>
           <p><strong>My primary engineering contributions:</strong></p>
           <ul class="bullet-list">
-            <li><strong>A* Road-Graph Routing (<code>src/person.cpp</code>):</strong> Implemented weighted A* navigation over connected <code>Road</code> and <code>Intersection</code> nodes, scoring paths using cumulative travel cost (<code>road-&gt;getWeight() + length / speedLimit</code>) plus Euclidean heuristic distance to destination buildings.</li>
-            <li><strong>Daily Commuter Scheduling (<code>src/timeBased/schedule.*</code>, <code>worldTime.*</code>):</strong> Built a state-driven daily schedule system (<code>Home</code>, <code>Work</code>, <code>Outside</code>, <code>Traveling</code>, <code>Idle</code>) with lookahead travel-time buffers triggered by global simulation clock ticks.</li>
-            <li><strong>Smart-Pointer Memory-Leak Resolution:</strong> Diagnosed and broke circular <code>std::shared_ptr</code> reference cycles between roads and intersections by introducing <code>std::weak_ptr</code> ownership (e.g., <code>junctionRoads::myRoad_</code>).</li>
-            <li><strong>Generic Traffic Analytics Engine (<code>template &lt;typename T&gt; class Analyze</code>):</strong> Designed a templated time-series logger compatible with <code>Intersection</code>, <code>Road</code>, and <code>Building</code> entities that exports per-day <code>.csv</code> traffic logs.</li>
-            <li><strong>Automated CTest Verification (<code>tests/</code>):</strong> Contributed CMake-registered CTest targets (<code>personTesting</code>, <code>scheduleTesting</code>, <code>buildingTest</code>) testing commuter routing, time stepping, and parking capacity overflow behavior.</li>
+            <li><strong>A* Road-Graph Routing (<code>src/person.cpp</code>):</strong> Implemented weighted A* navigation over connected <code>Road</code> and <code>Intersection</code> nodes, scoring routes by cumulative travel cost (<code>road-&gt;getWeight() + length / speedLimit</code>) plus Euclidean heuristic distance and handing computed routes to each commuter's <code>Car</code>.</li>
+            <li><strong>Daily Commuter Scheduling (<code>src/timeBased/schedule.*</code>, <code>worldTime.*</code>):</strong> Built state-driven schedules (<code>Home</code>, <code>Work</code>, <code>Outside</code>, <code>Traveling</code>, <code>Idle</code>) distributed across a realistic Gaussian-like rush-hour spread with lookahead travel-time buffers.</li>
+            <li><strong>Smart-Pointer Memory-Leak Resolution:</strong> Diagnosed and broke circular <code>std::shared_ptr</code> reference cycles between roads and intersections by introducing <code>std::weak_ptr</code> ownership (<code>junctionRoads::myRoad_</code>).</li>
+            <li><strong>Generic Traffic Analytics Engine (<code>template &lt;typename T&gt; class Analyze</code>):</strong> Designed a templated time-series logger recording queue lengths and vehicle throughput across <code>Intersection</code>, <code>Road</code>, and <code>Building</code> objects to export per-day <code>.csv</code> datasets.</li>
+            <li><strong>Automated CTest Verification (<code>tests/</code>):</strong> Contributed CMake-registered CTest targets (<code>personTesting</code>, <code>scheduleTesting</code>, <code>buildingTest</code>) verifying routing, clock stepping, and parking-capacity overflow across building subclasses.</li>
           </ul>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            <em>Scope notes:</em> Each <code>Car</code> autonomously tracks intersection distance, signal state, and turn path; current scope excludes public transit, carpooling, and multi-lane highways. Under high density on the test map, emergent severe congestion builds and organically clears over time.
+          </p>
         </div>
       </section>
 
@@ -124,7 +127,7 @@
           </div>
           <div class="metric-card">
             <div class="metric-card-value">A* + Schedules</div>
-            <div class="metric-card-label">Weighted road-graph routing &amp; daily clock</div>
+            <div class="metric-card-label">Weighted routing &amp; Gaussian daily clock</div>
           </div>
           <div class="metric-card">
             <div class="metric-card-value">Analyze&lt;T&gt;</div>
@@ -142,13 +145,8 @@
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
           <span class="btn btn--disabled">GitHub Repo (Verify Course Public Policy)</span>
-          <span class="btn btn--disabled">Project Plan PDF / Demo Clip (Add URL)</span>
         </div>
       </section>
-
-      <div class="callout callout--pending">
-        <strong>Remaining Items:</strong> Capture a screenshot/GIF of the running SFML simulation (<code>assets/images/cpp-traffic-sim.png</code>), verify whether the Aalto course repo can be made public, and optionally plot one exported daily CSV traffic log.
-      </div>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./control-estimation-sysid-labs.html">← Previous: Control &amp; Estimation Labs</a>

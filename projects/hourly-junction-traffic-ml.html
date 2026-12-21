@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hourly Junction Traffic Prediction — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Supervised ML regression project predicting hourly vehicle counts across 3 urban junctions (43,776 filtered datapoints) comparing Polynomial vs. Decision Tree Regression.">
+  <meta name="description" content="Supervised ML regression project predicting hourly vehicle counts across 3 urban junctions (43,776 filtered datapoints) comparing Polynomial vs. Decision Tree Regression under chronological future-prediction splits.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -42,97 +42,133 @@
         </div>
         <div class="card-meta">
           <span class="badge badge--supporting">Supporting · V1</span>
-          <span class="badge badge--ai">AI, Machine Learning &amp; Workflow Automation</span>
-          <span class="badge badge--draft">Draft</span>
+          <span class="badge badge--ai">AI · Machine Learning · Time-Series Evaluation</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
         <h1>Hourly Junction Traffic Prediction</h1>
         <p class="project-subtitle">
-          Supervised ML regression project predicting hourly vehicle counts across 3 urban junctions (43,776 filtered datapoints) from date, time, and weekday features using Scikit-learn, Pandas, NumPy, and Matplotlib.
+          Supervised ML regression study predicting hourly vehicle volumes across 3 urban junctions (43,776 filtered datapoints from Nov 2015 – Jul 2017) using Scikit-learn, Pandas, NumPy, and Matplotlib — benchmarking Polynomial Regression against tuned Decision Tree Regression under an 80/20 chronological future-prediction split.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Course</span>
-          <span><strong>Priority:</strong> Supporting (V1)</span>
-          <span><strong>Stack:</strong> Python · Scikit-learn · Pandas · Matplotlib</span>
+          <span><strong>Date:</strong> October 2025 (Course Project)</span>
+          <span><strong>Stack:</strong> Python · Scikit-learn · Pandas · NumPy · Matplotlib</span>
         </div>
       </div>
     </section>
 
     <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
-        <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/traffic-ml-plots.png" data-asset-alt="Hourly and daily junction traffic prediction plots">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/traffic-ml-plots.png</div>
-              <div class="thumb-placeholder-note">Planned media: Crisp PNGs of Figures 6 &amp; 7 (hourly &amp; daily vehicle prediction plots across the 3 junctions).</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>traffic-ml-plots.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Hourly Prediction of Junction Traffic 2025 Part 2.pdf &amp; Jupyter notebook</span>
-          </div>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Hourly &amp; Daily Vehicle Count Forecasts</h2>
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/hourly-junction-traffic-ml/hourly-predictions-fig6.jpg" alt="Figure 6: Hourly vehicle predictions comparing Polynomial Regression vs Decision Tree Regressor">
+            <figcaption><strong>Figure 6 — Cars Per Hour (Junction 1):</strong> Decision Tree (green, test MSE 123.5) tracks sharp weekday/night transitions far more accurately than Polynomial Regression (blue, test MSE 236.9).</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/hourly-junction-traffic-ml/daily-averages-fig7.jpg" alt="Figure 7: Daily vehicle volume predictions comparing Polynomial Regression vs Decision Tree Regressor">
+            <figcaption><strong>Figure 7 — Daily Vehicle Totals (Junction 1):</strong> Clearly captures reduced weekend traffic cycles alongside weekday commuter volume.</figcaption>
+          </figure>
         </div>
       </section>
 
+      <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
         <div class="panel">
           <p>
-            Forecast hourly vehicle volumes at three urban road junctions from temporal features while rigorously evaluating real-world future generalization rather than relying solely on shuffled cross-validation.
-            The study benchmarks Polynomial Regression against Decision Tree Regression and quantifies how temporal drift affects model error under chronological splits.
+            Timing logistics and critical package deliveries around low-congestion windows requires accurate hourly forecasts of junction vehicle flow based on calendar and time-of-day patterns.
+          </p>
+          <p>
+            Using the Traffic Prediction Dataset (48,120 raw observations from Nov 2015 – Jul 2017), we filtered out the sparse 4th junction to retain three balanced junctions (14,592 hourly samples each = 43,776 total), engineered <code>date</code>, <code>time</code>, and <code>weekday</code> features, and benchmarked Polynomial Regression against Decision Tree Regression under a strict chronological 80/20 train/test split to simulate true future prediction.
           </p>
         </div>
       </section>
 
+      <!-- 3. Methodology, Evaluation & Plots -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> Methodology &amp; Chronological Drift Analysis</h2>
         <div class="panel">
           <ul class="tag-list">
             <li class="tag">Python</li>
             <li class="tag">Scikit-learn</li>
             <li class="tag">Pandas / NumPy</li>
             <li class="tag">Matplotlib</li>
-            <li class="tag">Regression</li>
-            <li class="tag">Cross-Validation</li>
-            <li class="tag">Time-Series Evaluation</li>
+            <li class="tag">DecisionTreeRegressor</li>
+            <li class="tag">PolynomialFeatures</li>
+            <li class="tag">K-Fold Cross-Validation</li>
+            <li class="tag">Chronological Split</li>
           </ul>
-          <p><em>Detailed feature engineering &amp; error analysis coming soon.</em> Highlights:</p>
+
           <ul class="bullet-list">
-            <li><strong>Evaluation Hygiene:</strong> Contrasted an 80/20 chronological train/test split against random CV to expose future-prediction drift.</li>
-            <li><strong>Model Selection:</strong> Decision Tree Regression (<code>max_depth=7</code>) consistently outperformed Polynomial Regression across all three junctions by capturing sharp commuter peak nonlinearities.</li>
+            <li><strong>Dataset Filtering &amp; Features:</strong> Retained Junctions 1–3 (14,592 datapoints each, ~6,264 per weekday with 6,192 on Saturday), extracting calendar date, hour of day, and integer weekday (1–7) to predict continuous hourly vehicle counts using Mean Squared Error (MSE).</li>
+            <li><strong>Model Comparison:</strong> Decision Tree Regression (tuned depth <code>max_depth=7</code>) outperformed Polynomial Regression across all three junctions in both K-fold cross-validation and held-out future testing by modeling sharp commuter step changes and night/weekend troughs.</li>
+            <li><strong>Chronological Future-Prediction Drift Insight:</strong> Final chronological test MSEs (123.5, 28.9, 82.4) were significantly higher than K-fold CV validation errors (32.5, 6.1, 55.2). Because random K-fold samples validation points from within the historical time range, it underestimates difficulty compared to forecasting unseen future months where overall traffic volume trends upward.</li>
           </ul>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Junction</th>
+                  <th>Polynomial Train MSE</th>
+                  <th>Polynomial Test MSE (Future 20%)</th>
+                  <th>Decision Tree Train MSE</th>
+                  <th>Decision Tree Test MSE (Future 20%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Junction 1</strong></td><td>93.66</td><td>236.93</td><td>31.04</td><td><strong>123.49</strong></td></tr>
+                <tr><td><strong>Junction 2</strong></td><td>10.12</td><td>59.63</td><td>5.52</td><td><strong>28.89</strong></td></tr>
+                <tr><td><strong>Junction 3</strong></td><td>80.87</td><td>84.76</td><td>53.33</td><td><strong>82.35</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="media-gallery">
+            <figure class="media-card">
+              <img src="../assets/media/hourly-junction-traffic-ml/dataset-distributions.png" alt="Dataset distributions across DateTime, Junction, and Vehicles">
+              <figcaption>Raw dataset distribution illustrating why sparse Junction 4 was excluded to keep 3 balanced junctions.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/hourly-junction-traffic-ml/all-junctions-comparison.jpg" alt="Multi-junction hourly and daily prediction comparison grid">
+              <figcaption>Cross-junction comparison of hourly and daily forecasts across all 3 modeled urban junctions.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
+      <!-- 4. Concrete Outcomes -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-card-value">43,776</div>
-            <div class="metric-card-label">Filtered hourly datapoints (3 junctions)</div>
+            <div class="metric-card-label">Filtered hourly datapoints (3 × 14,592)</div>
           </div>
           <div class="metric-card">
             <div class="metric-card-value">123.5 / 28.9 / 82.4</div>
-            <div class="metric-card-label">Decision Tree (depth=7) test MSEs</div>
+            <div class="metric-card-label">Decision Tree chronological test MSEs</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">236.9 / 59.6 / 84.8</div>
-            <div class="metric-card-label">Polynomial baseline test MSEs</div>
+            <div class="metric-card-value">-48% / -52%</div>
+            <div class="metric-card-label">MSE reduction vs. Polynomial (J1 &amp; J2)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">80 / 20 Split</div>
+            <div class="metric-card-label">Chronological holdout exposing drift vs. CV</div>
           </div>
         </div>
       </section>
 
+      <!-- 5. Direct Links -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links &amp; Downloads</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">Jupyter Notebook on GitHub (Add URL)</span>
-          <span class="btn btn--disabled">Full Report PDF on Drive (Add URL)</span>
+          <a class="btn btn--primary" href="../assets/docs/hourly-junction-traffic-prediction-report.pdf" target="_blank" rel="noopener">Download Full Report &amp; Code Appendix PDF ↓</a>
+          <span class="btn btn--disabled">GitHub Notebook (Add URL)</span>
         </div>
       </section>
-
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Extract Figures 6 &amp; 7 as crisp PNGs and link the Jupyter notebook &amp; PDF report.
-      </div>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./hsl-transit-database.html">← Previous: HSL Transit Database</a>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous Robot Sensor Fusion &amp; EKF Localization — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="End-to-end sensor calibration, nonlinear least-squares global localization, multi-rate ZOH dead reckoning, and asynchronous AprilTag Extended Kalman Filter (EKF) on a TurtleBot 4 Lite robot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>autonomous-robot-ekf-localization</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--supporting">Supporting · V1</span>
+          <span class="badge badge--robotics">Robotics · State Estimation · Sensor Fusion</span>
+          <span class="badge badge--draft">Needs Trajectory Plots</span>
+        </div>
+        <h1>Autonomous Robot Sensor Fusion &amp; EKF Localization</h1>
+        <p class="project-subtitle">
+          End-to-end LiDAR-free localization pipeline for a TurtleBot 4 Lite mobile robot operating in a 1.20 m × 1.20 m arena with 32 AprilTag landmarks — calibrating raw Create 3 wheel encoders, OAK-D Lite IMU, and RGB camera from scratch and fusing 9,566 asynchronous visual detections via a tuned Extended Kalman Filter (EKF) in NumPy.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Context:</strong> Aalto University — ELEC-E8740 Basics of Sensor Fusion (Oct–Dec 2026)</span>
+          <span><strong>Team:</strong> Part I Individual; Part II Group 5 (with Talha Ijaz &amp; Henri Högström)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/media/autonomous-robot-ekf-localization/cover-ekf-trajectory.png" data-asset-alt="EKF vs Dead-Reckoning trajectory plot inside 1.20m arena">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/media/autonomous-robot-ekf-localization/cover-ekf-trajectory.png</div>
+              <div class="thumb-placeholder-note">Visual pending: Matplotlib trajectory plot comparing open-loop dead reckoning vs. EKF fusion (and the +1.0 m, +1.0 m perturbation recovery curve).</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>cover-ekf-trajectory.png</code> into <code>assets/media/autonomous-robot-ekf-localization/</code> to display automatically.</span>
+            <span>No image or video was included in the dump for this project.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Goal -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
+        <div class="panel">
+          <p>
+            Reliable mobile robot navigation requires accurate global pose estimation even when primary sensors — such as LiDAR or an onboard navigation stack — are unavailable or denied. Relying solely on wheel odometry and inertial measurements accumulates unbounded drift across multi-lap trajectories due to gyroscope bias, wheel slip, and discretization error, while raw visual detections are asynchronous and noisy.
+          </p>
+          <p>
+            Implemented from first principles in Python/NumPy without black-box SLAM libraries, this two-part project calibrates every physical sensor on a TurtleBot 4 Lite (Create 3 base + OAK-D Lite) and builds a modular estimation stack combining nonlinear least-squares global initialization, multi-rate ZOH dead reckoning, and sequential EKF fusion with exact analytical Jacobians.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Architecture & Engineering Challenges -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> Estimation Pipeline &amp; Key Engineering Challenges</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">Python (NumPy / Pandas / Matplotlib)</li>
+            <li class="tag">Extended Kalman Filter (EKF)</li>
+            <li class="tag">Damped Gauss-Newton &amp; GD</li>
+            <li class="tag">Analytical Jacobians</li>
+            <li class="tag">Pinhole Camera / AprilTags</li>
+            <li class="tag">IMU &amp; Encoder Calibration</li>
+            <li class="tag">TurtleBot 4 Lite / OAK-D Lite</li>
+          </ul>
+
+          <h3 class="sub-heading">Modular Pipeline Architecture</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Modules &amp; Tools</th>
+                  <th>Responsibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sensor Calibration (Part I)</strong></td>
+                  <td><code>calibration.py</code>, scikit-learn <code>LinearRegression</code>, Create 3 &amp; OAK-D Lite logs</td>
+                  <td>Stationary gyro bias/variance, 6-orientation accelerometer gain/bias with axis remapping, pinhole focal length &amp; depth bias across 11 distances, and encoder tick gain across 5 runs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Modeling &amp; Linearization</strong></td>
+                  <td><code>models.py</code> (<code>f</code>, <code>F</code>, <code>g</code>, <code>G</code>, <code>Gold</code>)</td>
+                  <td>4-state discretized quasi-constant turn motion model <code>x = [p_x, p_y, s, ψ]ᵀ</code>, explicit <code>0.037 m</code> axial camera lever-arm offset, and exact analytical chain-rule Jacobians.</td>
+                </tr>
+                <tr>
+                  <td><strong>Estimation &amp; Fusion (Part II)</strong></td>
+                  <td><code>estimators.py</code> (<code>gauss_newton</code>, <code>gradient_descent</code>, <code>dead_reckoning</code>, <code>ekf_predict</code>, <code>ekf_update</code>)</td>
+                  <td>Static 3-DOF global localization, multi-rate ZOH prediction (~250 Hz IMU + ~31.25 Hz encoders), and sequential EKF fusion of 9,566 AprilTag observations with <code>[-π, π]</code> innovation wrapping.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Engineering Challenges Solved</h3>
+          <ul class="bullet-list">
+            <li><strong>Sensor Frame Mismatch &amp; Gravity Subtraction:</strong> Mapped OAK-D Lite IMU axes explicitly into robot body coordinates (<code>x → -y, y → +z, z → -x</code>) and identified Create 3's internal gravity subtraction, using calibrated wheel encoders over noisy low-speed accelerometers.</li>
+            <li><strong>Asynchronous Multi-Rate Streams:</strong> Held ~31.25 Hz encoder speed intervals via Zero-Order Hold (ZOH) against ~250 Hz bias-corrected gyroscope timestamps (<code>22,828</code> IMU + <code>2,852</code> encoder samples), firing sequential single-tag EKF updates on asynchronous camera timestamps.</li>
+            <li><strong>Camera Lever-Arm Offset &amp; Angle Wrapping:</strong> Modeled the <code>0.037 m</code> forward camera displacement (<code>x_cam = p_x + d_c cos ψ</code>, <code>y_cam = p_y + d_c sin ψ</code>) in exact 2×3 and 2×4 Jacobians and wrapped bearing innovations via <code>atan2(sin(ν_φ), cos(ν_φ))</code> to prevent ±π boundary divergence.</li>
+            <li><strong>Structured Covariance Grid Search:</strong> Swept six structured grids over <code>R</code> (10⁻⁵ to 10⁻¹) and <code>Q</code> (10⁻¹⁵ to 10⁻³) to finalize <code>Q = 10⁻⁶ I₄</code> and <code>R = diag(0.1, 0.05)</code>, eliminating corner divergence and jitter.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Quantitative Validation -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Quantitative Experimental Validation</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">1.35 / 2.49 cm</div>
+            <div class="metric-card-label">Gauss-Newton |e_x|, |e_y| vs. LiDAR (0.41° yaw)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">9,566 Tags</div>
+            <div class="metric-card-label">Asynchronous AprilTag updates over 91.31 s (~2.85 laps)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">1.41 m Recovery</div>
+            <div class="metric-card-label">Converged within 1 lap from (+1 m, +1 m) offset</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">250 / 31.25 Hz</div>
+            <div class="metric-card-label">Synchronized IMU &amp; wheel-encoder fusion rates</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap" style="margin-top: 1.25rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Experimental Setup</th>
+                <th>Measured Results</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Part I: Calibration</strong></td>
+                <td>Dataset 5 (individual) &amp; Dataset 2 (group constants carried to Part II)</td>
+                <td>OAK-D Lite accel gains <code>k ≈ (1.0047, 1.0047, 1.0013)</code>; pinhole <code>f = 977.51 px</code> (D5) / <code>1017.19 px</code> with <code>8.06 mm</code> bias (D2); wheel gain <code>0.0004438 m/tick</code>; gyro y-bias <code>-4.74 × 10⁻³ rad/s</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Task 5: Static Pose</strong></td>
+                <td>8 visible AprilTags (IDs 16–23) vs. LiDAR truth <code>(0.2416 m, 0.6036 m, -0.0557 rad)</code></td>
+                <td>Damped Gauss-Newton (<code>γ = 0.01</code>): <code>1.35 cm, 2.49 cm, 0.41°</code>. Gradient Descent (<code>α₀ = 0.01</code>): <code>1.32 cm, 2.54 cm, 0.37°</code> — matching ~1 cm LiDAR tolerance.</td>
+              </tr>
+              <tr>
+                <td><strong>Task 6: Dead Reckoning</strong></td>
+                <td>91.31 s multi-lap trajectory (22,828 IMU + 2,852 wheel samples, 17.89 rad turn)</td>
+                <td>Captured ~0.20 m/s straightaways and local geometry while quantifying multi-centimeter open-loop lap-to-lap rotational/positional drift.</td>
+              </tr>
+              <tr>
+                <td><strong>Task 7: EKF + Recovery</strong></td>
+                <td>Nominal fusion + artificial <code>(+1.0 m, +1.0 m)</code> out-of-arena initial pose error</td>
+                <td>Collapsed all 3 laps onto a tight rounded-square path inside the 1.20 m × 1.20 m arena; pulled a 1.41 m out-of-arena error back onto the true trajectory within the first lap.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Direct Links -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links &amp; Related Work</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">Python Notebooks / Code Repo (Add URL)</span>
+          <a class="btn btn--secondary" href="./control-estimation-sysid-labs.html">Other Control &amp; SysID Labs (MPC / Lyapunov / ARX / SINDy) →</a>
+        </div>
+      </section>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./decentralized-elevator-iec61499.html">← Previous: Decentralized Elevator</a>
+        <a class="btn btn--secondary" href="./hsl-transit-database.html">Next: HSL Transit Database →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

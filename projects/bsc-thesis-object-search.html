@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>B.Sc. Thesis: Object Search in Cluttered &amp; Constrained Spaces — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Aalto University B.Sc. thesis categorizing probabilistic, model-based, semantic, and learning-based robotic mechanical search methods for occluded environments.">
+  <meta name="description" content="35-page Aalto University B.Sc. thesis comparing 20 peer-reviewed mechanical search studies (2014-2025) across probability-based, model-based, semantic, and learning-based robotics approaches.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -42,95 +42,173 @@
         </div>
         <div class="card-meta">
           <span class="badge badge--supporting">Supporting · V1</span>
-          <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
-          <span class="badge badge--draft">Draft</span>
+          <span class="badge badge--robotics">Autonomous Robotics · Planning Under Uncertainty · Perception</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
         <h1>B.Sc. Thesis: Object Search in Cluttered &amp; Constrained Spaces</h1>
         <p class="project-subtitle">
-          Aalto University literature review categorizing probabilistic, model-based, semantic, and learning-based robotic mechanical search methods for occluded environments.
+          35-page Aalto University Bachelor's thesis conducting a structured comparative literature review across 20 peer-reviewed robotics studies (2014–2025) on robotic mechanical search in heavily occluded, RFID-free cabinet-style environments.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> B.Sc. Thesis (Aalto University)</span>
-          <span><strong>Priority:</strong> Supporting (V1)</span>
-          <span><strong>Domain:</strong> Autonomous Manipulation &amp; Robotics Research</span>
+          <span><strong>Degree:</strong> B.Sc. in Electrical Engineering (Automation &amp; Robotics, May 2026)</span>
+          <span><strong>Supervision:</strong> DSc. Pekka Forsman · Advisor: MSc. Matti Pekkanen</span>
         </div>
       </div>
     </section>
 
     <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Mechanical Search Pipeline &amp; Occlusion Problem</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/bsc-thesis-taxonomy.png" data-asset-alt="Mechanical search taxonomy table">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/bsc-thesis-taxonomy.png</div>
-              <div class="thumb-placeholder-note">Planned media: Visual taxonomy table comparing the 4 families of mechanical search methods.</div>
-            </div>
+          <div class="visual-hook-stage visual-hook-stage--media">
+            <img src="../assets/media/bsc-thesis-object-search/mechanical-search-pipeline.jpg" alt="Mechanical search RGB-D occupancy distribution and physical manipulation pipeline">
           </div>
           <div class="visual-hook-caption">
-            <span>Drop <code>bsc-thesis-taxonomy.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: PDF (Google Drive / Aaltodoc)</span>
+            <span>Illustrative mechanical search loop reviewed in the thesis: RGB-D perception → occupancy belief estimation → action selection → physical manipulation.</span>
+            <span>35-page Aalto University B.Sc. Thesis (May 2026)</span>
           </div>
         </div>
       </section>
 
+      <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
         <div class="panel">
           <p>
-            Locating and retrieving a target object hidden behind clutter in tight workspaces (shelves, cabinets, bins) requires tightly coupling active perception with physical manipulation.
-            This thesis synthesizes the state of the art in robotic mechanical search into a clear comparative taxonomy to evaluate method assumptions, strengths, and real-world bottlenecks.
+            Autonomously locating and retrieving a hidden target object inside a cramped, cluttered environment — such as a kitchen cabinet, refrigerator, or industrial storage shelf — remains a major bottleneck for service and manufacturing robotics. Unlike open tabletops where simply moving a camera reveals hidden areas, cabinet-style spaces impose rigid spatial constraints alongside heavy occlusion from surrounding clutter.
+          </p>
+          <p>
+            This thesis establishes a four-pillar technical taxonomy across 20 peer-reviewed studies (2014–2025) targeting home-like, RFID-free shelves with heavy clutter (&gt;6 occluding objects), benchmarking decision speed, clutter scalability, and sim-to-real transferability.
           </p>
         </div>
       </section>
 
+      <!-- 3. Taxonomy & Comparative Analysis -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> Taxonomy &amp; Key Takeaways</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> Four-Pillar Taxonomy &amp; Benchmark Synthesis</h2>
         <div class="panel">
           <ul class="tag-list">
-            <li class="tag">Robotics Research</li>
-            <li class="tag">Autonomous Manipulation</li>
             <li class="tag">Mechanical Search</li>
-            <li class="tag">Technical Writing</li>
+            <li class="tag">POMDP (DESPOT)</li>
+            <li class="tag">DAR / DER-N / DARSS</li>
+            <li class="tag">3D Superquadric MPC</li>
+            <li class="tag">Semantic Reasoning (LLMs / ViLD / OCR)</li>
+            <li class="tag">Deep RL (TSDF / VGN)</li>
+            <li class="tag">RGB-D &amp; Dex-Net 2.0</li>
           </ul>
-          <p><em>3-bullet thesis summary &amp; comparative taxonomy table coming soon.</em> Four categorized method families:</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Solution Category</th>
+                  <th>Representative Methods</th>
+                  <th>Avg. Clutter (Sim)</th>
+                  <th>Avg. Success (Sim)</th>
+                  <th>Key Trade-Offs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Probability-Based</strong></td>
+                  <td>DAR, DER-N, DARSS, VPFormer, Bayesian QSR, SRL</td>
+                  <td>9.33 objects</td>
+                  <td>89%</td>
+                  <td>Fast &amp; reliable below ~10 objects (stacking via DARSS boosts capacity ~50%), but greedy policies risk infinite action loops.</td>
+                </tr>
+                <tr>
+                  <td><strong>Model-Based</strong></td>
+                  <td>Online POMDP (DESPOT), Multi-step POMDP + SD Mask R-CNN &amp; Dex-Net 2.0, 3D Superquadric MPC</td>
+                  <td>10.33 objects</td>
+                  <td>90%</td>
+                  <td>Highest moderate-clutter reliability (90–96% real-world at 15 objects), but state space explodes (~10³² states at 8 objects) without aggressive pruning.</td>
+                </tr>
+                <tr>
+                  <td><strong>Semantic-Based</strong></td>
+                  <td>SMS (ViLD + Mask R-CNN + OCR + LLM Affinity Matrix), Open-Vocab 3D Scene Graphs (YOLO + DeepSeek R1)</td>
+                  <td>15.67 objects (16.5 excl. outlier)</td>
+                  <td>74% (87% excl. outlier)</td>
+                  <td>Handles 12–21 objects via contextual co-occurrence priors, but faces LLM latency (minutes per matrix) and noisy-label hallucinations.</td>
+                </tr>
+                <tr>
+                  <td><strong>Learning-Based</strong></td>
+                  <td>Two-Policy RL over 3D Voxel TSDF + VGN, Hierarchical DRL for POMDP, Actor-Critic Push Policy</td>
+                  <td>20 realistic (30 incl. cube sim)</td>
+                  <td>80% realistic (76% all)</td>
+                  <td>Best dense-clutter scalability — more than doubling capacity over probability heuristics with only a 9-point drop in success rate.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Key Research Gaps Identified</h3>
           <ul class="bullet-list">
-            <li><strong>Probabilistic Methods:</strong> Occupancy belief updates and POMDP-style planning under partial observability.</li>
-            <li><strong>Model-Based Methods:</strong> Geometric/physics priors for pushing, grasping, and clearing occluders deterministically.</li>
-            <li><strong>Semantic Methods:</strong> Exploiting object relations and scene context to prioritize high-probability search regions.</li>
-            <li><strong>Learning-Based Methods:</strong> Deep RL and learned manipulation policies generalizing across cluttered unseen scenes.</li>
+            <li><strong>Hybrid Semantic + RL Architectures:</strong> Combining LLM-driven contextual priors (where objects likely belong) with RL-optimized mechanical search policies emerges as the strongest path to real-time home robotics.</li>
+            <li><strong>Persistent Episodic Memory:</strong> Current mechanical search pipelines treat repeated searches of the same cabinet as brand-new problems; retaining spatio-semantic memory across episodes is an open high-impact gap.</li>
+            <li><strong>Short-Horizon Sweet Spot &amp; Sim-to-Real:</strong> 2–4 step lookahead (e.g., DER-2 or receding-horizon MPC) avoids single-step greedy loops without exponential tree blowup, while deep segmentation (SD Mask R-CNN, ViLD, SAM) eliminates artificial object-spacing assumptions.</li>
           </ul>
+
+          <h3 class="sub-heading">Figures Reviewed Across Method Families</h3>
+          <div class="media-gallery">
+            <figure class="media-card">
+              <img src="../assets/media/bsc-thesis-object-search/cluttered-occlusion-problem.jpg" alt="Cluttered refrigerator and shelf occlusion examples">
+              <figcaption>Problem motivation: constrained home shelves and heavy occlusion uncertainty.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/bsc-thesis-object-search/probabilistic-occlusion-clearing.jpg" alt="Probabilistic occlusion clearing revealing target">
+              <figcaption>Probability-based search clearing occluding objects to maximize occupancy information gain.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/bsc-thesis-object-search/model-based-pomdp-search.png" alt="Model-based POMDP search trajectory">
+              <figcaption>Model-based multi-step belief-space planning inside constrained shelf geometry.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/bsc-thesis-object-search/semantic-mechanical-search.jpg" alt="Semantic Mechanical Search architecture with LLM affinity matrix">
+              <figcaption>Semantic Mechanical Search fusing ViLD/OCR detections with an LLM affinity matrix.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/bsc-thesis-object-search/learning-based-rl-policy.jpg" alt="Learning-based Actor-Critic RL mechanical search architecture">
+              <figcaption>Learning-based Actor-Critic RL push policy driven by RGB-D observations and segmentation rewards.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
+      <!-- 4. Concrete Outcomes -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-card-value">4 Families</div>
-            <div class="metric-card-label">Mechanical search methods categorized</div>
+            <div class="metric-card-value">35 Pages</div>
+            <div class="metric-card-label">Completed B.Sc. thesis (May 2026)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">B.Sc. Thesis</div>
-            <div class="metric-card-label">Completed at Aalto University</div>
+            <div class="metric-card-value">20 Studies</div>
+            <div class="metric-card-label">Peer-reviewed papers synthesized (2014–2025)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">4 Pillars</div>
+            <div class="metric-card-label">Comparative robotics taxonomy &amp; benchmark</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">2× Clutter</div>
+            <div class="metric-card-label">Scalability gain quantified for RL vs. heuristics</div>
           </div>
         </div>
       </section>
 
+      <!-- 5. Direct Links -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">Read Full Thesis PDF — Aaltodoc / Drive (Add URL)</span>
+          <span class="btn btn--disabled">Read Full Thesis on Aaltodoc / Drive (Add External URL)</span>
         </div>
       </section>
 
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Write crisp 3-bullet summary, add taxonomy visual diagram, and attach Aaltodoc / Google Drive PDF link.
-      </div>
-
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./fullstack-course-qa-webapp.html">← Previous: Full-Stack Web App</a>
-        <a class="btn btn--secondary" href="./hsl-transit-database.html">Next: HSL Transit Database →</a>
+        <a class="btn btn--secondary" href="./robotic-assembly-welding-cell.html">Next: Robotic Assembly &amp; Welding Cell →</a>
       </nav>
     </div>
   </main>

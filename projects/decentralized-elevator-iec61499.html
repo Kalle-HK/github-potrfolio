@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decentralized Modular Elevator Control System (IEC 61499) — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Modular three-floor elevator automation system built in IEC 61499 and EcoStruxure Automation Expert with communicating ECC state machines (Btn_Lock, CabinControl, DoorControl) and multi-device PLC/softPLC partitioning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>decentralized-elevator-iec61499</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--supporting">Supporting · V1</span>
+          <span class="badge badge--robotics">Industrial Automation · Distributed Control · Event-Driven Architecture</span>
+          <span class="badge badge--draft">Needs Diagram / HMI Visual</span>
+        </div>
+        <h1>Decentralized Modular Elevator Control System (IEC 61499)</h1>
+        <p class="project-subtitle">
+          Re-architected a three-floor elevator automation system from a centralized monolithic script into a modular, decentralized network of three communicating IEC 61499 state machines (<code>Btn_Lock</code>, <code>CabinControl</code>, <code>DoorControl</code>) inside EcoStruxure Automation Expert, validated across single-device and split Hard PLC / softPLC deployments.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Context:</strong> Aalto University — ELEC-E8102 Distributed &amp; Intelligent Automation Systems D (Autumn 2026)</span>
+          <span><strong>Stack:</strong> IEC 61499 · EcoStruxure Automation Expert (EAE) · ECC · Structured Text</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/media/decentralized-elevator-iec61499/cover-elevator-architecture.png" data-asset-alt="IEC 61499 ControlSBA elevator architecture and ECC diagrams">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/media/decentralized-elevator-iec61499/cover-elevator-architecture.png</div>
+              <div class="thumb-placeholder-note">Visual pending: Screenshot of the EAE <code>ControlSBA</code> function-block network, ECC state machine, or live elevator HMI simulation.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>cover-elevator-architecture.png</code> into <code>assets/media/decentralized-elevator-iec61499/</code> to display automatically.</span>
+            <span>No image or video was included in the dump for this project.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Goal -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
+        <div class="panel">
+          <p>
+            Traditional industrial controllers written as monolithic <code>IF-THEN-ELSE</code> scripts become difficult to debug, verify, and modify as system complexity grows — and cannot easily be distributed across separate hardware targets.
+          </p>
+          <p>
+            This project re-architects a three-floor elevator automation system (floors 0, 1, and 2) into a reusable sub-application (<code>ControlSBA</code>) of three autonomous Basic Function Blocks in IEC 61499 inside Schneider Electric EcoStruxure Automation Expert (EAE), enabling flexible deployment across centralized and multi-device industrial architectures while maintaining strict door and motion safety interlocks.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. System & Partitioning -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> Communicating State Machines &amp; Hardware Partitioning</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">IEC 61499</li>
+            <li class="tag">EcoStruxure Automation Expert (EAE)</li>
+            <li class="tag">Execution Control Charts (ECC)</li>
+            <li class="tag">Structured Text (ST)</li>
+            <li class="tag">Sub-Applications (ControlSBA)</li>
+            <li class="tag">Multi-Device PLC / IPC softPLC</li>
+            <li class="tag">E_DELAY &amp; E_MERGE</li>
+          </ul>
+          <p>
+            At the top application level, the plant model (<code>Model</code>) connects to <code>ControlSBA</code> through event handshakes (<code>INIT/INITO</code>, <code>REQ/CNF</code>), 15 boolean sensor/call-button inputs, and 11 boolean actuator/indicator outputs, coordinated with an external 3-second <code>E_DELAY</code> timer and <code>E_MERGE</code> event synchronization.
+          </p>
+
+          <h3 class="sub-heading">Communicating Basic Function Blocks Inside <code>ControlSBA</code></h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Function Block</th>
+                  <th>Role &amp; Responsibility</th>
+                  <th>Key ECC State Machine Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Btn_Lock</code></td>
+                  <td>Stateless button latching &amp; indicator lights across all 6 floor and cabin buttons (<code>B1–B6</code>, <code>L1–L6</code>).</td>
+                  <td>Transitions to locked states (<code>LIGHT_ON_1</code>–<code>LIGHT_ON_6</code>) on incoming <code>REQ</code>, guaranteeing mutual exclusion (only one active call) until a <code>RESET</code> event clears the completed request.</td>
+                </tr>
+                <tr>
+                  <td><code>CabinControl</code></td>
+                  <td>Vertical cabin motion dispatch (<code>liftUp</code>, <code>liftDown</code>) and floor arrival coordination.</td>
+                  <td>Enforces the <code>allClosed</code> door interlock before entering <code>PossibleToMove</code>; ignores competing calls while doors are open; selects the closest floor on simultaneous idle calls; executes travel and fires <code>MOVED_FLOOR</code> (<code>RST/CNF</code>) on arrival.</td>
+                </tr>
+                <tr>
+                  <td><code>DoorControl</code></td>
+                  <td>Floor-specific door actuation (<code>door0–door2</code>), dwell timing, and passenger reopen safety.</td>
+                  <td>Opens doors exclusively on the cabin's stationary floor (<code>OPEN_0–OPEN_2</code>), runs a 3-second hold via <code>E_DELAY</code>, transitions to <code>CLOSE_DOORS</code>, and immediately reopens if the current floor button is pressed mid-close.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Distributed Hardware Partitioning (Hard PLC vs. IPC softPLC)</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Target Device</th>
+                  <th>Engineering Rationale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Plant (I/O &amp; Sensing)</strong></td>
+                  <td>Hard PLC (<code>DEV0</code>)</td>
+                  <td>Real-time floor-arrival and door-state sensing; execution delays directly compromise landing alignment and control stability.</td>
+                </tr>
+                <tr>
+                  <td><code>CabinControl</code></td>
+                  <td>Hard PLC (<code>DEV0</code>)</td>
+                  <td>Safety-critical motion loop requiring deterministic deadlines so the cabin halts cleanly at floor landings.</td>
+                </tr>
+                <tr>
+                  <td><code>DoorControl</code></td>
+                  <td>softPLC on IPC (<code>DEV1</code>)</td>
+                  <td>Tolerates minor non-deterministic scheduling jitter while retaining logical safety interlocks preventing unsafe door openings.</td>
+                </tr>
+                <tr>
+                  <td><code>Btn_Lock</code></td>
+                  <td>softPLC on IPC (<code>DEV1</code>)</td>
+                  <td>Non-safety-critical UI latching and indicator lighting safely offloaded from the deterministic PLC loop.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Architectural Trade-Offs (Monolithic vs. Decentralized IEC 61499)</h3>
+          <ul class="bullet-list">
+            <li><strong>Debuggability &amp; Isolation:</strong> Explicit ECC state graphs make active behavior visually transparent and localize feature edits to individual function blocks instead of tangled nested branches.</li>
+            <li><strong>Starvation Prevention by Construction:</strong> Mutual exclusion inside <code>Btn_Lock</code> guarantees each latched request completes before a new request is accepted, eliminating call starvation and keeping unsafe pass-through states unreachable.</li>
+            <li><strong>Wiring vs. Portability:</strong> Distributed state requires targeted feedback wiring (<code>allClosed</code>, <code>RST</code>) across blocks, trading modest wiring effort for clean multi-device deployment.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Concrete Outcomes -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">3 FBs</div>
+            <div class="metric-card-label">Modular ECC state machines in ControlSBA</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">15 in / 11 out</div>
+            <div class="metric-card-label">Boolean sensor/actuator interface signals</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">DEV0 + DEV1</div>
+            <div class="metric-card-label">Verified centralized &amp; split HMI deployments</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">3 s Dwell</div>
+            <div class="metric-card-label">E_DELAY door timer + instant reopen safety</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Direct Links -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links &amp; Related Work</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">EAE Project / HMI Screenshots (Add URL)</span>
+          <a class="btn btn--secondary" href="./llm-soft-plc-robotic-arm.html">Related IEC 61499 Project: Pick-and-Place Manipulator →</a>
+        </div>
+      </section>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./robotic-assembly-welding-cell.html">← Previous: Robotic Welding Cell</a>
+        <a class="btn btn--secondary" href="./autonomous-robot-ekf-localization.html">Next: Autonomous Robot EKF Localization →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

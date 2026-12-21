@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HSL Public Transit Relational Database — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="BCNF-verified SQLite relational database modeling Helsinki-area public transit operations across 22 relations with 23 SQL queries and constraint-failure tests.">
+  <meta name="description" content="BCNF-verified SQLite relational database modeling Helsinki-area public transit operations across 22 normalized relations, 3 indexes, 1 analytics view, 23 SQL use-case queries, and constraint-failure tests.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -43,103 +43,136 @@
         <div class="card-meta">
           <span class="badge badge--supporting">Supporting · V1</span>
           <span class="badge badge--software">Software, Web &amp; Database Engineering</span>
-          <span class="badge badge--cleanup">Needs Cleanup</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
         <h1>HSL Public Transit Relational Database</h1>
         <p class="project-subtitle">
-          Team-designed SQLite relational database modeling Helsinki-area public transit operations (lines, stops, zones, timetables, vehicles, driver shifts/qualifications, tickets, and boardings) verified in Boyce-Codd Normal Form (BCNF).
+          Team-designed SQLite relational database modeling Helsinki-area (HSL) public transit operations — zones, stops, ordered routes, timetables, vehicle types/fleet, driver shifts, line qualifications, absences, discount groups, tickets, and passenger boardings — verified in Boyce-Codd Normal Form (BCNF) across 22 relations.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Course (Team)</span>
-          <span><strong>Priority:</strong> Supporting (V1)</span>
-          <span><strong>Engine:</strong> SQLite · UML · BCNF</span>
+          <span><strong>Team:</strong> Kalle Huhta-Koivisto, Henri Högström, Niilo Koutaniemi (Aalto Databases Course)</span>
+          <span><strong>Engine:</strong> SQLite · UML Modeling · BCNF · SQL</span>
         </div>
       </div>
     </section>
 
     <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Full BCNF UML Schema (22 Relations)</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/hsl-uml.png" data-asset-alt="HSL Public Transit Relational Database UML schema">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/hsl-uml.png</div>
-              <div class="thumb-placeholder-note">Planned media: Crisp exported UML diagram covering all 22 BCNF-verified relations.</div>
-            </div>
+          <div class="visual-hook-stage visual-hook-stage--media">
+            <img src="../assets/media/hsl-transit-database/hsl-bcnf-uml-schema.png" alt="HSL Public Transit full UML relational schema covering 22 BCNF-verified relations">
           </div>
           <div class="visual-hook-caption">
-            <span>Drop <code>hsl-uml.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: HSL DOKUMENTAATIO HARJOITUSTYÖ 2.pdf &amp; .db/.sql files</span>
+            <span>Full UML entity-relationship model spanning transit infrastructure (Zones, Stops, Lines, Timetables), Fleet &amp; Workforce (Drivers, Shifts, Qualifications, Absences), and Ticketing (Customers, Discounts, Tickets, Boardings).</span>
+            <span>All 22 derived relations verified in Boyce-Codd Normal Form (BCNF).</span>
           </div>
         </div>
       </section>
 
+      <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
         <div class="panel">
           <p>
-            Design a rigorous, anomaly-free relational database capable of representing the full operational domain of Helsinki-area public transit — from fare zones and timetables to driver vehicle qualifications and passenger boardings.
-            The goal was to enforce data integrity directly in the schema and prove correctness via realistic analytical queries and deliberate constraint-failure tests.
+            Public transit networks generate dense, interconnected operational records where naive denormalized schemas rapidly accumulate exponential redundancy and update/deletion anomalies.
+          </p>
+          <p>
+            Starting incrementally from core low-coupling entities (Zones → Stops → Lines) to avoid "spaghetti UML," our three-person team designed, normalized, implemented, and tested a 22-relation SQLite database capable of supporting real-time transit operations — from validating multi-zone fares and GDPR-friendly anonymous ticket purchases to scheduling qualified substitute drivers mid-shift.
           </p>
         </div>
       </section>
 
+      <!-- 3. Schema Design, Integrity & SQL Highlights -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> BCNF Normalization, Integrity Constraints &amp; SQL Use Cases</h2>
         <div class="panel">
           <ul class="tag-list">
             <li class="tag">Relational DB Design</li>
             <li class="tag">UML Modeling</li>
-            <li class="tag">BCNF Normalization</li>
-            <li class="tag">SQL</li>
-            <li class="tag">SQLite</li>
-            <li class="tag">Data Integrity</li>
+            <li class="tag">BCNF (22 Relations)</li>
+            <li class="tag">SQL / SQLite</li>
+            <li class="tag">CHECK &amp; CASCADE Rules</li>
+            <li class="tag">Indexes &amp; Views</li>
+            <li class="tag">Constraint-Failure Tests</li>
           </ul>
-          <p><em>English 1-page technical summary &amp; highlighted SQL snippets coming soon.</em> Core design elements:</p>
+
+          <h3 class="sub-heading">Key Architectural &amp; Integrity Decisions</h3>
           <ul class="bullet-list">
-            <li><strong>BCNF Normalization:</strong> Full UML-to-relational decomposition across 22 normalized relations eliminating update/insertion anomalies.</li>
-            <li><strong>Integrity &amp; Performance:</strong> Explicit <code>CHECK</code> and <code>ON DELETE/UPDATE CASCADE</code> rules, 3 targeted indexes, and 1 analytics view.</li>
-            <li><strong>Verification Suite:</strong> 23 complex SQL use-case queries (e.g., matching qualified substitute drivers to shifts) and 10 constraint-failure tests verifying invalid writes are rejected.</li>
+            <li><strong>BCNF Verification (22 Relations):</strong> Every functional dependency was audited across all 22 tables (<code>Vyohyke</code>, <code>Pysakki</code>, <code>LinjanPysakit</code>, <code>Linja</code>, <code>Aikataulu</code>, <code>Nousukerta</code>, <code>Ajokerta</code>, <code>Linjapatevyys</code>, <code>Ajoneuvotyyppi</code>, <code>SaaAjaa</code>, <code>Ajoneuvo</code>, <code>Kuljettaja</code>, <code>Tyovuoro</code>, <code>TyoAjo</code>, <code>Poissaolot</code>, <code>Alennusryhma</code>, <code>LipputyypinAlennus</code>, <code>Asiakas</code>, <code>AsiakkaanAlennusryhma</code>, <code>Lippu</code>, <code>Lipputyyppi</code>, <code>LipputyypinVyohyke</code>), confirming BCNF without extra decomposition and refining the composite key on <code>TyoAjo</code> in Part 2.</li>
+            <li><strong>Scalable Many-to-Many Modeling:</strong> Replaced a rigid 4-mode vehicle enum with a flexible <code>SaaAjaa(tyyppi, kuljettajaTunnus)</code> junction table so drivers can hold qualifications across arbitrary bus subtypes (articulated, neighborhood, electric), trams, commuter trains, and metros; modeled solo line qualification via <code>Linjapatevyys.ajokerrat &gt; 1</code>.</li>
+            <li><strong>Schema-Level Integrity &amp; Privacy:</strong> Enforced domain <code>CHECK</code> constraints (non-negative ticket prices, discount ≤ 100%, valid fuel types <code>'diesel' | 'bensa' | 'sähkö'</code>, positive stop order &amp; seat/standing capacity), <code>ON UPDATE CASCADE</code> for referential consistency, <code>ON DELETE SET NULL</code> on broken vehicles in future runs, and nullable <code>Lippu.asiakastunnus</code> / customer PII fields to support anonymous ticket sales and data-erasure requests.</li>
+            <li><strong>Indexes &amp; Analytics View:</strong> Added 3 targeted indexes (<code>AsiakasIndex</code>, <code>KuljettajaIndex</code>, <code>AikatauluIndex</code>) for fast ID and timetable lookups plus the <code>AsiakkaidenKäyttämätLinjat</code> view tracking passenger boarding volumes per line for fleet capacity planning.</li>
           </ul>
+
+          <h3 class="sub-heading">Selected SQL Highlights (Translated Comments from 23 Use-Case Queries)</h3>
+          <pre class="code-block"><code>-- Use Case #6: Find on-duty drivers qualified for Line 100 who have no overlapping trip
+SELECT Kuljettaja.tunnus, Kuljettaja.nimi
+FROM Kuljettaja
+JOIN Tyovuoro ON Kuljettaja.tunnus = Tyovuoro.kuljettajaTunnus
+JOIN Linjapatevyys ON Kuljettaja.tunnus = Linjapatevyys.kuljettajatunnus
+WHERE (Tyovuoro.alkuAika &lt; '2025-04-20 10:00'
+   AND '2025-04-22 12:00' &lt; Tyovuoro.loppuAika
+   AND linjaNro = '100' AND ajokerrat &gt; 1)
+  AND Kuljettaja.tunnus NOT IN (
+    SELECT Kuljettaja.tunnus
+    FROM Kuljettaja
+    JOIN TyoAjo ON Kuljettaja.tunnus = TyoAjo.kuljettajaTunnus
+    JOIN Ajokerta ON TyoAjo.ajoTunnus = Ajokerta.ajoTunnus
+    JOIN Aikataulu ON (Ajokerta.linjaNro = Aikataulu.linjaNro
+                   AND Ajokerta.lahtoaika = Aikataulu.lahtoaika
+                   AND Aikataulu.aikataulutyyppi = 'arki')
+    WHERE ('2025-04-20' &lt; Ajokerta.lahtoaika
+       AND '2025-04-22 12:00' &lt; Ajokerta.lahtoaika + Aikataulu.paatepysakkiAika - Aikataulu.lahtoaika)
+  );
+
+-- Schema Integrity Example: Vehicle type capacity &amp; fuel validation
+CREATE TABLE Ajoneuvotyyppi (
+  tyyppi TEXT NOT NULL PRIMARY KEY,
+  istumapaikat INTEGER,
+  seisomapaikat INTEGER,
+  polttoaineTyyppi TEXT,
+  CHECK ((istumapaikat &gt;= 0 AND seisomapaikat &gt;= 0)
+     AND (istumapaikat &gt; 0 OR seisomapaikat &gt; 0)
+     AND polttoaineTyyppi IN ('diesel', 'bensa', 'sähkö'))
+);</code></pre>
         </div>
       </section>
 
+      <!-- 4. Concrete Outcomes -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-card-value">22</div>
-            <div class="metric-card-label">BCNF-verified relations</div>
+            <div class="metric-card-label">BCNF-verified SQLite relations</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">23</div>
-            <div class="metric-card-label">Complex SQL use-case queries</div>
+            <div class="metric-card-value">23 Queries</div>
+            <div class="metric-card-label">Operational &amp; analytical SQL use cases</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">10</div>
-            <div class="metric-card-label">Constraint-failure integrity tests</div>
+            <div class="metric-card-value">10 Tests</div>
+            <div class="metric-card-label">Constraint-failure write-rejection checks</div>
           </div>
           <div class="metric-card">
             <div class="metric-card-value">3 / 1</div>
-            <div class="metric-card-label">Indexes / Analytics view</div>
+            <div class="metric-card-label">Targeted indexes / Analytics view</div>
           </div>
         </div>
       </section>
 
+      <!-- 5. Direct Links -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">SQL Schema &amp; Queries on GitHub (Add URL)</span>
-          <span class="btn btn--disabled">Full Finnish Report PDF on Drive (Add URL)</span>
+          <span class="btn btn--disabled">Full Finnish Documentation PDF on Drive (Add External URL)</span>
         </div>
       </section>
 
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Export crisp UML PNG, add English 1-page summary + sample SQL query block (e.g., qualified substitute driver query), and link full Finnish PDF via Google Drive.
-      </div>
-
       <nav class="page-nav" aria-label="Project navigation">
-        <a class="btn btn--secondary" href="./bsc-thesis-object-search.html">← Previous: B.Sc. Thesis</a>
+        <a class="btn btn--secondary" href="./autonomous-robot-ekf-localization.html">← Previous: EKF Localization</a>
         <a class="btn btn--secondary" href="./hourly-junction-traffic-ml.html">Next: Junction Traffic ML →</a>
       </nav>
     </div>

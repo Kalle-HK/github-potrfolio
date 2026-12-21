@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LLM-Driven Soft-PLC Robotic Arm — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Soft-PLC architecture integrated with an LLM workflow to plan and execute pick-and-place tasks on a robotic arm.">
+  <title>Pick-and-Place 3-Cylinder Manipulator Control (IEC 61499 &amp; LLM-Assisted Engineering) — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="IEC 61499 Basic Function Block controller (Controller3) for a 3-cylinder pneumatic pick-and-place robotic arm combining LLM-assisted synthesis with formal atomic requirements (R1-R63) and live HMI debugging.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -38,21 +38,20 @@
         <div class="breadcrumb">
           <a href="../index.html">Home</a><span>/</span>
           <a href="./index.html">Projects</a><span>/</span>
-          <span>llm-soft-plc-robotic-arm</span>
+          <span>pick-and-place-iec61499</span>
         </div>
         <div class="card-meta">
           <span class="badge badge--flagship">Flagship</span>
-          <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
-          <span class="badge badge--cleanup">Needs Cleanup</span>
+          <span class="badge badge--robotics">Industrial Automation · Event-Driven Control · AI-Assisted PLC</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
-        <h1>LLM-Driven Soft-PLC Robotic Arm</h1>
+        <h1>Pick-and-Place 3-Cylinder Manipulator Control (IEC 61499 &amp; LLM-Assisted Engineering)</h1>
         <p class="project-subtitle">
-          Soft-PLC architecture integrated with an LLM workflow to plan and execute pick-and-place tasks on a robotic arm.
+          IEC 61499 Basic Function Block controller (<code>Controller3</code>) for a three-cylinder pneumatic pick-and-place robotic arm with vacuum gripper — combining LLM-assisted controller synthesis with formal atomic requirements (R1–R63), live HMI simulation debugging, and manual ECC state-machine refinement.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Course</span>
+          <span><strong>Context:</strong> Aalto University — ELEC-E8102 Distributed &amp; Intelligent Automation Systems D (Autumn 2026)</span>
           <span><strong>Priority:</strong> Flagship (V1)</span>
-          <span><strong>Domain:</strong> Industrial Automation &amp; Robotics</span>
         </div>
       </div>
     </section>
@@ -60,84 +59,161 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Live HMI Simulation &amp; Stop Interlock Demo</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/llm-soft-plc.gif" data-asset-alt="LLM-Driven Soft-PLC Robotic Arm demonstration">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/llm-soft-plc.gif</div>
-              <div class="thumb-placeholder-note">Planned media: Clean system architecture diagram &amp; short pick-and-place demo clip.</div>
-            </div>
+          <div class="visual-hook-stage visual-hook-stage--media">
+            <video controls muted loop playsinline poster="../assets/media/pick-and-place-iec61499/cover-hmi-demo.png">
+              <source src="../assets/media/pick-and-place-iec61499/pnp-stop-interlock-demo.mp4" type="video/mp4">
+              <img src="../assets/media/pick-and-place-iec61499/pnp-stop-interlock-demo.gif" alt="IEC 61499 3-cylinder pick-and-place HMI stop interlock demo">
+            </video>
           </div>
           <div class="visual-hook-caption">
-            <span>Drop <code>llm-soft-plc.gif</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Local / Course repo</span>
+            <span>EcoStruxure Automation Expert (EAE) HMI verification run (9 s) showing atomic cycle completion and Stop interlock (R8 &amp; R43).</span>
+            <span>Looping GIF preview also generated for home card.</span>
           </div>
         </div>
       </section>
 
       <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
         <div class="panel">
           <p>
-            Industrial robotic arms typically rely on rigid, pre-programmed PLC sequences that are costly to adapt when task orders change.
-            This project bridges high-level LLM task planning with a deterministic soft-PLC control layer to safely plan and execute pick-and-place operations.
+            Developing safety-interlocked, multi-path industrial state machines manually is error-prone — subtle mistakes in actuator interlocks, timer handoffs, or multi-workpiece queue transitions can easily deadlock a pneumatic manipulator or damage hardware.
+          </p>
+          <p>
+            This project designs, implements, and verifies an IEC 61499 Basic Function Block controller (<code>Controller3</code>) for a three-cylinder pneumatic Pick-and-Place (PnP) robotic arm equipped with a vacuum gripper. Combining LLM-assisted controller synthesis in VS Code (<code>fb-IDE</code> / FB Assistant) with formal atomic requirements engineering, live HMI simulation debugging, manual ECC refinement, and a full requirements traceability matrix, the project demonstrates both industrial control rigor and practical human-in-the-loop AI engineering.
           </p>
         </div>
       </section>
 
       <!-- 3. System & Trade-offs -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> Physical System, Safety Interlocks &amp; Hybrid LLM Workflow</h2>
         <div class="panel">
           <ul class="tag-list">
-            <li class="tag">Soft-PLC</li>
-            <li class="tag">LLM Integration</li>
-            <li class="tag">Industrial Automation</li>
-            <li class="tag">Robotics</li>
+            <li class="tag">IEC 61499</li>
+            <li class="tag">EcoStruxure Automation Expert (EAE)</li>
+            <li class="tag">Execution Control Charts (ECC)</li>
+            <li class="tag">Structured Text (ST)</li>
+            <li class="tag">fb-IDE &amp; FB Assistant</li>
+            <li class="tag">E_DELAY Timers</li>
+            <li class="tag">.fbtest.js Verification</li>
+            <li class="tag">Requirements Traceability</li>
           </ul>
           <p>
-            <em>Detailed architecture &amp; trade-offs content coming soon.</em> Planned sections:
+            The manipulator pairs two cascaded horizontal pneumatic cylinders (<code>h1</code>, <code>h2</code>) to address four discrete positions — Tray 0 (gravity output chute, both retracted) and input Trays 1, 2, and 3 — with a single-acting, spring-return vertical cylinder (<code>vExtend</code>) and a vacuum suction cup with grip confirmation feedback. Control logic is implemented purely through explicit ECC states, 16 TRUE/FALSE Structured Text algorithms, and event-driven delays (<code>StartT1</code> / <code>T1Q</code>) without busy-wait loops.
           </p>
+
+          <h3 class="sub-heading">Tray Programs &amp; Priority Queue</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Program</th>
+                  <th>Priority</th>
+                  <th>Action Sequence</th>
+                  <th>Key Operational Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tray 1 (R1)</strong></td>
+                  <td>1 (Highest)</td>
+                  <td><code>1 → lower → grip → lift → delay → 0 → lower → drop → lift</code></td>
+                  <td>Picks part from Tray 1, executes an elevated dwell delay via <code>StartT1/T1Q</code> before retracting to Tray 0, then drops and lifts.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tray 2 (R2)</strong></td>
+                  <td>2</td>
+                  <td><code>2 → lower → grip → lift → 1 → 3 → 0 → lower → drop → lift</code></td>
+                  <td>Picks from Tray 2 and routes through intermediate waypoints (Tray 1 → Tray 3 → Tray 0) with the head retracted and suction held before immediate release.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tray 3 (R3)</strong></td>
+                  <td>3</td>
+                  <td><code>3 → lower → grip → lift → 2 → 0 → lower → delay → drop → lift</code></td>
+                  <td>Picks from Tray 3, routes via Tray 2 to Tray 0, lowers onto the chute, holds downward position and suction until <code>T1Q</code> expires, then releases and lifts.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Hardware Safety Interlocks</h3>
           <ul class="bullet-list">
-            <li><strong>Control/Planning Split:</strong> Separating non-deterministic LLM task planning from deterministic soft-PLC state execution and safety checks.</li>
-            <li><strong>Communication Interface:</strong> How task commands, state feedback, and error handling flow between the LLM workflow and the soft-PLC runtime.</li>
-            <li><strong>Constraints &amp; Guardrails:</strong> Action validation, workspace bounds, and failure recovery during pick-and-place sequences.</li>
+            <li><strong>Vertical–Horizontal Mutual Exclusion (R60 &amp; R61):</strong> Both horizontal drives remain idle during all vertical motions; horizontal travel is permitted only while the vertical-up sensor (<code>vretracted</code>) is active.</li>
+            <li><strong>Gripper Safety (R62):</strong> Vacuum suction activates only after confirming the vertical head is fully lowered (<code>vextended</code>) at the selected input tray.</li>
+            <li><strong>Actuator Conflict Protection (R63):</strong> Extend and retract signals for the same horizontal cylinder are never simultaneously TRUE.</li>
+            <li><strong>Cycle Integrity &amp; Stop Interlock (R8 &amp; R43):</strong> Active pickup-and-place cycles run atomically without preemption by new arrivals; activating <code>stop</code> prevents new cycles from starting.</li>
           </ul>
+
+          <h3 class="sub-heading">Iterative Hybrid Workflow (LLM Synthesis + Human-in-the-Loop Debugging)</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Version</th>
+                  <th>Method</th>
+                  <th>Engineering Issue Identified</th>
+                  <th>Resolution &amp; Verification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Controller0</code></td>
+                  <td>LLM Synthesis (Prompts 1–2)</td>
+                  <td>Initial full ECC generation from structured verbal specification and atomic requirement list.</td>
+                  <td>Generated 3 separate tray chains and 16 requirement-tagged ST algorithms; verified <strong>11/11 isolated FB unit tests</strong> passing.</td>
+                </tr>
+                <tr>
+                  <td><code>Controller1 → Controller2</code></td>
+                  <td>HMI Debug + LLM Refinement (Prompt 3)</td>
+                  <td>Live HMI remained deadlocked in <code>WAIT</code> because startup guards over-constrained <code>s0/pp0</code> and the HMI Container wrapper still referenced an older controller block.</td>
+                  <td>Re-mapped Container to <code>Controller2</code>, aligned startup guards with <code>REQ[start &amp; ppX &amp; vretracted &amp; NOT stop]</code>, and passed <strong>19/19 FB + Container tests</strong>. Recovered from an EAE IDE crash caused by out-of-scope Container edits.</td>
+                </tr>
+                <tr>
+                  <td><code>Controller3</code> (Final)</td>
+                  <td>Manual ECC Engineering</td>
+                  <td>Multi-workpiece tests required manually re-pressing Start between consecutive trays instead of draining the queue automatically; LLM API quota hit rate limit (HTTP 429).</td>
+                  <td>Manually re-engineered exit transitions at the end of all three lift-out states (<code>R110/R111</code>, <code>R211/R212</code>, <code>R312/R313</code>) to chain directly into the highest-priority remaining occupied tray before returning to Wait.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       <!-- 4. Concrete Outcomes -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes &amp; Verification</h2>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-card-value">End-to-End</div>
-            <div class="metric-card-label">LLM planning → Soft-PLC execution</div>
+            <div class="metric-card-value">R1–R63</div>
+            <div class="metric-card-label">Atomic requirements mapped in traceability matrix</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">Pick &amp; Place</div>
-            <div class="metric-card-label">Robotic arm task automation</div>
+            <div class="metric-card-value">19 / 19</div>
+            <div class="metric-card-label">Automated FB + Container tests passing</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">TBD Metrics</div>
-            <div class="metric-card-label">Add cycle time &amp; success rate</div>
+            <div class="metric-card-value">16 ST Algos</div>
+            <div class="metric-card-label">Pure event-driven ECC without busy-wait loops</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">3 Trays</div>
+            <div class="metric-card-label">Automatic priority queue draining (Controller3)</div>
           </div>
         </div>
       </section>
 
       <!-- 5. Direct Links -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links &amp; Related Work</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">GitHub Repo (Add URL)</span>
-          <span class="btn btn--disabled">Demo Video / Drive Report (Add URL)</span>
+          <span class="btn btn--disabled">Full Verification Videos / Traceability Matrix on Drive (Add URL)</span>
+          <a class="btn btn--secondary" href="./decentralized-elevator-iec61499.html">Related IEC 61499 Project: Decentralized Elevator →</a>
         </div>
       </section>
-
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Write clean system diagram, record short demo clip, and populate repository &amp; demo links.
-      </div>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./river-rush.html">← Previous: River Rush</a>

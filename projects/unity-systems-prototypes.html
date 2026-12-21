@@ -43,7 +43,7 @@
         <div class="card-meta">
           <span class="badge badge--bundle">Bundled Showcase · 3 Prototypes</span>
           <span class="badge badge--gamedev">Game Development &amp; Interactive Prototypes</span>
-          <span class="badge badge--draft">Draft</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
         <h1>Unity Systems &amp; Prototypes</h1>
         <p class="project-subtitle">
@@ -70,29 +70,34 @@
           <a class="btn btn--secondary" href="./river-rush.html">See River Rush →</a>
         </div>
 
-        <div class="visual-hook" style="margin-bottom: 1.25rem;">
-          <div class="visual-hook-stage" style="min-height: 240px;" data-asset-src="../assets/images/mergetest.png" data-asset-alt="MergeTest gameplay screenshot">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/mergetest.png</div>
-              <div class="thumb-placeholder-note">Planned media: Captured gameplay screenshots showing raft splitting, reconnecting, and auto-merging tiles.</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>mergetest.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: MergeTest.docx + Unity project</span>
-          </div>
-        </div>
-
         <p>
-          Unity 2D proof-of-concept precursor to <strong>River Rush</strong>: rotate and steer a modular raft to catch and merge incoming tiles into upgraded versions, reconnect split raft halves on collision, crunch items into compact materials to craft paddles or refining stations, and unlock movement/auto-merge upgrades.
+          MergeTest is a proof-of-concept game where the player controls a raft and rotates and moves it to combine incoming tiles as seen best. The game introduces tiles that can merge, so picking up a tile and placing it on another upgrades it into a stronger version.
         </p>
-        <div class="card-metric">Early raft-splitting/reconnecting &amp; auto-merge mechanics that evolved into River Rush</div>
+        <p>
+          Hazards must be avoided so the boat does not split in half — and if the boat splits, the two halves can be reconnected by colliding them back together. Picked-up items can be crunched into compact materials (such as wood and string) to upgrade floor tiles, craft paddles for movement/rotation, or build refining factories on top of the boat base. Unlockable upgrades accelerate raft rotation/translation and enable auto-merging incoming tiles on impact.
+        </p>
+        <div class="card-metric">Early raft-splitting/reconnecting, item crunching &amp; auto-merge mechanics that evolved into River Rush</div>
         <ul class="tag-list">
           <li class="tag">Rapid Prototyping</li>
           <li class="tag">Unity 2D Physics</li>
           <li class="tag">C#</li>
           <li class="tag">Modular Crafting Loops</li>
         </ul>
+
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/mergetest-raft.png" alt="MergeTest modular raft floating on water">
+            <figcaption>Modular raft catching incoming tiles in flowing water.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/mergetest-holding-tile.png" alt="Player holding and placing a raft tile in MergeTest">
+            <figcaption>Player holding and positioning a tile to merge or attach onto the raft.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/mergetest-paddle-spin.png" alt="Raft spinning using crafted paddles in MergeTest">
+            <figcaption>Boat rotating after crunching tiles into wood &amp; string to craft paddles.</figcaption>
+          </figure>
+        </div>
       </article>
 
       <!-- Prototype 2: Scroondendeerus -->
@@ -107,23 +112,13 @@
           </div>
         </div>
 
-        <div class="visual-hook" style="margin-bottom: 1.25rem;">
-          <div class="visual-hook-stage" style="min-height: 240px;" data-asset-src="../assets/images/scroondendeerus.png" data-asset-alt="Scroondendeerus hex grid and UI inspector screenshot">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/scroondendeerus.png</div>
-              <div class="thumb-placeholder-note">Planned media: Hex-grid economy &amp; ScriptableObject UI inspector screenshots.</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>scroondendeerus.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Scroondendeerus.docx + Unity project</span>
-          </div>
-        </div>
-
         <p>
-          Unity 2D hex-grid city-builder prototype where placed tiles (Forest, Farm, Well, etc.) communicate to balance production, consumption, workers, and storage — complete with adjacency bonuses, card-selection UI, hover stat popups, and ScriptableObject-driven tile definitions.
+          A hex-grid city-builder prototype about growing a city as large as possible before running out of building tiles. Placed tiles communicate automatically with each other to balance production, consumption, workers, and storage, letting the player focus on scaling up the layout and managing surpluses, shortages, and future city defense.
         </p>
-        <div class="card-metric">Inter-tile resource network with adjacency multipliers &amp; ScriptableObject tile definitions</div>
+        <p>
+          Adjacent tiles grant synergy bonuses (for example, multiple adjacent Farm tiles produce extra food). Every tile is authored as a Unity <code>ScriptableObject</code> for clean extensibility, backed by bottom card-selection UI and hover stat popups inspecting production, worker requirements, and storage capacity.
+        </p>
+        <div class="card-metric">Inter-tile resource network with adjacency multipliers, hover inspectors &amp; ScriptableObject tile definitions</div>
         <ul class="tag-list">
           <li class="tag">Unity C#</li>
           <li class="tag">ScriptableObjects</li>
@@ -131,6 +126,25 @@
           <li class="tag">Resource Economy</li>
           <li class="tag">UI Tooling</li>
         </ul>
+
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/scroondendeerus-city-cards.png" alt="Scroondendeerus hex city with selectable Forest Farm Well cards">
+            <figcaption>Hex-grid city with bottom tile-card selection UI (Forest, Farm, Well) and resource overlay.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/scroondendeerus-forest-stats.png" alt="Scroondendeerus Forest tile stat popup">
+            <figcaption>Expanded hex cluster displaying hovered Forest production, requirements, and storage stats.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/scroondendeerus-well-popup.png" alt="Scroondendeerus Well UI stat popup">
+            <figcaption>Focused hover inspector showing Well production (Water 1500), Workers (5/5), and Storage (0/1000).</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/scroondendeerus-hierarchy.png" alt="Scroondendeerus Unity scene hierarchy">
+            <figcaption>Unity scene hierarchy organizing Grid tilemaps, TileSelector, GameManager, and UI stats window.</figcaption>
+          </figure>
+        </div>
       </article>
 
       <!-- Prototype 3: HexCityBuilder -->
@@ -145,23 +159,13 @@
           </div>
         </div>
 
-        <div class="visual-hook" style="margin-bottom: 1.25rem;">
-          <div class="visual-hook-stage" style="min-height: 240px;" data-asset-src="../assets/images/hexcitybuilder-astar.png" data-asset-alt="HexCityBuilder A* road routing screenshot">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/hexcitybuilder-astar.png</div>
-              <div class="thumb-placeholder-note">Planned media: Highlighted A* road-routing &amp; card-dealing UI screenshots.</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>hexcitybuilder-astar.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: HexCityBuilder.docx + Unity project</span>
-          </div>
-        </div>
-
         <p>
-          Early Unity 2D proof-of-concept combining timed card dealing (every 10 seconds), tile-based fog-of-war expansion, ScriptableObject cards/items, and produced goods physically traversing road networks via A* pathfinding to requesting buildings.
+          An early Unity 2D proof-of-concept demonstrating timed card dealing every 10 seconds, card interactions, fog-of-war territory expansion (each placed tile reveals surrounding buildable yellow zones around the City Center), and road-connected city logistics.
         </p>
-        <div class="card-metric">A* road-network pathfinding for physical goods · Fog-of-war expansion · 10s card-dealing loop</div>
+        <p>
+          Tiles, cards, and items are implemented via <code>ScriptableObjects</code> so new building types expand smoothly. Produced goods physically spawn and traverse the player's road network using an <strong>A* pathfinding algorithm</strong> to reach requesting buildings.
+        </p>
+        <div class="card-metric">A* road-network pathfinding for physical goods · Fog-of-war expansion · 10 s card-dealing loop</div>
         <ul class="tag-list">
           <li class="tag">A* Pathfinding</li>
           <li class="tag">Unity Tilemaps</li>
@@ -169,11 +173,26 @@
           <li class="tag">C#</li>
           <li class="tag">Logistics Simulation</li>
         </ul>
-      </article>
 
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Drop the captured screenshots (<code>mergetest.png</code>, <code>scroondendeerus.png</code>, <code>hexcitybuilder-astar.png</code>) into <code>assets/images/</code> and attach any repo or archive links.
-      </div>
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/hexcitybuilder-astar-roads.png" alt="Produced goods traversing roads via A* pathfinding in HexCityBuilder">
+            <figcaption>Produced resources physically traveling along road tiles via A* pathfinding to requesting buildings.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/hexcitybuilder-fog-cards.png" alt="HexCityBuilder fog-of-war revealed build zones and card hand">
+            <figcaption>Revealed buildable zones (yellow areas), connected roads, and 10-second card hand at bottom.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/hexcitybuilder-initial-cards.png" alt="HexCityBuilder starting card hand City Center Bakery Farm Barracks">
+            <figcaption>Initial turn card generation: City Center, Bakery, Farm, and Barracks ScriptableObject cards.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/unity-systems-prototypes/hexcitybuilder-hierarchy.png" alt="HexCityBuilder Unity project hierarchy">
+            <figcaption>Unity hierarchy structuring GameManager, Tilemap grids, and dynamically spawned playable card clones.</figcaption>
+          </figure>
+        </div>
+      </article>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./hourly-junction-traffic-ml.html">← Previous: Junction Traffic ML</a>

@@ -1092,7 +1092,8 @@ code {
 
   .card-grid,
   .card-grid--two,
-  .leadership-grid {
+  .leadership-grid,
+  .media-gallery {
     grid-template-columns: 1fr;
   }
 
@@ -1101,3 +1102,127 @@ code {
     padding: 0.5rem 0;
   }
 }
+
+/* Media Gallery, Video Players, Data Tables & Code Blocks */
+.visual-hook-stage video {
+  width: 100%;
+  max-height: 500px;
+  border-radius: var(--radius-sm);
+  background: #000000;
+  display: block;
+}
+
+.visual-hook-stage--media {
+  padding: 0.75rem;
+  min-height: 0;
+  background-image: none;
+}
+
+.visual-hook-stage--media img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: var(--bg-subtle);
+}
+
+.media-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.media-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.media-card img,
+.media-card video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--bg-subtle);
+  display: block;
+}
+
+.media-card video {
+  background: #000000;
+}
+
+.media-card figcaption {
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.68rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.code-block {
+  margin: 1rem 0;
+  padding: 1rem 1.15rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.code-block code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.sub-heading {
+  margin: 1.35rem 0 0.55rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+

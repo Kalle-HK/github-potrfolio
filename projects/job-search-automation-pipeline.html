@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automated Job-Search &amp; Application Pipeline — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="End-to-end automation built with Google Apps Script, Python (google-genai), and Gemini API to search roles, deduplicate in Sheets, and draft motivation letters.">
+  <title>Job Scout — Automated AI Job Discovery &amp; Application Pipeline — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Serverless Google Apps Script + Gemini API automation searching active EN/FI engineering roles, deduplicating against Google Sheets/Docs, archiving run telemetry, and drafting tailored motivation letters via a Web App endpoint.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -38,21 +38,20 @@
         <div class="breadcrumb">
           <a href="../index.html">Home</a><span>/</span>
           <a href="./index.html">Projects</a><span>/</span>
-          <span>job-search-automation-pipeline</span>
+          <span>job-scout</span>
         </div>
         <div class="card-meta">
           <span class="badge badge--flagship">Flagship</span>
-          <span class="badge badge--ai">AI, Machine Learning &amp; Workflow Automation</span>
-          <span class="badge badge--cleanup">Needs Cleanup</span>
+          <span class="badge badge--ai">Workflow Automation · Applied AI · Serverless Integration</span>
+          <span class="badge badge--draft">Needs Pipeline Diagram</span>
         </div>
-        <h1>Automated Job-Search &amp; Application Pipeline</h1>
+        <h1>Job Scout — Automated AI Job Discovery &amp; Application Pipeline</h1>
         <p class="project-subtitle">
-          End-to-end automation built with Google Apps Script, Python (<code>google-genai</code>), and Gemini API models that searches open engineering roles, deduplicates against a Google Sheets tracker, and drafts tailored motivation letters via a Web App endpoint.
+          Serverless Google Apps Script and Gemini API pipeline that automatically searches active English and Finnish engineering openings, filters expired/senior/already-applied roles, archives dated telemetry into Google Docs tabs, sends HTML Gmail digests, and drafts tailored motivation letters on demand via an interactive Web App endpoint.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Personal</span>
-          <span><strong>Priority:</strong> Flagship (V1)</span>
-          <span><strong>Stack:</strong> Python · Gemini API · Apps Script · Sheets API</span>
+          <span><strong>Timeline:</strong> December 2026 – Present</span>
+          <span><strong>Stack:</strong> Google Apps Script · Gemini API · Python (<code>google-genai</code>) · Workspace APIs</span>
         </div>
       </div>
     </section>
@@ -62,69 +61,144 @@
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/job-pipeline-flow.png" data-asset-alt="Automated Job-Search Pipeline data-flow diagram">
+          <div class="visual-hook-stage" data-asset-src="../assets/media/job-scout/cover-job-scout-flow.png" data-asset-alt="Job Scout serverless multi-stage pipeline flowchart">
             <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/job-pipeline-flow.png</div>
-              <div class="thumb-placeholder-note">Planned media: Clean end-to-end pipeline flowchart &amp; anonymized Google Sheets / Web App UI screenshots.</div>
+              <div class="visual-hook-path">assets/media/job-scout/cover-job-scout-flow.png</div>
+              <div class="thumb-placeholder-note">Visual pending: End-to-end 3-stage pipeline diagram &amp; anonymized Gmail HTML digest / Google Docs telemetry tab screenshot.</div>
             </div>
           </div>
           <div class="visual-hook-caption">
-            <span>Drop <code>job-pipeline-flow.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Apps Script / Python repo</span>
+            <span>Drop <code>cover-job-scout-flow.png</code> into <code>assets/media/job-scout/</code> to render automatically.</span>
+            <span>No image or video was included in the dump for this project.</span>
           </div>
         </div>
       </section>
 
       <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
         <div class="panel">
           <p>
-            Manually scanning multiple job boards, avoiding duplicate listings, and writing tailored application drafts for engineering roles is repetitive and time-consuming.
-            This pipeline automates role discovery, deduplication, and first-draft generation while keeping human review firmly in the loop through Google Sheets and a custom Web App endpoint.
+            Searching for relevant trainee, part-time, and junior engineering roles across fragmented Finnish and English job boards is repetitive and noisy. Postings frequently expire without notice, target senior engineers, duplicate across aggregators, or bury eligibility criteria behind third-party redirects.
+          </p>
+          <p>
+            Job Scout turns Google Workspace documents into a zero-maintenance configuration, state, and telemetry layer orchestrated by Apps Script and grounded Gemini API models — delivering verified, scored opportunities straight to email with one-click motivation letter drafting.
           </p>
         </div>
       </section>
 
-      <!-- 3. System & Trade-offs -->
+      <!-- 3. Architecture & Engineering Challenges -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> System Architecture &amp; Engineering Challenges</h2>
         <div class="panel">
           <ul class="tag-list">
-            <li class="tag">Python</li>
-            <li class="tag">google-genai</li>
-            <li class="tag">Gemini API</li>
-            <li class="tag">Google Apps Script</li>
-            <li class="tag">Google Sheets API</li>
-            <li class="tag">Web App Automation</li>
+            <li class="tag">Google Apps Script (JS)</li>
+            <li class="tag">Gemini API (Interactions / Search Grounding / URL Context)</li>
+            <li class="tag">Python (google-genai)</li>
+            <li class="tag">Apps Script Web App (doGet/doPost)</li>
+            <li class="tag">PropertiesService &amp; LockService</li>
+            <li class="tag">Docs / Drive / Gmail / Sheets APIs</li>
           </ul>
-          <p>
-            <em>Detailed pipeline architecture &amp; prompt-engineering notes coming soon.</em> Planned breakdown:
-          </p>
-          <ul class="bullet-list">
-            <li><strong>Discovery &amp; Deduplication:</strong> Automated job search stage matched against an existing Google Sheets tracker to prevent duplicate entries.</li>
-            <li><strong>LLM Drafting Endpoint:</strong> Python (<code>google-genai</code>) + Gemini API + Apps Script Web App generating role-tailored motivation letter drafts from structured project/CV context.</li>
-            <li><strong>Operational Trade-offs:</strong> Serverless Google Workspace hosting (zero infra cost) vs. quota management and secret hygiene.</li>
-          </ul>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Components &amp; Tools</th>
+                  <th>Responsibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Input &amp; State</strong></td>
+                  <td>Google Docs (<code>Profile_job_search</code>, <code>Draft Letter Profile</code>, <code>Already Applied List</code>), Sheets, <code>PropertiesService</code> (<code>seen_jobs.json</code>)</td>
+                  <td>Stores XML/Markdown candidate profile, cover-letter proof points, API secrets, and deduplication state excluding already-applied or previously alerted roles.</td>
+                </tr>
+                <tr>
+                  <td><strong>Orchestration &amp; AI</strong></td>
+                  <td>Time-driven triggers, <code>LockService</code>, <code>UrlFetchApp</code>, Gemini Interactions API (<code>google_search</code>, <code>url_context</code>), Python 3-stage pipeline</td>
+                  <td>Prevents overlapping runs, executes bilingual web-grounded discovery, verifies live URLs, scores candidate fit (1–10), and drafts tailored motivation letters.</td>
+                </tr>
+                <tr>
+                  <td><strong>Output &amp; Action</strong></td>
+                  <td>Multi-tab Google Docs archive (<code>Job Scout Output</code>, <code>Draft Letter Outputs</code>), Gmail HTML digests, Web App (<code>doGet/doPost</code>)</td>
+                  <td>Logs dated run metrics &amp; timing telemetry per tab, sends scannable email alerts, and exposes clickable job-ID buttons triggering on-demand cover letters.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Key Engineering Challenges &amp; Solutions</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Challenge</th>
+                  <th>Root Cause</th>
+                  <th>Implemented Solution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Apps Script 6-Min Limit</strong></td>
+                  <td>Live web-grounded search + reasoning calls take ~170–250 s, risking timeout when combined with link checks and drafting.</td>
+                  <td>Decoupled discovery from scoring/formatting, added sharded 3-stage pipeline (search shards → batch <code>url_context</code> verify → async <code>background=True</code> deep ranking).</td>
+                </tr>
+                <tr>
+                  <td><strong>Hallucinated / Opaque URLs</strong></td>
+                  <td>Search snippets expose redirects or omit raw ATS URLs, tempting LLMs to fabricate links.</td>
+                  <td>Enforced <code>url_context</code> verification with an explicit <em>"Link not verified"</em> fallback paired with exact employer portal, title, and requisition ID.</td>
+                </tr>
+                <tr>
+                  <td><strong>Duplicate Alerts &amp; False Positives</strong></td>
+                  <td>Rolling listings resurface on recurring runs; loose matching floods irrelevant roles.</td>
+                  <td>Combined persistent <code>seen_jobs.json</code> + multi-tab <code>Already Applied List</code>, calibrated a ~60% core-requirement threshold, and ran negative cross-domain tests.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <!-- 4. Concrete Outcomes -->
+      <!-- 4. Concrete Outcomes & Telemetry -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <h2 class="template-block-heading"><span class="step-num">4</span> Iterative Development &amp; Measured Telemetry</h2>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-card-value">End-to-End</div>
-            <div class="metric-card-label">Search → Dedup → Tailored Draft</div>
+            <div class="metric-card-value">11–17 Roles</div>
+            <div class="metric-card-label">Verified EN/FI matches per production run</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">Zero Infra</div>
-            <div class="metric-card-label">Runs on Apps Script + Python</div>
+            <div class="metric-card-value">7.2–7.5 / 10</div>
+            <div class="metric-card-label">Average candidate fit score across runs</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">Web App API</div>
-            <div class="metric-card-label">On-demand Gemini letter drafting</div>
+            <div class="metric-card-value">0 False Pos.</div>
+            <div class="metric-card-label">Cross-domain Environmental Sciences negative test</div>
           </div>
+          <div class="metric-card">
+            <div class="metric-card-value">~173–215 s</div>
+            <div class="metric-card-label">Stage 1 discovery (+ 7–10 s Stage 2 scoring)</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap" style="margin-top: 1.25rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Version</th>
+                <th>Engineering Milestone</th>
+                <th>Measured Results &amp; Validation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>v0.1</strong> (Dec 4, 2026)</td><td>Initial Apps Script + Gemini integration &amp; first live web-grounded search</td><td>Smoke test: 1.0 s; first automation/robotics search: 242.35 s, 5 relevant roles.</td></tr>
+              <tr><td><strong>v0.2</strong> (Dec 5–6, 2026)</td><td>Stage 2 quantitative evaluation, score-spread telemetry, multi-tab Docs archival</td><td>Stage 1: 189–242 s; Stage 2: 5–10 s; 4–6 matched roles/run (avg fit 7.5/10).</td></tr>
+              <tr><td><strong>v0.3</strong> (Dec 7–8, 2026)</td><td>Bilingual EN/FI rules, Already Applied exclusion, Web App letter drafting</td><td>11–17 verified roles/run (avg 7.2–7.5/10). Negative test (Environmental Sciences profile on engineering query): <strong>0 false positives</strong> (avg 1.33/10) vs. 11 valid matches (avg 6.64/10) when matched.</td></tr>
+              <tr><td><strong>v1.0</strong> (Dec 11–20, 2026)</td><td>Production stabilization, requisition-ID fallback hardening &amp; scheduled runs</td><td>11–15 roles/run (~173–215 s + 7–10 s) tracking Helsinki-area trainee/junior roles across ABB, AMD, Caruna, Elomatic, GIM Robotics, Gofore, Granlund, ICEYE, Insta, Metsä Group, Siemens, Sweco, UPM, Visual Components &amp; WSP.</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -132,14 +206,9 @@
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">Sanitized GitHub Repo (Add URL)</span>
-          <span class="btn btn--disabled">Architecture / Demo (Add URL)</span>
+          <span class="btn btn--disabled">Sanitized GitHub Repo (Strip Secrets &amp; Add URL)</span>
         </div>
       </section>
-
-      <div class="callout callout--pending">
-        <strong>Pre-Launch Cleanup:</strong> Strip personal data and API keys before publishing repository; draw clean data-flow diagram and capture anonymized screenshots.
-      </div>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./handwriting-recognition-cnn.html">← Previous: Handwriting CNN</a>
