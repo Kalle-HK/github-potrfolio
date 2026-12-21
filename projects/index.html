@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Projects — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Complete filterable catalog of robotics, control systems, software, game development, AI, and automation projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Projects</span>
+        </div>
+        <h1>Project Catalog</h1>
+        <p class="project-subtitle">
+          All 18 technical projects organized into 15 dedicated pages (7 Flagship case studies, 6 Supporting projects, and 2 Bundled showcases).
+          Leadership highlights live on the <a href="../about.html#leadership">About &amp; Leadership</a> page.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" data-filter-bar data-filter-target="all-projects-grid">
+          <button class="filter-btn is-active" type="button" data-filter="all">All (15)</button>
+          <button class="filter-btn" type="button" data-filter="flagship">Flagship (7)</button>
+          <button class="filter-btn" type="button" data-filter="robotics">Robotics &amp; Control (6)</button>
+          <button class="filter-btn" type="button" data-filter="software">Software &amp; DB (3)</button>
+          <button class="filter-btn" type="button" data-filter="gamedev">Game Dev &amp; Unity (2)</button>
+          <button class="filter-btn" type="button" data-filter="ai">AI &amp; Automation (3)</button>
+          <button class="filter-btn" type="button" data-filter="scouting">Scouting Tech (1)</button>
+        </div>
+
+        <div class="card-grid" id="all-projects-grid">
+          <!-- Flagships -->
+          <article class="project-card" data-category="gamedev" data-tier="flagship">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--flagship">Flagship</span>
+                <span class="badge badge--gamedev">Game Dev &amp; Unity</span>
+                <span class="badge badge--cleanup">Needs Cleanup</span>
+              </div>
+              <h2 class="card-title"><a href="./river-rush.html">River Rush (2D Indie Game)</a></h2>
+              <p class="card-summary">Solo-built Unity 6.3 LTS 2D pixel-art game with modular raft building, keel/rudder hydrodynamics, procedural river chunks, F1 debug CLI, and 4x save-file optimization.</p>
+              <div class="card-metric">~48k LOC C# · 295 files · 93 asmdefs · 1,200 KB → 300 KB</div>
+              <div class="card-footer">
+                <a class="card-link" href="./river-rush.html">Open Page →</a>
+                <span class="stat-label">Personal</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="robotics" data-tier="flagship">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--flagship">Flagship</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
+                <span class="badge badge--cleanup">Needs Cleanup</span>
+              </div>
+              <h2 class="card-title"><a href="./llm-soft-plc-robotic-arm.html">LLM-Driven Soft-PLC Robotic Arm</a></h2>
+              <p class="card-summary">Soft-PLC architecture integrated with an LLM workflow to plan and execute pick-and-place tasks on a robotic arm.</p>
+              <div class="card-metric">Industrial soft-PLC execution + LLM task planning</div>
+              <div class="card-footer">
+                <a class="card-link" href="./llm-soft-plc-robotic-arm.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="robotics" data-tier="flagship">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--flagship">Flagship</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
+                <span class="badge badge--cleanup">Needs Cleanup</span>
+              </div>
+              <h2 class="card-title"><a href="./piirtobotti.html">Piirtobotti (Tic-Tac-Toe Drawing Robot)</a></h2>
+              <p class="card-summary">End-to-end mechatronics build of an Arduino drawing robot: Solid Edge CAD, 3D printing, wiring, and embedded C++ control.</p>
+              <div class="card-metric">Full hardware-to-software lifecycle</div>
+              <div class="card-footer">
+                <a class="card-link" href="./piirtobotti.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="robotics" data-tier="flagship">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--flagship">Flagship</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
+                <span class="badge badge--draft">Draft</span>
+              </div>
+              <h2 class="card-title"><a href="./minseg-balancing-robot.html">MinSeg Self-Balancing Robot (LQR)</a></h2>
+              <p class="card-summary">LQR state-feedback controller designed in MATLAB/Simulink for a physical balancing robot, bridging sim-to-real discrepancies.</p>
+              <div class="card-metric">Physical LQR validation + sim-vs-real analysis</div>
+              <div class="card-footer">
+                <a class="card-link" href="./minseg-balancing-robot.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai" data-tier="flagship">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--flagship">Flagship</span>
+                <span class="badge badge--ai">AI &amp; Automation</span>
+                <span class="badge badge--draft">Draft</span>
+              </div>
+              <h2 class="card-title"><a href="./handwriting-recognition-cnn.html">Handwriting Recognition CNN</a></h2>
+              <p class="card-summary">PyTorch CNN trained on self-collected handwriting samples, achieving ~85% accuracy via systematic regularization.</p>
+              <div class="card-metric">~85% accuracy on custom dataset</div>
+              <div class="card-footer">
+                <a class="card-link" href="./handwriting-recognition-cnn.html">Open Page →</a>
+                <span class="stat-label">Personal / Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai" data-tier="flagship">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--flagship">Flagship</span>
+                <span class="badge badge--ai">AI &amp; Automation</span>
+                <span class="badge badge--cleanup">Needs Cleanup</span>
+              </div>
+              <h2 class="card-title"><a href="./job-search-automation-pipeline.html">Automated Job-Search &amp; Application Pipeline</a></h2>
+              <p class="card-summary">Google Apps Script + Python (google-genai) + Gemini API pipeline searching roles, deduplicating in Sheets, and drafting tailored motivation letters.</p>
+              <div class="card-metric">Search + Sheets deduplication + Gemini Web App</div>
+              <div class="card-footer">
+                <a class="card-link" href="./job-search-automation-pipeline.html">Open Page →</a>
+                <span class="stat-label">Personal</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="software" data-tier="flagship">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--flagship">Flagship / Supporting</span>
+                <span class="badge badge--software">Software &amp; DB</span>
+                <span class="badge badge--cleanup">Needs Cleanup</span>
+              </div>
+              <h2 class="card-title"><a href="./fullstack-course-qa-webapp.html">Full-Stack Course &amp; Q&amp;A Web App</a></h2>
+              <p class="card-summary">Containerized SvelteKit + Tailwind + Deno + SQL Migrations (V1–V4) + Docker Compose web app with Playwright E2E tests.</p>
+              <div class="card-metric">Nested Q&amp;A + Auth + Controller/Repository + Playwright</div>
+              <div class="card-footer">
+                <a class="card-link" href="./fullstack-course-qa-webapp.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Supporting V1 -->
+          <article class="project-card" data-category="robotics" data-tier="supporting">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting · V1</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
+                <span class="badge badge--draft">Draft</span>
+              </div>
+              <h2 class="card-title"><a href="./bsc-thesis-object-search.html">B.Sc. Thesis: Object Search in Cluttered &amp; Constrained Spaces</a></h2>
+              <p class="card-summary">Aalto University thesis categorizing probabilistic, model-based, semantic, and learning-based robotic mechanical search methods.</p>
+              <div class="card-metric">4 families of mechanical search methods</div>
+              <div class="card-footer">
+                <a class="card-link" href="./bsc-thesis-object-search.html">Open Page →</a>
+                <span class="stat-label">Thesis</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="software" data-tier="supporting">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting · V1</span>
+                <span class="badge badge--software">Software &amp; DB</span>
+                <span class="badge badge--cleanup">Needs Cleanup</span>
+              </div>
+              <h2 class="card-title"><a href="./hsl-transit-database.html">HSL Public Transit Relational Database</a></h2>
+              <p class="card-summary">BCNF-verified SQLite schema modeling Helsinki-area public transit operations across 22 relations with 23 SQL queries and constraint tests.</p>
+              <div class="card-metric">22 BCNF relations · 3 indexes · 1 view · 23 queries</div>
+              <div class="card-footer">
+                <a class="card-link" href="./hsl-transit-database.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai" data-tier="supporting">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting · V1</span>
+                <span class="badge badge--ai">AI &amp; ML</span>
+                <span class="badge badge--draft">Draft</span>
+              </div>
+              <h2 class="card-title"><a href="./hourly-junction-traffic-ml.html">Hourly Junction Traffic Prediction</a></h2>
+              <p class="card-summary">Supervised ML regression predicting hourly vehicle counts across 3 junctions, comparing Polynomial vs. Decision Tree Regression.</p>
+              <div class="card-metric">43,776 datapoints · Decision Tree MSEs: 123.5, 28.9, 82.4</div>
+              <div class="card-footer">
+                <a class="card-link" href="./hourly-junction-traffic-ml.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bundled Showcases -->
+          <article class="project-card" data-category="gamedev" data-tier="bundle">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--bundle">Bundle (3 Prototypes)</span>
+                <span class="badge badge--gamedev">Game Dev &amp; Unity</span>
+                <span class="badge badge--draft">Draft</span>
+              </div>
+              <h2 class="card-title"><a href="./unity-systems-prototypes.html">Unity Systems &amp; Prototypes</a></h2>
+              <p class="card-summary">MergeTest (River Rush precursor), Scroondendeerus (hex city-builder economy), and HexCityBuilder (card dealing, fog-of-war &amp; A* road logistics).</p>
+              <div class="card-metric">A* pathfinding · ScriptableObjects · Raft R&amp;D origins</div>
+              <div class="card-footer">
+                <a class="card-link" href="./unity-systems-prototypes.html">Open Page →</a>
+                <span class="stat-label">Personal R&amp;D</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="scouting" data-tier="bundle">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--bundle">Bundle (2 Automations)</span>
+                <span class="badge badge--scouting">Scouting Tech</span>
+                <span class="badge badge--draft">Draft</span>
+              </div>
+              <h2 class="card-title"><a href="./google-workspace-automation.html">Google Workspace Automation</a></h2>
+              <p class="card-summary">Production Google Apps Script pipelines: Scout Newsletter-to-Website Sync and Calendar-triggered Automated Meeting Agenda Generator (JH x/2026).</p>
+              <div class="card-metric">Drive, Calendar &amp; Docs API event-driven ops</div>
+              <div class="card-footer">
+                <a class="card-link" href="./google-workspace-automation.html">Open Page →</a>
+                <span class="stat-label">Scouting</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Supporting Optional -->
+          <article class="project-card" data-category="robotics" data-tier="optional">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting · Optional</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
+                <span class="badge badge--draft">Draft</span>
+              </div>
+              <h2 class="card-title"><a href="./industrial-hot-water-tank-plc.html">Industrial Hot Water Tank PLC Control</a></h2>
+              <p class="card-summary">IEC 61131-3 Structured Control Language (SCL) water-level and temperature control logic with safety-critical alarm interlocks in CODESYS.</p>
+              <div class="card-metric">IEC 61131-3 SCL · CODESYS · Safety interlocks</div>
+              <div class="card-footer">
+                <a class="card-link" href="./industrial-hot-water-tank-plc.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="robotics" data-tier="optional">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting · Optional</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
+                <span class="badge badge--cleanup">Needs Cleanup</span>
+              </div>
+              <h2 class="card-title"><a href="./control-estimation-sysid-labs.html">Control, Estimation &amp; System ID Labs</a></h2>
+              <p class="card-summary">Graduate-level implementations across MPC/QP, Kalman &amp; Extended Kalman Filters, dead reckoning, Lyapunov stability, ARX, and SINDy.</p>
+              <div class="card-metric">Optimal control · Sensor fusion · System ID</div>
+              <div class="card-footer">
+                <a class="card-link" href="./control-estimation-sysid-labs.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="software" data-tier="optional">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting · Optional</span>
+                <span class="badge badge--software">Software &amp; DB</span>
+                <span class="badge badge--cleanup">Needs Cleanup</span>
+              </div>
+              <h2 class="card-title"><a href="./cpp-city-traffic-sim.html">C++ City Traffic Simulation</a></h2>
+              <p class="card-summary">Object-oriented C++ urban traffic simulator modeling intersection control, vehicle routing, and parking logic with automated test coverage.</p>
+              <div class="card-metric">OOP C++ · Discrete-event simulation · Automated tests</div>
+              <div class="card-footer">
+                <a class="card-link" href="./cpp-city-traffic-sim.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+        <a href="https://github.com/Kalle-HK/github-potrfolio" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

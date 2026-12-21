@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSL Public Transit Relational Database — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="BCNF-verified SQLite relational database modeling Helsinki-area public transit operations across 22 relations with 23 SQL queries and constraint-failure tests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>hsl-transit-database</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--supporting">Supporting · V1</span>
+          <span class="badge badge--software">Software, Web &amp; Database Engineering</span>
+          <span class="badge badge--cleanup">Needs Cleanup</span>
+        </div>
+        <h1>HSL Public Transit Relational Database</h1>
+        <p class="project-subtitle">
+          Team-designed SQLite relational database modeling Helsinki-area public transit operations (lines, stops, zones, timetables, vehicles, driver shifts/qualifications, tickets, and boardings) verified in Boyce-Codd Normal Form (BCNF).
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Course (Team)</span>
+          <span><strong>Priority:</strong> Supporting (V1)</span>
+          <span><strong>Engine:</strong> SQLite · UML · BCNF</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/hsl-uml.png" data-asset-alt="HSL Public Transit Relational Database UML schema">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/hsl-uml.png</div>
+              <div class="thumb-placeholder-note">Planned media: Crisp exported UML diagram covering all 22 BCNF-verified relations.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>hsl-uml.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: HSL DOKUMENTAATIO HARJOITUSTYÖ 2.pdf &amp; .db/.sql files</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Design a rigorous, anomaly-free relational database capable of representing the full operational domain of Helsinki-area public transit — from fare zones and timetables to driver vehicle qualifications and passenger boardings.
+            The goal was to enforce data integrity directly in the schema and prove correctness via realistic analytical queries and deliberate constraint-failure tests.
+          </p>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">Relational DB Design</li>
+            <li class="tag">UML Modeling</li>
+            <li class="tag">BCNF Normalization</li>
+            <li class="tag">SQL</li>
+            <li class="tag">SQLite</li>
+            <li class="tag">Data Integrity</li>
+          </ul>
+          <p><em>English 1-page technical summary &amp; highlighted SQL snippets coming soon.</em> Core design elements:</p>
+          <ul class="bullet-list">
+            <li><strong>BCNF Normalization:</strong> Full UML-to-relational decomposition across 22 normalized relations eliminating update/insertion anomalies.</li>
+            <li><strong>Integrity &amp; Performance:</strong> Explicit <code>CHECK</code> and <code>ON DELETE/UPDATE CASCADE</code> rules, 3 targeted indexes, and 1 analytics view.</li>
+            <li><strong>Verification Suite:</strong> 23 complex SQL use-case queries (e.g., matching qualified substitute drivers to shifts) and 10 constraint-failure tests verifying invalid writes are rejected.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">22</div>
+            <div class="metric-card-label">BCNF-verified relations</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">23</div>
+            <div class="metric-card-label">Complex SQL use-case queries</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">10</div>
+            <div class="metric-card-label">Constraint-failure integrity tests</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">3 / 1</div>
+            <div class="metric-card-label">Indexes / Analytics view</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">SQL Schema &amp; Queries on GitHub (Add URL)</span>
+          <span class="btn btn--disabled">Full Finnish Report PDF on Drive (Add URL)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Export crisp UML PNG, add English 1-page summary + sample SQL query block (e.g., qualified substitute driver query), and link full Finnish PDF via Google Drive.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./bsc-thesis-object-search.html">← Previous: B.Sc. Thesis</a>
+        <a class="btn btn--secondary" href="./hourly-junction-traffic-ml.html">Next: Junction Traffic ML →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

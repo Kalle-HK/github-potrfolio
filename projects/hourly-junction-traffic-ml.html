@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hourly Junction Traffic Prediction — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Supervised ML regression project predicting hourly vehicle counts across 3 urban junctions (43,776 filtered datapoints) comparing Polynomial vs. Decision Tree Regression.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>hourly-junction-traffic-ml</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--supporting">Supporting · V1</span>
+          <span class="badge badge--ai">AI, Machine Learning &amp; Workflow Automation</span>
+          <span class="badge badge--draft">Draft</span>
+        </div>
+        <h1>Hourly Junction Traffic Prediction</h1>
+        <p class="project-subtitle">
+          Supervised ML regression project predicting hourly vehicle counts across 3 urban junctions (43,776 filtered datapoints) from date, time, and weekday features using Scikit-learn, Pandas, NumPy, and Matplotlib.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Course</span>
+          <span><strong>Priority:</strong> Supporting (V1)</span>
+          <span><strong>Stack:</strong> Python · Scikit-learn · Pandas · Matplotlib</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/traffic-ml-plots.png" data-asset-alt="Hourly and daily junction traffic prediction plots">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/traffic-ml-plots.png</div>
+              <div class="thumb-placeholder-note">Planned media: Crisp PNGs of Figures 6 &amp; 7 (hourly &amp; daily vehicle prediction plots across the 3 junctions).</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>traffic-ml-plots.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: Hourly Prediction of Junction Traffic 2025 Part 2.pdf &amp; Jupyter notebook</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Forecast hourly vehicle volumes at three urban road junctions from temporal features while rigorously evaluating real-world future generalization rather than relying solely on shuffled cross-validation.
+            The study benchmarks Polynomial Regression against Decision Tree Regression and quantifies how temporal drift affects model error under chronological splits.
+          </p>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">Python</li>
+            <li class="tag">Scikit-learn</li>
+            <li class="tag">Pandas / NumPy</li>
+            <li class="tag">Matplotlib</li>
+            <li class="tag">Regression</li>
+            <li class="tag">Cross-Validation</li>
+            <li class="tag">Time-Series Evaluation</li>
+          </ul>
+          <p><em>Detailed feature engineering &amp; error analysis coming soon.</em> Highlights:</p>
+          <ul class="bullet-list">
+            <li><strong>Evaluation Hygiene:</strong> Contrasted an 80/20 chronological train/test split against random CV to expose future-prediction drift.</li>
+            <li><strong>Model Selection:</strong> Decision Tree Regression (<code>max_depth=7</code>) consistently outperformed Polynomial Regression across all three junctions by capturing sharp commuter peak nonlinearities.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">43,776</div>
+            <div class="metric-card-label">Filtered hourly datapoints (3 junctions)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">123.5 / 28.9 / 82.4</div>
+            <div class="metric-card-label">Decision Tree (depth=7) test MSEs</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">236.9 / 59.6 / 84.8</div>
+            <div class="metric-card-label">Polynomial baseline test MSEs</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">Jupyter Notebook on GitHub (Add URL)</span>
+          <span class="btn btn--disabled">Full Report PDF on Drive (Add URL)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Extract Figures 6 &amp; 7 as crisp PNGs and link the Jupyter notebook &amp; PDF report.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./hsl-transit-database.html">← Previous: HSL Transit Database</a>
+        <a class="btn btn--secondary" href="./unity-systems-prototypes.html">Next: Unity Systems &amp; Prototypes →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

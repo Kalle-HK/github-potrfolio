@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piirtobotti (Tic-Tac-Toe Drawing Robot) — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="End-to-end mechatronics build of an Arduino-based drawing robot: 3D-modeled in Solid Edge, 3D-printed, wired, and programmed to draw and play tic-tac-toe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>piirtobotti</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--flagship">Flagship</span>
+          <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
+          <span class="badge badge--cleanup">Needs Cleanup</span>
+        </div>
+        <h1>Piirtobotti (Tic-Tac-Toe Drawing Robot)</h1>
+        <p class="project-subtitle">
+          End-to-end mechatronics build of an Arduino-based drawing robot: 3D-modeled in Solid Edge, 3D-printed, wired, and programmed to physically draw and play tic-tac-toe.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Course</span>
+          <span><strong>Priority:</strong> Flagship (V1)</span>
+          <span><strong>Lifecycle:</strong> CAD → 3D Print → Wiring → Embedded C++</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/piirtobotti.gif" data-asset-alt="Piirtobotti drawing robot in action">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/piirtobotti.gif</div>
+              <div class="thumb-placeholder-note">Planned media: 2–3 clean Solid Edge CAD renders, hardware build photos, and short video clip of the robot drawing tic-tac-toe.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>piirtobotti.gif</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: Local CAD / Arduino files</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Goal -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Design, fabricate, and program a physical drawing robot capable of playing tic-tac-toe on paper from scratch within course hardware and manufacturing constraints.
+            The project covered the complete mechatronics lifecycle — mechanical design, additive manufacturing tolerances, electronics integration, and embedded motion control.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. System & Trade-offs -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">Mechatronics</li>
+            <li class="tag">Solid Edge CAD</li>
+            <li class="tag">3D Printing</li>
+            <li class="tag">Arduino</li>
+            <li class="tag">Embedded C++</li>
+          </ul>
+          <p>
+            <em>Detailed mechanical, electrical &amp; firmware notes coming soon.</em> Planned breakdown:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Mechanical Design (Solid Edge):</strong> Kinematic linkage / gantry geometry, pen lift mechanism, and 3D-printing tolerance iterations.</li>
+            <li><strong>Electronics &amp; Actuation:</strong> Arduino controller, motor/servo drivers, power distribution, and wiring layout.</li>
+            <li><strong>Embedded Firmware:</strong> Coordinate mapping, stroke generation (X/O/grid), and game logic on constrained microcontroller hardware.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Concrete Outcomes -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">Full Stack HW</div>
+            <div class="metric-card-label">CAD, 3D print, wiring &amp; firmware</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Physical Demo</div>
+            <div class="metric-card-label">Draws &amp; plays tic-tac-toe live</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">TBD Metrics</div>
+            <div class="metric-card-label">Add precision, BOM &amp; draw time</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Direct Links -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">GitHub Repo (Add URL)</span>
+          <span class="btn btn--disabled">CAD Renders &amp; Video on Drive (Add URL)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Export 2–3 clean Solid Edge CAD renders, hardware photos, and a short drawing clip.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./llm-soft-plc-robotic-arm.html">← Previous: LLM-Driven Soft-PLC</a>
+        <a class="btn btn--secondary" href="./minseg-balancing-robot.html">Next: MinSeg Self-Balancing Robot →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

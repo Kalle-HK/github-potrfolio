@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control, Estimation &amp; System ID Labs — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Graduate-level implementations covering MPC/QP, Kalman & Extended Kalman Filters (EKF), dead reckoning, Lyapunov stability, ARX, and SINDy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>control-estimation-sysid-labs</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--supporting">Supporting · Optional</span>
+          <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
+          <span class="badge badge--cleanup">Needs Cleanup</span>
+        </div>
+        <h1>Control, Estimation &amp; System ID Labs</h1>
+        <p class="project-subtitle">
+          Collection of Master's-level implementations covering MPC/QP optimal control, Kalman &amp; Extended Kalman Filters (EKF), dead reckoning, Lyapunov stability, ARX, and SINDy.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Course (M.Sc. Labs)</span>
+          <span><strong>Priority:</strong> Supporting (Optional)</span>
+          <span><strong>Tools:</strong> MATLAB / Simulink · Python</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/control-estimation-plots.png" data-asset-alt="Control, Estimation and System ID trajectory and error plots">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/control-estimation-plots.png</div>
+              <div class="thumb-placeholder-note">Planned media: Combined visual card bundling 2–3 best trajectory tracking and estimation error plots.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>control-estimation-plots.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: MATLAB/Simulink &amp; Python scripts</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Translate core graduate control theory, state estimation, and data-driven system identification algorithms into working MATLAB/Simulink and Python implementations.
+            Each lab validates theoretical guarantees (optimality, stability, noise rejection, sparse model recovery) against numerical simulations and benchmark dynamical systems.
+          </p>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> Modules Covered</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">MPC / QP</li>
+            <li class="tag">Kalman Filter</li>
+            <li class="tag">EKF</li>
+            <li class="tag">Dead Reckoning</li>
+            <li class="tag">Lyapunov Stability</li>
+            <li class="tag">ARX</li>
+            <li class="tag">SINDy</li>
+            <li class="tag">MATLAB &amp; Python</li>
+          </ul>
+          <ul class="bullet-list">
+            <li><strong>Optimal Control (MPC/QP):</strong> Receding-horizon quadratic programming under state and actuator constraints.</li>
+            <li><strong>State Estimation &amp; Sensor Fusion:</strong> Linear Kalman Filter, nonlinear Extended Kalman Filter (EKF), and dead-reckoning drift comparison.</li>
+            <li><strong>Stability &amp; System Identification:</strong> Lyapunov stability analysis alongside parametric (ARX) and sparse nonlinear (SINDy) model discovery.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">MPC / EKF</div>
+            <div class="metric-card-label">Optimal control &amp; sensor fusion</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">ARX / SINDy</div>
+            <div class="metric-card-label">Linear &amp; sparse nonlinear SysID</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">GitHub Scripts / Notebooks (Add URL)</span>
+          <span class="btn btn--disabled">Combined Lab Plots on Drive (Add URL)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Bundle 2–3 best trajectory &amp; estimation error plots into one clean visual card and add brief quantitative summaries per lab.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./industrial-hot-water-tank-plc.html">← Previous: Hot Water Tank PLC</a>
+        <a class="btn btn--secondary" href="./cpp-city-traffic-sim.html">Next: C++ City Traffic Simulation →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

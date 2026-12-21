@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Workspace Automation — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Production Google Apps Script pipelines built for Toimen Pojat: automated Drive-to-Website newsletter sync and Calendar-triggered meeting agenda generation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>google-workspace-automation</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--bundle">Bundled Showcase · 2 Production Pipelines</span>
+          <span class="badge badge--scouting">Scouting Technical Automations</span>
+          <span class="badge badge--draft">Draft</span>
+        </div>
+        <h1>Google Workspace Automation</h1>
+        <p class="project-subtitle">
+          Zero-maintenance Google Apps Script automations built for the Toimen Pojat scout troop — eliminating manual newsletter publishing and automating leadership meeting agenda generation.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Scouting Production Ops</span>
+          <span><strong>Jump to:</strong> <a href="#scout-newsletter-sync">Newsletter-to-Website Sync</a> · <a href="#automated-meeting-agendas">Meeting Agenda Generator</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- Pipeline 1: Newsletter Sync -->
+      <article class="bundle-item" id="scout-newsletter-sync">
+        <div class="bundle-item-header">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge--scouting">Production Sync</span>
+              <span class="badge badge--supporting">Drive API → Web</span>
+            </div>
+            <h2>1. Scout Newsletter-to-Website Sync Pipeline</h2>
+          </div>
+        </div>
+
+        <div class="visual-hook" style="margin-bottom: 1.25rem;">
+          <div class="visual-hook-stage" style="min-height: 230px;" data-asset-src="../assets/images/workspace-automation.png" data-asset-alt="Scout Newsletter-to-Website Sync Pipeline diagram">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/workspace-automation.png</div>
+              <div class="thumb-placeholder-note">Planned media: Before/after workflow diagram showing Google Drive newsletter detection syncing to the Toimen Pojat website.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>workspace-automation.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: Apps Script / GitHub</span>
+          </div>
+        </div>
+
+        <p>
+          Production Google Apps Script automation that watches Google Drive for new weekly troop newsletters and automatically syncs formatted content to the Toimen Pojat website without manual intervention.
+        </p>
+        <div class="card-metric">Zero-maintenance production sync running live for the Toimen Pojat troop website</div>
+        <ul class="tag-list">
+          <li class="tag">Google Apps Script</li>
+          <li class="tag">Google Drive API</li>
+          <li class="tag">Workflow Automation</li>
+          <li class="tag">Web Integration</li>
+        </ul>
+        <div class="links-row">
+          <span class="btn btn--disabled">Sanitized Apps Script Repo (Add URL)</span>
+          <span class="btn btn--disabled">Live Toimen Pojat Site (Add URL)</span>
+        </div>
+      </article>
+
+      <!-- Pipeline 2: Automated Meeting Agendas -->
+      <article class="bundle-item" id="automated-meeting-agendas">
+        <div class="bundle-item-header">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge--scouting">Event-Driven</span>
+              <span class="badge badge--supporting">Calendar → Docs API</span>
+            </div>
+            <h2>2. Automated Meeting Agenda Generator (JH x/2026)</h2>
+          </div>
+        </div>
+
+        <div class="visual-hook" style="margin-bottom: 1.25rem;">
+          <div class="visual-hook-stage" style="min-height: 230px;" data-asset-src="../assets/images/agenda-automation.png" data-asset-alt="Automated Meeting Agenda Generator workflow diagram">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/agenda-automation.png</div>
+              <div class="thumb-placeholder-note">Planned media: Trigger-to-doc architecture diagram &amp; anonymized generated agenda template screenshot.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>agenda-automation.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: Apps Script</span>
+          </div>
+        </div>
+
+        <p>
+          Event-driven Google Apps Script triggered by Google Calendar events that automatically generates, numbers (<code>JH x/2026</code>), and formats scout leadership meeting agendas directly in Google Drive.
+        </p>
+        <div class="card-metric">Calendar-triggered automated document generation for leadership meetings</div>
+        <ul class="tag-list">
+          <li class="tag">Google Apps Script</li>
+          <li class="tag">Google Calendar API</li>
+          <li class="tag">Google Docs API</li>
+          <li class="tag">Event-Driven Automation</li>
+        </ul>
+        <div class="links-row">
+          <span class="btn btn--disabled">Sanitized Apps Script Repo (Add URL)</span>
+        </div>
+      </article>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Sanitize Google Drive/Calendar IDs before publishing scripts; add before/after and trigger-to-doc diagrams plus live troop website link.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./unity-systems-prototypes.html">← Previous: Unity Systems &amp; Prototypes</a>
+        <a class="btn btn--secondary" href="./industrial-hot-water-tank-plc.html">Next: Hot Water Tank PLC →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

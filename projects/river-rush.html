@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>River Rush (2D Indie Game) — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Solo-built 2D pixel-art Unity 6.3 LTS game (~48k LOC C#) with modular grid-based raft building, keel/rudder hydrodynamics, procedural river chunks, and an F1 debug CLI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>river-rush</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--flagship">Flagship</span>
+          <span class="badge badge--gamedev">Game Development &amp; Interactive Prototypes</span>
+          <span class="badge badge--cleanup">Needs Cleanup</span>
+        </div>
+        <h1>River Rush (2D Indie Game)</h1>
+        <p class="project-subtitle">
+          Solo-built 2D pixel-art Unity 6.3 LTS game with modular grid-based raft building, keel/rudder hydrodynamics, procedural river chunks, multi-town delivery contracts, custom pixel font rendering, an F1 debug CLI, and 4× save-file optimization.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Personal</span>
+          <span><strong>Priority:</strong> Flagship (V1)</span>
+          <span><strong>Engine:</strong> Unity 6.3 LTS · C#</span>
+          <span><strong>Origin R&amp;D:</strong> <a href="./unity-systems-prototypes.html#mergetest">MergeTest Prototype →</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/river-rush.gif" data-asset-alt="River Rush gameplay GIF">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/river-rush.gif</div>
+              <div class="thumb-placeholder-note">Planned media: 2–3 crisp gameplay GIFs (raft hydrodynamics, modular grid building, F1 debug CLI) &amp; physics/architecture diagrams.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>river-rush.gif</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: Unity Version Control / Git</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Goal -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Build a responsive, systems-heavy 2D indie game solo from scratch where arbitrary player-constructed rafts interact believably with flowing procedural rivers while keeping architecture modular, debuggable, and performant.
+            The goal was to scale an early raft-merging R&amp;D concept into a full multi-town delivery and crafting loop backed by clean assembly boundaries and internal developer tooling.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. System & Trade-offs -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">C#</li>
+            <li class="tag">Unity 6.3 LTS</li>
+            <li class="tag">Burst / Jobs</li>
+            <li class="tag">Custom 2D Physics</li>
+            <li class="tag">CLI Tooling</li>
+            <li class="tag">Serialization Optimization</li>
+            <li class="tag">Pixel Art</li>
+          </ul>
+          <p>
+            <em>Detailed architecture &amp; trade-offs content coming soon.</em> Planned deep-dive topics:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Modular Architecture:</strong> Splitting ~48,000 LOC across 295 code files and 93 Unity Assembly Definitions (<code>.asmdef</code>) to enforce clean boundaries and keep compile times fast.</li>
+            <li><strong>Hydrodynamics &amp; Grid Rafts:</strong> Custom keel/rudder force model interacting with procedural river chunk currents via Burst/Jobs.</li>
+            <li><strong>Internal Tooling &amp; Save Optimization:</strong> Custom pixel font renderer, runtime F1 debug CLI for rapid testing, and binary/structured serialization cutting save payloads from 1,200 KB down to 300 KB.</li>
+          </ul>
+          <div class="callout" style="margin-top: 1rem;">
+            <strong>Early R&amp;D / Origins:</strong> River Rush evolved from an earlier raft-splitting and auto-merging prototype. See <a href="./unity-systems-prototypes.html#mergetest">MergeTest inside Unity Systems &amp; Prototypes →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Concrete Outcomes -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">~48,000</div>
+            <div class="metric-card-label">Lines of C# across 295 files</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">93</div>
+            <div class="metric-card-label">Assembly definitions (.asmdef)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">1,200 → 300 KB</div>
+            <div class="metric-card-label">Save-file size optimization (4×)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">170+ / 5,750</div>
+            <div class="metric-card-label">Commits / project assets</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">60+ / 40+</div>
+            <div class="metric-card-label">Items / crafting recipes</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Direct Links -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">GitHub / Repo (Add URL)</span>
+          <span class="btn btn--disabled">Playable Build / Trailer (Add URL)</span>
+          <a class="btn btn--secondary" href="./unity-systems-prototypes.html#mergetest">Early R&amp;D: MergeTest →</a>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Record 2–3 crisp GIFs (raft hydrodynamics, modular building, F1 CLI), add physics/architecture diagrams, and attach playable build or trailer link.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./index.html">← All Projects</a>
+        <a class="btn btn--secondary" href="./llm-soft-plc-robotic-arm.html">Next: LLM-Driven Soft-PLC Robotic Arm →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

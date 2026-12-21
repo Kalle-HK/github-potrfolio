@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Job-Search &amp; Application Pipeline — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="End-to-end automation built with Google Apps Script, Python (google-genai), and Gemini API to search roles, deduplicate in Sheets, and draft motivation letters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>job-search-automation-pipeline</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--flagship">Flagship</span>
+          <span class="badge badge--ai">AI, Machine Learning &amp; Workflow Automation</span>
+          <span class="badge badge--cleanup">Needs Cleanup</span>
+        </div>
+        <h1>Automated Job-Search &amp; Application Pipeline</h1>
+        <p class="project-subtitle">
+          End-to-end automation built with Google Apps Script, Python (<code>google-genai</code>), and Gemini API models that searches open engineering roles, deduplicates against a Google Sheets tracker, and drafts tailored motivation letters via a Web App endpoint.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Personal</span>
+          <span><strong>Priority:</strong> Flagship (V1)</span>
+          <span><strong>Stack:</strong> Python · Gemini API · Apps Script · Sheets API</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/job-pipeline-flow.png" data-asset-alt="Automated Job-Search Pipeline data-flow diagram">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/job-pipeline-flow.png</div>
+              <div class="thumb-placeholder-note">Planned media: Clean end-to-end pipeline flowchart &amp; anonymized Google Sheets / Web App UI screenshots.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>job-pipeline-flow.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: Apps Script / Python repo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Goal -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Manually scanning multiple job boards, avoiding duplicate listings, and writing tailored application drafts for engineering roles is repetitive and time-consuming.
+            This pipeline automates role discovery, deduplication, and first-draft generation while keeping human review firmly in the loop through Google Sheets and a custom Web App endpoint.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. System & Trade-offs -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">Python</li>
+            <li class="tag">google-genai</li>
+            <li class="tag">Gemini API</li>
+            <li class="tag">Google Apps Script</li>
+            <li class="tag">Google Sheets API</li>
+            <li class="tag">Web App Automation</li>
+          </ul>
+          <p>
+            <em>Detailed pipeline architecture &amp; prompt-engineering notes coming soon.</em> Planned breakdown:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Discovery &amp; Deduplication:</strong> Automated job search stage matched against an existing Google Sheets tracker to prevent duplicate entries.</li>
+            <li><strong>LLM Drafting Endpoint:</strong> Python (<code>google-genai</code>) + Gemini API + Apps Script Web App generating role-tailored motivation letter drafts from structured project/CV context.</li>
+            <li><strong>Operational Trade-offs:</strong> Serverless Google Workspace hosting (zero infra cost) vs. quota management and secret hygiene.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Concrete Outcomes -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">End-to-End</div>
+            <div class="metric-card-label">Search → Dedup → Tailored Draft</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Zero Infra</div>
+            <div class="metric-card-label">Runs on Apps Script + Python</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Web App API</div>
+            <div class="metric-card-label">On-demand Gemini letter drafting</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Direct Links -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">Sanitized GitHub Repo (Add URL)</span>
+          <span class="btn btn--disabled">Architecture / Demo (Add URL)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Pre-Launch Cleanup:</strong> Strip personal data and API keys before publishing repository; draw clean data-flow diagram and capture anonymized screenshots.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./handwriting-recognition-cnn.html">← Previous: Handwriting CNN</a>
+        <a class="btn btn--secondary" href="./fullstack-course-qa-webapp.html">Next: Full-Stack Q&amp;A Web App →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industrial Hot Water Tank PLC Control — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Industrial water-level and temperature control logic written in IEC 61131-3 Structured Control Language (SCL) in CODESYS with safety-critical alarm interlocks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>industrial-hot-water-tank-plc</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--supporting">Supporting · Optional</span>
+          <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
+          <span class="badge badge--draft">Draft</span>
+        </div>
+        <h1>Industrial Hot Water Tank PLC Control</h1>
+        <p class="project-subtitle">
+          Industrial water-level and temperature control logic written in IEC 61131-3 Structured Control Language (SCL) with safety-critical alarm thresholds and interlocks.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Course</span>
+          <span><strong>Priority:</strong> Supporting (Optional)</span>
+          <span><strong>Platform:</strong> CODESYS · IEC 61131-3 SCL</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/hot-water-plc.png" data-asset-alt="Industrial Hot Water Tank PLC logic and alarm state diagram">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/hot-water-plc.png</div>
+              <div class="thumb-placeholder-note">Planned media: PLC control logic overview, alarm state/interlock table, and CODESYS HMI or simulation screenshots.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>hot-water-plc.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: CODESYS project files</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Implement deterministic industrial process control for a heated water tank that maintains target water level and temperature while guaranteeing fail-safe behavior under sensor or process faults.
+            The logic enforces hard safety interlocks (such as dry-run heating prevention and over-temperature/overflow alarms) directly in IEC 61131-3 SCL.
+          </p>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">IEC 61131-3</li>
+            <li class="tag">SCL</li>
+            <li class="tag">CODESYS</li>
+            <li class="tag">PLC Control</li>
+            <li class="tag">Process Safety</li>
+          </ul>
+          <p><em>State/alarm table &amp; SCL code walkthrough coming soon.</em></p>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">IEC 61131-3</div>
+            <div class="metric-card-label">Structured Control Language (SCL)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Interlocks</div>
+            <div class="metric-card-label">Safety-critical alarm thresholds</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">CODESYS / SCL Repo (Add URL)</span>
+          <span class="btn btn--disabled">Simulation Screenshots / Drive (Add URL)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Capture logic overview, alarm state diagram, and CODESYS simulation screenshots.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./google-workspace-automation.html">← Previous: Workspace Automation</a>
+        <a class="btn btn--secondary" href="./control-estimation-sysid-labs.html">Next: Control &amp; Estimation Labs →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

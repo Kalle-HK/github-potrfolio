@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM-Driven Soft-PLC Robotic Arm — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Soft-PLC architecture integrated with an LLM workflow to plan and execute pick-and-place tasks on a robotic arm.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>llm-soft-plc-robotic-arm</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--flagship">Flagship</span>
+          <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
+          <span class="badge badge--cleanup">Needs Cleanup</span>
+        </div>
+        <h1>LLM-Driven Soft-PLC Robotic Arm</h1>
+        <p class="project-subtitle">
+          Soft-PLC architecture integrated with an LLM workflow to plan and execute pick-and-place tasks on a robotic arm.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Course</span>
+          <span><strong>Priority:</strong> Flagship (V1)</span>
+          <span><strong>Domain:</strong> Industrial Automation &amp; Robotics</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/llm-soft-plc.gif" data-asset-alt="LLM-Driven Soft-PLC Robotic Arm demonstration">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/llm-soft-plc.gif</div>
+              <div class="thumb-placeholder-note">Planned media: Clean system architecture diagram &amp; short pick-and-place demo clip.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>llm-soft-plc.gif</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: Local / Course repo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Goal -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Industrial robotic arms typically rely on rigid, pre-programmed PLC sequences that are costly to adapt when task orders change.
+            This project bridges high-level LLM task planning with a deterministic soft-PLC control layer to safely plan and execute pick-and-place operations.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. System & Trade-offs -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">Soft-PLC</li>
+            <li class="tag">LLM Integration</li>
+            <li class="tag">Industrial Automation</li>
+            <li class="tag">Robotics</li>
+          </ul>
+          <p>
+            <em>Detailed architecture &amp; trade-offs content coming soon.</em> Planned sections:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Control/Planning Split:</strong> Separating non-deterministic LLM task planning from deterministic soft-PLC state execution and safety checks.</li>
+            <li><strong>Communication Interface:</strong> How task commands, state feedback, and error handling flow between the LLM workflow and the soft-PLC runtime.</li>
+            <li><strong>Constraints &amp; Guardrails:</strong> Action validation, workspace bounds, and failure recovery during pick-and-place sequences.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Concrete Outcomes -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">End-to-End</div>
+            <div class="metric-card-label">LLM planning → Soft-PLC execution</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Pick &amp; Place</div>
+            <div class="metric-card-label">Robotic arm task automation</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">TBD Metrics</div>
+            <div class="metric-card-label">Add cycle time &amp; success rate</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Direct Links -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">GitHub Repo (Add URL)</span>
+          <span class="btn btn--disabled">Demo Video / Drive Report (Add URL)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Write clean system diagram, record short demo clip, and populate repository &amp; demo links.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./river-rush.html">← Previous: River Rush</a>
+        <a class="btn btn--secondary" href="./piirtobotti.html">Next: Piirtobotti →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

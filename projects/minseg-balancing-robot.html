@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MinSeg Self-Balancing Robot (LQR) — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="LQR state-feedback controller designed and tuned in MATLAB/Simulink for a physical self-balancing robot, bridging sim-to-real discrepancies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>minseg-balancing-robot</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--flagship">Flagship</span>
+          <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
+          <span class="badge badge--draft">Draft</span>
+        </div>
+        <h1>MinSeg Self-Balancing Robot (LQR)</h1>
+        <p class="project-subtitle">
+          Designed and tuned an LQR state-feedback controller in MATLAB/Simulink for a physical balancing robot, analyzing and bridging sim-to-real discrepancies.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Course</span>
+          <span><strong>Priority:</strong> Flagship (V1)</span>
+          <span><strong>Tools:</strong> MATLAB · Simulink · Physical Hardware</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/minseg-lqr.png" data-asset-alt="MinSeg LQR response plots">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/minseg-lqr.png</div>
+              <div class="thumb-placeholder-note">Planned media: Key LQR state response plots (simulated vs. hardware) &amp; short physical balancing clip.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>minseg-lqr.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: MATLAB/Simulink files &amp; course report (Drive)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Goal -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Stabilize an inherently unstable two-wheeled inverted pendulum robot (MinSeg) using optimal state-feedback control.
+            Beyond simulation, the goal was to deploy the controller onto physical hardware and diagnose the root causes of sim-to-real divergence.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. System & Trade-offs -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">Control Theory</li>
+            <li class="tag">LQR</li>
+            <li class="tag">State-Space Modeling</li>
+            <li class="tag">MATLAB</li>
+            <li class="tag">Simulink</li>
+            <li class="tag">Hardware Testing</li>
+          </ul>
+          <p>
+            <em>Detailed derivation, Q/R tuning trade-offs &amp; sim-to-real notes coming soon.</em> Planned breakdown:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Linearized State-Space Model:</strong> Coupled cart-pendulum dynamics around the upright equilibrium.</li>
+            <li><strong>LQR Q/R Weighting Trade-offs:</strong> Balancing fast tilt-angle recovery against actuator saturation, motor deadzone, and oscillation.</li>
+            <li><strong>Sim-to-Real Gap Analysis:</strong> Sensor noise, gear backlash, unmodeled friction, and discrete-time sampling effects observed on physical hardware.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Concrete Outcomes -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">Hardware LQR</div>
+            <div class="metric-card-label">Physical stabilization validated</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Sim vs. Real</div>
+            <div class="metric-card-label">Discrepancy analysis documented</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">TBD Metrics</div>
+            <div class="metric-card-label">Add settling time &amp; tilt RMS</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Direct Links -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">GitHub / MATLAB Files (Add URL)</span>
+          <span class="btn btn--disabled">Course Report PDF on Drive (Add URL)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Pull key LQR response plots, summarize sim-vs-real takeaways, and attach Drive report + balancing clip.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./piirtobotti.html">← Previous: Piirtobotti</a>
+        <a class="btn btn--secondary" href="./handwriting-recognition-cnn.html">Next: Handwriting Recognition CNN →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

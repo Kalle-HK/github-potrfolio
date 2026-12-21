@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unity Systems &amp; Prototypes — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Bundled Unity 2D systems showcase covering MergeTest (River Rush precursor), Scroondendeerus (hex city-builder), and HexCityBuilder (card dealing & A* road logistics).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>unity-systems-prototypes</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--bundle">Bundled Showcase · 3 Prototypes</span>
+          <span class="badge badge--gamedev">Game Development &amp; Interactive Prototypes</span>
+          <span class="badge badge--draft">Draft</span>
+        </div>
+        <h1>Unity Systems &amp; Prototypes</h1>
+        <p class="project-subtitle">
+          Three focused Unity 2D systems prototypes exploring modular raft physics (the R&amp;D precursor to <a href="./river-rush.html">River Rush</a>), ScriptableObject-driven hex-grid resource networks, and physical goods traversing road graphs via A* pathfinding.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Personal R&amp;D</span>
+          <span><strong>Jump to:</strong> <a href="#mergetest">MergeTest</a> · <a href="#scroondendeerus">Scroondendeerus</a> · <a href="#hexcitybuilder">HexCityBuilder</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- Prototype 1: MergeTest -->
+      <article class="bundle-item" id="mergetest">
+        <div class="bundle-item-header">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge--gamedev">Archive / R&amp;D</span>
+              <span class="badge badge--bundle">River Rush Precursor</span>
+            </div>
+            <h2>1. MergeTest — Raft-Merging Prototype</h2>
+          </div>
+          <a class="btn btn--secondary" href="./river-rush.html">See River Rush →</a>
+        </div>
+
+        <div class="visual-hook" style="margin-bottom: 1.25rem;">
+          <div class="visual-hook-stage" style="min-height: 240px;" data-asset-src="../assets/images/mergetest.png" data-asset-alt="MergeTest gameplay screenshot">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/mergetest.png</div>
+              <div class="thumb-placeholder-note">Planned media: Captured gameplay screenshots showing raft splitting, reconnecting, and auto-merging tiles.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>mergetest.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: MergeTest.docx + Unity project</span>
+          </div>
+        </div>
+
+        <p>
+          Unity 2D proof-of-concept precursor to <strong>River Rush</strong>: rotate and steer a modular raft to catch and merge incoming tiles into upgraded versions, reconnect split raft halves on collision, crunch items into compact materials to craft paddles or refining stations, and unlock movement/auto-merge upgrades.
+        </p>
+        <div class="card-metric">Early raft-splitting/reconnecting &amp; auto-merge mechanics that evolved into River Rush</div>
+        <ul class="tag-list">
+          <li class="tag">Rapid Prototyping</li>
+          <li class="tag">Unity 2D Physics</li>
+          <li class="tag">C#</li>
+          <li class="tag">Modular Crafting Loops</li>
+        </ul>
+      </article>
+
+      <!-- Prototype 2: Scroondendeerus -->
+      <article class="bundle-item" id="scroondendeerus">
+        <div class="bundle-item-header">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge--supporting">Supporting / Archive</span>
+              <span class="badge badge--gamedev">Hex Resource Economy</span>
+            </div>
+            <h2>2. Scroondendeerus — Hex City-Builder Prototype</h2>
+          </div>
+        </div>
+
+        <div class="visual-hook" style="margin-bottom: 1.25rem;">
+          <div class="visual-hook-stage" style="min-height: 240px;" data-asset-src="../assets/images/scroondendeerus.png" data-asset-alt="Scroondendeerus hex grid and UI inspector screenshot">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/scroondendeerus.png</div>
+              <div class="thumb-placeholder-note">Planned media: Hex-grid economy &amp; ScriptableObject UI inspector screenshots.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>scroondendeerus.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: Scroondendeerus.docx + Unity project</span>
+          </div>
+        </div>
+
+        <p>
+          Unity 2D hex-grid city-builder prototype where placed tiles (Forest, Farm, Well, etc.) communicate to balance production, consumption, workers, and storage — complete with adjacency bonuses, card-selection UI, hover stat popups, and ScriptableObject-driven tile definitions.
+        </p>
+        <div class="card-metric">Inter-tile resource network with adjacency multipliers &amp; ScriptableObject tile definitions</div>
+        <ul class="tag-list">
+          <li class="tag">Unity C#</li>
+          <li class="tag">ScriptableObjects</li>
+          <li class="tag">Hex-Grid Simulation</li>
+          <li class="tag">Resource Economy</li>
+          <li class="tag">UI Tooling</li>
+        </ul>
+      </article>
+
+      <!-- Prototype 3: HexCityBuilder -->
+      <article class="bundle-item" id="hexcitybuilder">
+        <div class="bundle-item-header">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge--gamedev">Archive / R&amp;D</span>
+              <span class="badge badge--bundle">A* Road Logistics</span>
+            </div>
+            <h2>3. HexCityBuilder — Card &amp; A* Logistics Prototype</h2>
+          </div>
+        </div>
+
+        <div class="visual-hook" style="margin-bottom: 1.25rem;">
+          <div class="visual-hook-stage" style="min-height: 240px;" data-asset-src="../assets/images/hexcitybuilder-astar.png" data-asset-alt="HexCityBuilder A* road routing screenshot">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/hexcitybuilder-astar.png</div>
+              <div class="thumb-placeholder-note">Planned media: Highlighted A* road-routing &amp; card-dealing UI screenshots.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>hexcitybuilder-astar.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: HexCityBuilder.docx + Unity project</span>
+          </div>
+        </div>
+
+        <p>
+          Early Unity 2D proof-of-concept combining timed card dealing (every 10 seconds), tile-based fog-of-war expansion, ScriptableObject cards/items, and produced goods physically traversing road networks via A* pathfinding to requesting buildings.
+        </p>
+        <div class="card-metric">A* road-network pathfinding for physical goods · Fog-of-war expansion · 10s card-dealing loop</div>
+        <ul class="tag-list">
+          <li class="tag">A* Pathfinding</li>
+          <li class="tag">Unity Tilemaps</li>
+          <li class="tag">ScriptableObjects</li>
+          <li class="tag">C#</li>
+          <li class="tag">Logistics Simulation</li>
+        </ul>
+      </article>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Drop the captured screenshots (<code>mergetest.png</code>, <code>scroondendeerus.png</code>, <code>hexcitybuilder-astar.png</code>) into <code>assets/images/</code> and attach any repo or archive links.
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./hourly-junction-traffic-ml.html">← Previous: Junction Traffic ML</a>
+        <a class="btn btn--secondary" href="./google-workspace-automation.html">Next: Google Workspace Automation →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
