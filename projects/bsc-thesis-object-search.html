@@ -9,7 +9,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="B.Sc. Thesis: Object Search in Cluttered &amp; Constrained Spaces — Kalle Huhta-Koivisto">
   <meta property="og:description" content="35-page Aalto University B.Sc. thesis comparing 20 peer-reviewed mechanical search studies (2014-2025) across probability-based, model-based, semantic, and learning-based robotics approaches.">
-  <meta property="og:image" content="../assets/media/bsc-thesis-object-search/mechanical-search-pipeline.jpg">
+  <meta property="og:image" content="../assets/media/bsc-thesis-object-search/thesis-cover-title.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,6 @@
           <li><a href="../index.html">Home</a></li>
           <li><a href="./index.html" aria-current="page">Projects</a></li>
           <li><a href="../about.html">About &amp; Leadership</a></li>
-          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -57,7 +56,6 @@
         </p>
         <div class="meta-strip">
           <span><strong>Degree:</strong> B.Sc. in Electrical Engineering (Automation &amp; Robotics, May 2026)</span>
-          <span><strong>Supervision:</strong> DSc. Pekka Forsman · Advisor: MSc. Matti Pekkanen</span>
         </div>
       </div>
     </section>
@@ -65,14 +63,14 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Mechanical Search Pipeline &amp; Occlusion Problem</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — B.Sc. Thesis Title Cover</h2>
         <div class="visual-hook">
           <div class="visual-hook-stage visual-hook-stage--media">
-            <img src="../assets/media/bsc-thesis-object-search/mechanical-search-pipeline.jpg" alt="Mechanical search RGB-D occupancy distribution and physical manipulation pipeline">
+            <img src="../assets/media/bsc-thesis-object-search/thesis-cover-title.png" alt="Aalto University Bachelor's Thesis title cover: Object search in cluttered and constrained spaces by Kalle Huhta-Koivisto">
           </div>
           <div class="visual-hook-caption">
-            <span>Illustrative mechanical search loop reviewed in the thesis: RGB-D perception → occupancy belief estimation → action selection → physical manipulation.</span>
-            <span>35-page Aalto University B.Sc. Thesis (May 2026)</span>
+            <span>Aalto University Bachelor's Programme in Electrical Engineering — <em>Object search in cluttered and constrained spaces</em>.</span>
+            <span>35-page comparative literature review (May 2026)</span>
           </div>
         </div>
       </section>
@@ -148,36 +146,22 @@
             </table>
           </div>
 
+          <h3 class="sub-heading">Original Four-Pillar Benchmark Chart (20 Studies)</h3>
+          <div class="visual-hook" style="margin: 0.75rem 0 1.25rem;">
+            <div class="visual-hook-stage visual-hook-stage--media">
+              <img src="../assets/media/bsc-thesis-object-search/thesis-four-pillar-benchmark.svg" alt="Original four-pillar benchmark comparison chart plotting average clutter capacity against retrieval success rate across 20 studies">
+            </div>
+            <div class="visual-hook-caption">
+              <span>Original chart generated directly from the thesis synthesis table: clutter capacity (left) vs. retrieval success rate (right) across all four method families.</span>
+            </div>
+          </div>
+
           <h3 class="sub-heading">Key Research Gaps Identified</h3>
           <ul class="bullet-list">
             <li><strong>Hybrid Semantic + RL Architectures:</strong> Combining LLM-driven contextual priors (where objects likely belong) with RL-optimized mechanical search policies emerges as the strongest path to real-time home robotics.</li>
             <li><strong>Persistent Episodic Memory:</strong> Current mechanical search pipelines treat repeated searches of the same cabinet as brand-new problems; retaining spatio-semantic memory across episodes is an open high-impact gap.</li>
             <li><strong>Short-Horizon Sweet Spot &amp; Sim-to-Real:</strong> 2–4 step lookahead (e.g., DER-2 or receding-horizon MPC) avoids single-step greedy loops without exponential tree blowup, while deep segmentation (SD Mask R-CNN, ViLD, SAM) eliminates artificial object-spacing assumptions.</li>
           </ul>
-
-          <h3 class="sub-heading">Figures Reviewed Across Method Families</h3>
-          <div class="media-gallery">
-            <figure class="media-card">
-              <img src="../assets/media/bsc-thesis-object-search/cluttered-occlusion-problem.jpg" alt="Cluttered refrigerator and shelf occlusion examples">
-              <figcaption>Problem motivation: constrained home shelves and heavy occlusion uncertainty.</figcaption>
-            </figure>
-            <figure class="media-card">
-              <img src="../assets/media/bsc-thesis-object-search/probabilistic-occlusion-clearing.jpg" alt="Probabilistic occlusion clearing revealing target">
-              <figcaption>Probability-based search clearing occluding objects to maximize occupancy information gain.</figcaption>
-            </figure>
-            <figure class="media-card">
-              <img src="../assets/media/bsc-thesis-object-search/model-based-pomdp-search.png" alt="Model-based POMDP search trajectory">
-              <figcaption>Model-based multi-step belief-space planning inside constrained shelf geometry.</figcaption>
-            </figure>
-            <figure class="media-card">
-              <img src="../assets/media/bsc-thesis-object-search/semantic-mechanical-search.jpg" alt="Semantic Mechanical Search architecture with LLM affinity matrix">
-              <figcaption>Semantic Mechanical Search fusing ViLD/OCR detections with an LLM affinity matrix.</figcaption>
-            </figure>
-            <figure class="media-card">
-              <img src="../assets/media/bsc-thesis-object-search/learning-based-rl-policy.jpg" alt="Learning-based Actor-Critic RL mechanical search architecture">
-              <figcaption>Learning-based Actor-Critic RL push policy driven by RGB-D observations and segmentation rewards.</figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 

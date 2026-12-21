@@ -29,7 +29,6 @@
           <li><a href="../index.html">Home</a></li>
           <li><a href="./index.html" aria-current="page">Projects</a></li>
           <li><a href="../about.html">About &amp; Leadership</a></li>
-          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -72,7 +71,7 @@
           </div>
           <div class="visual-hook-caption">
             <span>Course-wide peak speedups, stacking parallelism tools on 6000×6000 Correlated Pairs, Image Segmentation throughput evolution, and 1→24T OpenMP strong scaling.</span>
-            <span>Protocol: 1 warm-up + 3 measured median runs (`g++ 13.3 -O3`, `nvcc 12.0`).</span>
+            <span>Protocol: 1 warm-up + 3 measured median runs (<code>g++ 13.3 -O3</code>, <code>nvcc 12.0</code>).</span>
           </div>
         </div>
       </section>
@@ -105,7 +104,7 @@
             <li class="tag">Parallel Merge Sort</li>
           </ul>
 
-          <h3 class="sub-heading">Correlated Pairs (`CP1 → CP5`) — Stacking Parallelism Tools on 6000×6000 (216B Ops)</h3>
+          <h3 class="sub-heading">Correlated Pairs (<code>CP1 → CP5</code>) — Stacking Parallelism Tools on 6000×6000 (216B Ops)</h3>
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -132,7 +131,7 @@
             </table>
           </div>
 
-          <h3 class="sub-heading">Image Segmentation (`IS`), Median Filter (`MF`) &amp; Parallel Sorting (`SO`)</h3>
+          <h3 class="sub-heading">Image Segmentation (<code>IS</code>), Median Filter (<code>MF</code>) &amp; Parallel Sorting (<code>SO</code>)</h3>
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -223,14 +222,6 @@
             <div class="metric-card-value">17.8× / 4.2×</div>
             <div class="metric-card-label">MF2 Median Filter / SO4 100M Merge Sort</div>
           </div>
-        </div>
-      </section>
-
-      <!-- 5. Direct Links -->
-      <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">5</span> Source Policy Note</h2>
-        <div class="callout">
-          <strong>Course Integrity Note:</strong> Raw Aalto CS-E4580 solution source code is kept private per course academic-integrity guidelines; all timing measurements, scaling curves, and optimization architectures above were reproduced locally on bare-metal CPU/GPU hardware.
         </div>
       </section>
 

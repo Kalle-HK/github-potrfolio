@@ -2,7 +2,8 @@
 
 **Raw materials sources (read-only, untouched):**
 - Dump #1: `C:\Users\kalle\Downloads\Portfolio preparation dump` (37 files)
-- Dump #2: `C:\Users\kalle\Downloads\Portfolio additional information` (34 files)  
+- Dump #2: `C:\Users\kalle\Downloads\Portfolio additional information` (34 files)
+- Dump #3: `C:\Users\kalle\Downloads\Portfoli third 3 information` (7 files)  
 **Portfolio workspace:** `c:\Users\kalle\Documents\Työhaku\Portfolio`  
 **Media convention:** Per-project folders under `assets/media/<project-slug>/`; approved downloadable PDFs in `assets/docs/` (`piirtobotti-report.pdf` & `hourly-junction-traffic-prediction-report.pdf` only); raw `.csv`/`.xlsx`/`.json`/`.vcmx`/`.zip`/`.docx` excluded from repo.  
 **Media rules:** Videos >20s trimmed with cuts only (no effects/grading/speed/overlays); GIFs ≤800px, 10–12 fps, <5 MB; video still frames extracted for heading covers when no dedicated cover exists.
@@ -11,12 +12,12 @@
 
 ## A. Projects With Raw Materials in Dump (16 Projects)
 
-### 1. Pick-and-Place 3-Cylinder Manipulator Control (IEC 61499 & LLM-Assisted Engineering) *(Existing — Renamed)*
+### 1. Pick-and-Place 3-Cylinder Manipulator Control (IEC 61499 & LLM-Assisted Engineering) *(Existing — Renamed + Dump #3 Video)*
 - **Page:** `projects/llm-soft-plc-robotic-arm.html` | **Media:** `assets/media/pick-and-place-iec61499/`
-- [x] Folder & assets copied (`pnp-stop-interlock-demo.mp4` — 9s, 2.86 MB)
-- [x] Media processed (`pnp-stop-interlock-demo.gif` 1.04 MB, `cover-hmi-demo.png` frame at `00:04`)
-- [x] Content/code updated (renamed title verbatim; added tray queue table, safety interlocks R8/R43/R60–R63, hybrid LLM Controller0→Controller3 table)
-- [ ] Missing materials / Open questions: Optional Drive link to full HMI verification runs / traceability matrix
+- [x] Folder & assets copied (`pnp-stop-interlock-demo.mp4` — 9s, 2.86 MB; Dump #3 2:00 video trimmed to `pnp-multi-queue-cut.mp4` — 20s, 0.34 MB)
+- [x] Media processed (replaced rejected GIF with cropped HMI loop `pnp-multi-queue-preview.gif` — 01:07–01:15, 8s, 628×486, 308 KB; `cover-hmi-demo.png` frame at `00:04`)
+- [x] Content/code updated (renamed title verbatim; added tray queue table, safety interlocks R8/R43/R60–R63, hybrid LLM Controller0→Controller3 table; wired both multi-queue 20s clip and 9s stop-interlock clip + new cropped HMI GIF)
+- [ ] Missing materials / Open questions: Review new `pnp-multi-queue-preview.gif` & `pnp-multi-queue-cut.mp4` in Section C; optional Drive link to full HMI verification runs / traceability matrix
 
 ### 2. Self-Balancing Robot (MinSeg) *(Existing)*
 - **Page:** `projects/minseg-balancing-robot.html` | **Media:** `assets/media/minseg-balancing-robot/`
@@ -28,15 +29,15 @@
 ### 3. Piirtobotti (Tic-Tac-Toe Drawing Robot) *(Existing — Finnish Translated + Dump #2 Match Video)*
 - **Page:** `projects/piirtobotti.html` | **Media:** `assets/media/piirtobotti/` | **Download:** `assets/docs/piirtobotti-report.pdf`
 - [x] Folder & assets copied (downloadable `piirtobotti-report.pdf`, `wiring-diagram.jpg`, + 8 extracted DOCX photos/CAD/block diagram; `Arduino koodi.docx` read for specs only, not published)
-- [x] Media processed (extracted all clean photos, OnShape CAD render, wiring & block diagrams; Dump #2 4K match video trimmed into 3 cuts `piirtobotti-drawing-grid-cut.mp4` 18s / 12.99 MB, `piirtobotti-human-move-scan-cut.mp4` 18s / 12.70 MB, `piirtobotti-winning-move-serial-cut.mp4` 20s / 13.31 MB; looping GIF `piirtobotti-gameplay-preview.gif` 3.60 MB; match stills `completed-game-board.jpg` at `04:26` & `serial-monitor-win-state.jpg` at `04:32`)
+- [x] Media processed (extracted all clean photos, OnShape CAD render, wiring & block diagrams; Dump #2 4K match video trimmed into 3 cuts `piirtobotti-drawing-grid-cut.mp4` 18s / 12.99 MB, `piirtobotti-human-move-scan-cut.mp4` 18s / 12.70 MB, `piirtobotti-winning-move-serial-cut.mp4` 20s / 13.31 MB; looping GIF `piirtobotti-gameplay-preview.gif` 3.60 MB; match stills `completed-game-board.jpg` at `04:26` & `serial-monitor-win-state.jpg` at `04:32`; Dump #3 rotated `tic-tac-toe-gameplay.jpg`, `cardboard-prototype.jpg`, and `printed-stepper-mount.jpg` 90° CW upright)
 - [x] Content/code updated (translated Finnish report to English, corrected CAD tool to OnShape + live OnShape URL, added TCS34725/DRV8825/610×890 workspace firmware details; wired 3 match clips + both stills into project page and upgraded Home card to live drawing GIF)
 - [ ] Missing materials / Open questions: Review new Piirtobotti cuts/GIF/stills in Section C; optional external link to full uncut 04:34 match video
 
-### 4. B.Sc. Thesis: Object Search in Cluttered & Constrained Spaces *(Existing)*
-- **Page:** `projects/bsc-thesis-object-search.html` | **Media:** `assets/media/bsc-thesis-object-search/` *(PDF NOT hosted directly)*
-- [x] Folder & assets copied (extracted 6 high-res thesis figures from PDF; PDF kept out of repo per rules)
-- [x] Media processed (6 clean figures labeled & integrated into visual hook + taxonomy gallery)
-- [x] Content/code updated (full summary, 4-pillar taxonomy & quantitative benchmark table across 20 studies, research gaps)
+### 4. B.Sc. Thesis: Object Search in Cluttered & Constrained Spaces *(Existing + Dump #3 Copyright Clean)*
+- **Page:** `projects/bsc-thesis-object-search.html` | **Media:** `assets/media/bsc-thesis-object-search/` *(PDF NOT hosted directly; 6 third-party paper figures removed)*
+- [x] Folder & assets copied (`thesis-cover-title.png` from Dump #3; authored original `thesis-four-pillar-benchmark.svg` from own synthesis table; all 6 third-party paper figures removed)
+- [x] Media processed (clean title cover wired into hero & Home card; original 4-pillar SVG benchmark chart wired into Section 3)
+- [x] Content/code updated (full summary, 4-pillar taxonomy & quantitative benchmark table across 20 studies, research gaps; removed supervisor & advisor names for privacy)
 - [ ] Missing materials / Open questions: Add external Aaltodoc or Google Drive link to thesis PDF
 
 ### 5. Robotic Assembly & Welding Cell (Visual Components 4.9) *(NEW — Supporting)*
@@ -88,12 +89,12 @@
 - [x] Content/code updated (full methodology, MSE comparison table across 3 junctions, chronological drift vs. K-fold CV analysis, direct PDF download)
 - [ ] Missing materials / Open questions: Optional GitHub link to Jupyter notebook
 
-### 12. Full-Stack Course & Q&A Web App *(Existing)*
+### 12. Full-Stack Course & Q&A Web App *(Existing + Dump #3 Live UI)*
 - **Page:** `projects/fullstack-course-qa-webapp.html` | **Media:** `assets/media/fullstack-course-qa-webapp/`
-- [x] Folder & assets copied (3 project-structure screenshots extracted from `Web Development.docx`)
-- [x] Media processed (`sveltekit-routes-structure.png`, `migrations-docker-structure.png`, `deno-server-structure.png`)
-- [x] Content/code updated (merged extracted screenshots with verified 5-service Svelte 5 / Deno / Hono / PostgreSQL 17 / Flyway 10 WSL architecture)
-- [ ] Missing materials / Open questions: Live browser UI screenshots (running app), clean up stray scratch/zip files in source repo & move `JWT_SECRET` to env before publishing GitHub URL
+- [x] Folder & assets copied (3 project-structure screenshots from `Web Development.docx` + 5 live UI screenshots from Dump #3: `ui-course-questions-upvotes.png`, `ui-login-page.png`, `ui-courses-browse-create.png`, `ui-home-landing.png`, `ui-register-validation.png`)
+- [x] Media processed (`ui-course-questions-upvotes.png` set as Hero cover & Home card thumbnail; `ui-login-page.png` + 3 architecture PNGs in primary gallery; remaining 3 UI views tucked in collapsible secondary gallery)
+- [x] Content/code updated (merged live UI screenshots with verified 5-service Svelte 5 / Deno / Hono / PostgreSQL 17 / Flyway 10 WSL architecture)
+- [ ] Missing materials / Open questions: Clean up stray scratch/zip files in source repo & move `JWT_SECRET` to env if publishing repo externally
 
 ### 13. HSL Public Transit Relational Database *(Existing — Finnish Translated)*
 - **Page:** `projects/hsl-transit-database.html` | **Media:** `assets/media/hsl-transit-database/` *(PDF/ZIP NOT hosted directly)*
@@ -164,7 +165,8 @@
 | Project | Generated Asset | Source & Exact Timestamps | Size | Review Status |
 |---|---|---|---|---|
 | Pick-and-Place IEC 61499 | `pnp-stop-interlock-demo.mp4` | Copied verbatim (`00:00–00:09`, ≤20s) | 2.86 MB | [x] Approve |
-| Pick-and-Place IEC 61499 | `pnp-stop-interlock-demo.gif` | Full 9s loop (800px, 10 fps) | 1.04 MB | [ ] Not Approvet, Take a different clip from the original video file |
+| Pick-and-Place IEC 61499 *(Dump #3)* | `pnp-multi-queue-preview.gif` | `Pick-and-Place ... new video.mp4` (`00:01:07–00:01:15`, 8s, cropped 628×486 HMI, 10 fps) | 308 KB | [ ] Approve replacement GIF |
+| Pick-and-Place IEC 61499 *(Dump #3)* | `pnp-multi-queue-cut.mp4` | `Pick-and-Place ... new video.mp4` (`00:01:04–00:01:24`, 20s uncropped multi-queue) | 0.34 MB | [ ] Approve clip |
 | Pick-and-Place IEC 61499 | `cover-hmi-demo.png` | Still frame at `00:04` | 685 KB | [x] Approve cover |
 | MinSeg Balancing Robot | `minseg-full-observer-cut.mp4` | `full_observer (2).mp4` (`00:02–00:22`, 20s) | 6.98 MB | [x] Approve  |
 | MinSeg Balancing Robot | `minseg-full-observer-preview.gif` | `full_observer (2).mp4` (`00:05–00:11`, 6s, 10 fps) | 4.02 MB | [x] Approve |
@@ -191,3 +193,5 @@
 | Job Scout *(Dump #2)* | `gmail-digest-output.png` | Redacted black bar over personal email | 62 KB | [ ] Approve redaction |
 | Google Workspace Automation *(Dump #2)* | `meeting-reminder-gmail.png` & `event-attendance-reminder-gmail.png` | Redacted black bars over email & Drive folder ID | 36 KB / 30 KB | [ ] Approve redactions |
 | Handwriting CNN *(Dump #2)* | `dataset-alphabet-az.jpg` | Cropped to `a–z` alphabet grid only (1600×359) | 83 KB | [ ] Approve crop |
+| Piirtobotti *(Dump #3)* | `tic-tac-toe-gameplay.jpg`, `cardboard-prototype.jpg`, `printed-stepper-mount.jpg` | Rotated 90° clockwise upright | — | [ ] Approve rotations |
+| B.Sc. Thesis *(Dump #3)* | `thesis-cover-title.png` & `thesis-four-pillar-benchmark.svg` | Title cover + original 4-pillar synthesis SVG chart | 17 KB / 6 KB | [ ] Approve visuals |

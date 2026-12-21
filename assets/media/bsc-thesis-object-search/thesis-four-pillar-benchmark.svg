@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Four-Pillar Mechanical Search Benchmark Comparison (20 Studies, 2014–2025)</title>
+  <desc id="chart-desc">Comparison of average simulated clutter capacity (objects) and average success rate (%) across Probability-Based (9.33 objects, 89%), Model-Based (10.33 objects, 90%), Semantic-Based (15.67 objects, 74% overall / 87% excl. outlier), and Learning-Based (20 objects, 80% realistic) mechanical search methods.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .border { fill: none; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18px Inter, system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12.5px Inter, system-ui, -apple-system, sans-serif; fill: #475569; }
+      .panel-title { font: 700 13.5px Inter, system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .axis-label { font: 600 11.5px Inter, system-ui, -apple-system, sans-serif; fill: #475569; }
+      .tick { font: 500 11px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #64748b; }
+      .cat { font: 600 12.5px Inter, system-ui, -apple-system, sans-serif; fill: #1e293b; }
+      .val { font: 700 12px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #0f172a; }
+      .note { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #64748b; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3 3; }
+      .axis { stroke: #94a3b8; stroke-width: 1.25; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="920" height="470" rx="12"/>
+  <rect class="border" x="1" y="1" width="918" height="468" rx="11"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="title">Four-Pillar Mechanical Search Benchmark Synthesis (20 Peer-Reviewed Studies)</text>
+  <text x="32" y="59" class="subtitle">Original synthesis from B.Sc. Thesis (May 2026): clutter scalability vs. retrieval success rate in constrained, RFID-free shelf environments</text>
+
+  <!-- Left Panel: Average Clutter Capacity (Objects, 0 to 25) -->
+  <g transform="translate(32, 92)">
+    <text x="0" y="0" class="panel-title">A. Average Clutter Capacity (Simulated Objects)</text>
+    <text x="0" y="17" class="note">Higher indicates stronger scalability in dense clutter</text>
+
+    <!-- Chart area: x=145..395 (width=250, 10px per object), y=40..280 -->
+    <line class="grid" x1="145" y1="38" x2="145" y2="278"/>
+    <line class="grid" x1="195" y1="38" x2="195" y2="278"/>
+    <line class="grid" x1="245" y1="38" x2="245" y2="278"/>
+    <line class="grid" x1="295" y1="38" x2="295" y2="278"/>
+    <line class="grid" x1="345" y1="38" x2="345" y2="278"/>
+    <line class="grid" x1="395" y1="38" x2="395" y2="278"/>
+
+    <line class="axis" x1="145" y1="38" x2="145" y2="278"/>
+    <line class="axis" x1="145" y1="278" x2="400" y2="278"/>
+
+    <!-- Ticks -->
+    <text x="145" y="296" text-anchor="middle" class="tick">0</text>
+    <text x="195" y="296" text-anchor="middle" class="tick">5</text>
+    <text x="245" y="296" text-anchor="middle" class="tick">10</text>
+    <text x="295" y="296" text-anchor="middle" class="tick">15</text>
+    <text x="345" y="296" text-anchor="middle" class="tick">20</text>
+    <text x="395" y="296" text-anchor="middle" class="tick">25</text>
+    <text x="270" y="316" text-anchor="middle" class="axis-label">Objects in Constrained Shelf</text>
+
+    <!-- Row 1: Probability-Based (9.33 -> 93.3px) -->
+    <text x="135" y="75" text-anchor="end" class="cat">Probability-Based</text>
+    <rect x="145" y="55" width="93.3" height="30" rx="5" fill="#3b82f6"/>
+    <text x="246" y="75" class="val">9.33</text>
+
+    <!-- Row 2: Model-Based (10.33 -> 103.3px) -->
+    <text x="135" y="135" text-anchor="end" class="cat">Model-Based</text>
+    <rect x="145" y="115" width="103.3" height="30" rx="5" fill="#0ea5e9"/>
+    <text x="256" y="135" class="val">10.33</text>
+
+    <!-- Row 3: Semantic-Based (15.67 -> 156.7px) -->
+    <text x="135" y="195" text-anchor="end" class="cat">Semantic-Based</text>
+    <rect x="145" y="175" width="156.7" height="30" rx="5" fill="#8b5cf6"/>
+    <text x="310" y="195" class="val">15.67</text>
+
+    <!-- Row 4: Learning-Based (20.0 -> 200px) -->
+    <text x="135" y="255" text-anchor="end" class="cat">Learning-Based (RL)</text>
+    <rect x="145" y="235" width="200" height="30" rx="5" fill="#10b981"/>
+    <text x="353" y="255" class="val">20.0*</text>
+  </g>
+
+  <!-- Right Panel: Average Success Rate (%, 0 to 100) -->
+  <g transform="translate(480, 92)">
+    <text x="0" y="0" class="panel-title">B. Average Retrieval Success Rate (%)</text>
+    <text x="0" y="17" class="note">Dashed outline marks Semantic-Based excl. outlier (87%)</text>
+
+    <!-- Chart area: x=145..395 (width=250, 2.5px per %) -->
+    <line class="grid" x1="145" y1="38" x2="145" y2="278"/>
+    <line class="grid" x1="207.5" y1="38" x2="207.5" y2="278"/>
+    <line class="grid" x1="270" y1="38" x2="270" y2="278"/>
+    <line class="grid" x1="332.5" y1="38" x2="332.5" y2="278"/>
+    <line class="grid" x1="395" y1="38" x2="395" y2="278"/>
+
+    <line class="axis" x1="145" y1="38" x2="145" y2="278"/>
+    <line class="axis" x1="145" y1="278" x2="400" y2="278"/>
+
+    <!-- Ticks -->
+    <text x="145" y="296" text-anchor="middle" class="tick">0%</text>
+    <text x="207.5" y="296" text-anchor="middle" class="tick">25%</text>
+    <text x="270" y="296" text-anchor="middle" class="tick">50%</text>
+    <text x="332.5" y="296" text-anchor="middle" class="tick">75%</text>
+    <text x="395" y="296" text-anchor="middle" class="tick">100%</text>
+    <text x="270" y="316" text-anchor="middle" class="axis-label">Simulated Task Success Rate</text>
+
+    <!-- Row 1: Probability-Based (89% -> 222.5px) -->
+    <text x="135" y="75" text-anchor="end" class="cat">Probability-Based</text>
+    <rect x="145" y="55" width="222.5" height="30" rx="5" fill="#3b82f6"/>
+    <text x="374" y="75" class="val">89%</text>
+
+    <!-- Row 2: Model-Based (90% -> 225px) -->
+    <text x="135" y="135" text-anchor="end" class="cat">Model-Based</text>
+    <rect x="145" y="115" width="225" height="30" rx="5" fill="#0ea5e9"/>
+    <text x="376" y="135" class="val">90%</text>
+
+    <!-- Row 3: Semantic-Based (74% -> 185px; excl. outlier 87% -> 217.5px) -->
+    <text x="135" y="195" text-anchor="end" class="cat">Semantic-Based</text>
+    <rect x="145" y="175" width="217.5" height="30" rx="5" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="145" y="175" width="185" height="30" rx="5" fill="#8b5cf6"/>
+    <text x="369" y="195" class="val">74% / 87%</text>
+
+    <!-- Row 4: Learning-Based (80% -> 200px) -->
+    <text x="135" y="255" text-anchor="end" class="cat">Learning-Based (RL)</text>
+    <rect x="145" y="235" width="200" height="30" rx="5" fill="#10b981"/>
+    <text x="352" y="255" class="val">80%*</text>
+  </g>
+
+  <!-- Footer takeaway -->
+  <rect x="32" y="424" width="856" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="46" y="443" class="note">*Realistic-object simulation benchmarks (Learning-Based reaches 30 objects / 76% avg. when cube-only simulations are included). Key finding: RL doubles clutter capacity with only a 9–10 pt drop in success rate.</text>
+</svg>

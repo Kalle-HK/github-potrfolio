@@ -9,7 +9,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Full-Stack Course &amp; Q&amp;A Web App — Kalle Huhta-Koivisto">
   <meta property="og:description" content="5-service containerized full-stack Q&A platform built with Svelte 5 + SvelteKit, Tailwind CSS, Deno + Hono REST API, Zod validation, HTTP-only JWT cookies, PostgreSQL 17, Flyway 10 migrations, and Playwright.">
-  <meta property="og:image" content="../assets/media/fullstack-course-qa-webapp/sveltekit-routes-structure.png">
+  <meta property="og:image" content="../assets/media/fullstack-course-qa-webapp/ui-course-questions-upvotes.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,6 @@
           <li><a href="../index.html">Home</a></li>
           <li><a href="./index.html" aria-current="page">Projects</a></li>
           <li><a href="../about.html">About &amp; Leadership</a></li>
-          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -66,8 +65,22 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Layered Full-Stack Project Structure</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Live Course Q&amp;A Interface &amp; Full-Stack Architecture</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage visual-hook-stage--media">
+            <img src="../assets/media/fullstack-course-qa-webapp/ui-course-questions-upvotes.png" alt="Live course Q&A page showing question submission form, upvote counters, and delete controls">
+          </div>
+          <div class="visual-hook-caption">
+            <span><strong>Live Course Q&amp;A Page:</strong> Nested course thread supporting question submission, persistent PostgreSQL upvoting, and question management.</span>
+            <span>Svelte 5 + Deno / Hono + PostgreSQL 17</span>
+          </div>
+        </div>
+
         <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/fullstack-course-qa-webapp/ui-login-page.png" alt="Full-stack web app email and password login form">
+            <figcaption><strong>Authentication View:</strong> Email/password login issuing HTTP-only, <code>SameSite=Lax</code> JWT session cookies.</figcaption>
+          </figure>
           <figure class="media-card">
             <img src="../assets/media/fullstack-course-qa-webapp/sveltekit-routes-structure.png" alt="SvelteKit nested routes for auth, courses, and course questions">
             <figcaption><strong>Client Routes (SvelteKit 2):</strong> Nested dynamic pages under <code>/courses/[id]/questions/[qid]</code> and <code>/auth/*</code>.</figcaption>
@@ -117,6 +130,24 @@
             <li><strong>Authentication &amp; Route Protection:</strong> Password hashing with HTTP-only, <code>SameSite=Lax</code> JWT cookies, token refresh via <code>/api/auth/verify</code>, and layered Hono JWT middleware protecting answer creation and upvoting under <code>/api/courses/:id/questions/:qId/answers/*</code>.</li>
             <li><strong>Schema &amp; Container Orchestration:</strong> 5-service <code>compose.yaml</code> wiring <code>client</code> (port 5173), <code>server</code> (port 8000), <code>database</code> (PostgreSQL 17), <code>database-migrations</code> (Flyway 10 running V1–V4 with <code>ON DELETE CASCADE</code> foreign keys and case-insensitive <code>UNIQUE INDEX ON users(lower(email))</code>), and <code>e2e-tests</code> (Playwright).</li>
           </ul>
+
+          <details class="secondary-gallery">
+            <summary>Additional Application Screens (Courses Directory, Landing &amp; Registration)</summary>
+            <div class="media-gallery">
+              <figure class="media-card">
+                <img src="../assets/media/fullstack-course-qa-webapp/ui-courses-browse-create.png" alt="Courses browsing and creation page">
+                <figcaption>Course creation form and browsable course cards under <code>/courses</code>.</figcaption>
+              </figure>
+              <figure class="media-card">
+                <img src="../assets/media/fullstack-course-qa-webapp/ui-home-landing.png" alt="Localhost landing page linking to courses">
+                <figcaption>Root landing page running locally on SvelteKit dev server (<code>localhost:5173</code>).</figcaption>
+              </figure>
+              <figure class="media-card">
+                <img src="../assets/media/fullstack-course-qa-webapp/ui-register-validation.png" alt="User registration form with client-side email validation">
+                <figcaption>Account registration screen enforcing browser + backend email validation.</figcaption>
+              </figure>
+            </div>
+          </details>
         </div>
       </section>
 
