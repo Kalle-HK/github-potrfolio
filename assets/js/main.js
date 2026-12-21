@@ -1,4 +1,4 @@
-/* Theme toggle, category filtering, and progressive asset loading */
+/* Theme toggle, category filtering, and click-to-zoom lightbox */
 (function () {
   const root = document.documentElement;
   const savedTheme = localStorage.getItem("portfolio-theme");
@@ -60,26 +60,6 @@
       });
     });
 
-    // Progressive visual asset check: if a placeholder specifies data-asset-src
-    // and that file exists in assets/images/, automatically render the image!
-    const assetStages = document.querySelectorAll("[data-asset-src]");
-    assetStages.forEach(function (stage) {
-      const src = stage.getAttribute("data-asset-src");
-      const alt = stage.getAttribute("data-asset-alt") || "Project visual";
-      if (!src) return;
-
-      const probe = new Image();
-      probe.onload = function () {
-        stage.innerHTML = "";
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = alt;
-        stage.appendChild(img);
-      };
-      probe.src = src;
-    });
-
-    // Click-to-zoom lightbox for technical plots, diagrams, and gallery visuals
     const zoomTargets = document.querySelectorAll(
       ".visual-hook-stage img, .media-card img, .gallery-grid img"
     );

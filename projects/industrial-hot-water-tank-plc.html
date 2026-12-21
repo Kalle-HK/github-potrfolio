@@ -46,9 +46,8 @@
           <span>industrial-hot-water-tank-plc</span>
         </div>
         <div class="card-meta">
-          <span class="badge badge--supporting">Supporting · Optional</span>
+          <span class="badge badge--supporting">Supporting</span>
           <span class="badge badge--robotics">Robotics, Control Systems &amp; Industrial Automation</span>
-          <span class="badge badge--draft">Draft</span>
         </div>
         <h1>Industrial Hot Water Tank PLC Control</h1>
         <p class="project-subtitle">
@@ -56,7 +55,6 @@
         </p>
         <div class="meta-strip">
           <span><strong>Type:</strong> Course</span>
-          <span><strong>Priority:</strong> Supporting (Optional)</span>
           <span><strong>Platform:</strong> CODESYS · IEC 61131-3 SCL</span>
         </div>
       </div>
@@ -64,23 +62,7 @@
 
     <div class="container container--narrow project-content">
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
-        <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/hot-water-plc.png" data-asset-alt="Industrial Hot Water Tank PLC logic and alarm state diagram">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/hot-water-plc.png</div>
-              <div class="thumb-placeholder-note">Planned media: PLC control logic overview, alarm state/interlock table, and CODESYS HMI or simulation screenshots.</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>hot-water-plc.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: CODESYS project files</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Problem &amp; Goal</h2>
         <div class="panel">
           <p>
             Implement deterministic industrial process control for a heated water tank that maintains target water level and temperature while guaranteeing fail-safe behavior under sensor or process faults.
@@ -90,7 +72,7 @@
       </section>
 
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Control Architecture &amp; Safety</h2>
         <div class="panel">
           <ul class="tag-list">
             <li class="tag">IEC 61131-3</li>
@@ -99,12 +81,15 @@
             <li class="tag">PLC Control</li>
             <li class="tag">Process Safety</li>
           </ul>
-          <p><em>State/alarm table &amp; SCL code walkthrough coming soon.</em></p>
+          <ul class="bullet-list">
+            <li><strong>Process Regulation:</strong> Closed-loop industrial water-level and temperature control logic authored in IEC 61131-3 Structured Control Language (SCL) in CODESYS.</li>
+            <li><strong>Safety Interlocks:</strong> Hard-coded alarm thresholds and fail-safe interlock states preventing dry-run heating, over-temperature, and tank overflow under process or sensor faults.</li>
+          </ul>
         </div>
       </section>
 
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> Concrete Outcomes</h2>
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-card-value">IEC 61131-3</div>
@@ -116,18 +101,6 @@
           </div>
         </div>
       </section>
-
-      <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
-        <div class="links-row">
-          <span class="btn btn--disabled">CODESYS / SCL Repo (Add URL)</span>
-          <span class="btn btn--disabled">Simulation Screenshots / Drive (Add URL)</span>
-        </div>
-      </section>
-
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Capture logic overview, alarm state diagram, and CODESYS simulation screenshots.
-      </div>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./google-workspace-automation.html">← Previous: Workspace Automation</a>

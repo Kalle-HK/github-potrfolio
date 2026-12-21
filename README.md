@@ -1,54 +1,44 @@
 # Kalle Huhta-Koivisto — Technical Engineering Portfolio
 
-Static GitHub Pages portfolio showcasing robotics, control systems, industrial automation, full-stack software & databases, parallel computing (C++/SIMD/OpenMP/CUDA), Unity game systems, AI/ML workflows, and large-scale scouting leadership.
+Static portfolio showcasing engineering projects across robotics, control systems, industrial automation, full-stack web and database architecture, parallel computing (C++/SIMD/OpenMP/CUDA), Unity game systems, AI/ML workflows, and large-scale volunteer leadership.
 
-**Live Site (once GitHub Pages is enabled):** https://kalle-hk.github.io/github-potrfolio/  
-**Integration & Media Review Tracker:** [PORTFOLIO_TODO.md](./PORTFOLIO_TODO.md)
+## Branches
 
-## Enabling GitHub Pages
+- **`main`** — Public production build deployed via GitHub Pages.
+- **`development`** — Staging branch containing work-in-progress drafts, placeholder slots, and media tracking notes.
 
-1. Open **Settings → Pages** in this GitHub repository.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`, then click **Save**.
-
-## Site Architecture
+## Structure
 
 ```text
 .
 ├── .nojekyll
-├── PORTFOLIO_TODO.md                           # Master tracker for assets, cuts/GIFs, and missing items
-├── index.html                                  # Home: V1 Flagship Showcase + Supporting/Bundled cards + Leadership teaser
-├── about.html                                  # Profile, Core Stack, Kimara 2024 & Toimen Pojat Leadership highlights
+├── index.html                                  # Featured flagship showcase, supporting projects, and leadership teaser
+├── about.html                                  # Profile, technical stack, and scouting leadership highlights
 ├── assets/
-│   ├── css/style.css                           # Precision engineering design system (light + dark mode)
-│   ├── js/main.js                              # Theme toggle, category filtering, progressive asset loader
-│   ├── docs/                                   # Approved downloadable PDF reports (Piirtobotti & Junction Traffic ML)
-│   └── media/<project-slug>/                   # Per-project screenshots, trimmed ≤20s MP4 clips, ≤5 MB GIFs & cover stills
+│   ├── favicon.svg                             # KHK monogram favicon
+│   ├── css/style.css                           # Light/dark responsive stylesheet and lightbox viewer
+│   ├── js/main.js                              # Theme toggle, category filters, and click-to-zoom lightbox
+│   ├── docs/                                   # Downloadable technical reports (PDF)
+│   └── media/<project-slug>/                   # Project demos, plots, schematics, and screenshots
 └── projects/
-    ├── index.html                              # Filterable catalog of all 19 project pages (23 technical projects)
-    │
-    │   # Flagship Projects (7)
-    ├── river-rush.html                         # River Rush (2D Indie Game)
-    ├── llm-soft-plc-robotic-arm.html           # Pick-and-Place 3-Cylinder Manipulator Control (IEC 61499 & LLM-Assisted)
-    ├── piirtobotti.html                        # Piirtobotti (Tic-Tac-Toe Drawing Robot)
-    ├── minseg-balancing-robot.html             # Self-Balancing Robot (MinSeg) — Digital & Optimal Control
-    ├── handwriting-recognition-cnn.html        # Handwriting Recognition CNN
-    ├── job-search-automation-pipeline.html     # Job Scout — Automated AI Job Discovery & Application Pipeline
-    ├── fullstack-course-qa-webapp.html         # Full-Stack Course & Q&A Web App
-    │
-    │   # Supporting Projects (10)
-    ├── robotic-assembly-welding-cell.html      # Robotic Assembly & Welding Cell (Visual Components 4.9)
-    ├── autonomous-robot-ekf-localization.html  # Autonomous Robot Sensor Fusion & EKF Localization
-    ├── decentralized-elevator-iec61499.html    # Decentralized Modular Elevator Control System (IEC 61499)
-    ├── bsc-thesis-object-search.html           # B.Sc. Thesis: Object Search in Cluttered & Constrained Spaces
-    ├── hsl-transit-database.html               # HSL Public Transit Relational Database
-    ├── hourly-junction-traffic-ml.html         # Hourly Junction Traffic Prediction
-    ├── parallel-computing-cpp-cuda.html        # Parallel Computing & GPU Optimization (C++ / SIMD / OpenMP / CUDA)
-    ├── cpp-city-traffic-sim.html               # C++ City Traffic Simulation
-    ├── industrial-hot-water-tank-plc.html      # Industrial Hot Water Tank PLC Control
-    ├── control-estimation-sysid-labs.html      # Control, Estimation & System ID Labs
-    │
-    │   # Bundled Showcases (2 Pages Covering 6 Projects)
-    ├── unity-systems-prototypes.html           # MergeTest + Scroondendeerus + HexCityBuilder
-    └── google-workspace-automation.html        # Newsletter Sync + Meeting Reminder + Event Lifecycle Automation
+    ├── index.html                              # Filterable catalog of all 19 project pages
+    ├── river-rush.html
+    ├── llm-soft-plc-robotic-arm.html
+    ├── piirtobotti.html
+    ├── minseg-balancing-robot.html
+    ├── parallel-computing-cpp-cuda.html
+    ├── job-search-automation-pipeline.html
+    ├── fullstack-course-qa-webapp.html
+    ├── robotic-assembly-welding-cell.html
+    ├── autonomous-robot-ekf-localization.html
+    ├── decentralized-elevator-iec61499.html
+    ├── bsc-thesis-object-search.html
+    ├── hsl-transit-database.html
+    ├── hourly-junction-traffic-ml.html
+    ├── handwriting-recognition-cnn.html
+    ├── cpp-city-traffic-sim.html
+    ├── industrial-hot-water-tank-plc.html
+    ├── control-estimation-sysid-labs.html
+    ├── unity-systems-prototypes.html
+    └── google-workspace-automation.html
 ```
