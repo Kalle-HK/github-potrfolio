@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Scout — Automated AI Job Discovery &amp; Application Pipeline — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Serverless Google Apps Script + Gemini API automation searching active EN/FI engineering roles, deduplicating against Google Sheets/Docs, archiving run telemetry, and drafting tailored motivation letters via a Web App endpoint.">
+  <title>Job Scout — Automated AI Job Discovery Pipeline — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="Serverless Google Apps Script + Gemini API automation searching active EN/FI engineering roles, verifying live URLs, deduplicating against Google Sheets/Docs, scoring candidate fit, and archiving run telemetry.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Job Scout — Automated AI Job Discovery &amp; Application Pipeline — Kalle Huhta-Koivisto">
-  <meta property="og:description" content="Serverless Google Apps Script + Gemini API automation searching active EN/FI engineering roles, deduplicating against Google Sheets/Docs, archiving run telemetry, and drafting tailored motivation letters via a Web App endpoint.">
+  <meta property="og:title" content="Job Scout — Automated AI Job Discovery Pipeline — Kalle Huhta-Koivisto">
+  <meta property="og:description" content="Serverless Google Apps Script + Gemini API automation searching active EN/FI engineering roles, verifying live URLs, deduplicating against Google Sheets/Docs, scoring candidate fit, and archiving run telemetry.">
   <meta property="og:image" content="../assets/media/job-scout/gmail-digest-output.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,13 +46,13 @@
           <span>job-scout</span>
         </div>
         <div class="card-meta">
-          <span class="badge badge--flagship">Flagship</span>
+          <span class="badge badge--supporting">Supporting · V1</span>
           <span class="badge badge--ai">Workflow Automation · Applied AI · Serverless Integration</span>
           <span class="badge badge--ready">Updated</span>
         </div>
-        <h1>Job Scout — Automated AI Job Discovery &amp; Application Pipeline</h1>
+        <h1>Job Scout — Automated AI Job Discovery Pipeline</h1>
         <p class="project-subtitle">
-          Serverless Google Apps Script and Gemini API pipeline that automatically searches active English and Finnish engineering openings, filters expired/senior/already-applied roles, archives dated telemetry into Google Docs tabs, sends HTML Gmail digests, and drafts tailored motivation letters on demand via an interactive Web App endpoint.
+          Serverless Google Apps Script and Gemini API pipeline that automatically searches active English and Finnish engineering openings, filters expired, senior, and already-applied roles, verifies live URLs, archives dated telemetry into Google Docs tabs, and dispatches HTML Gmail digests.
         </p>
         <div class="meta-strip">
           <span><strong>Timeline:</strong> December 2026 – Present</span>
@@ -90,7 +90,7 @@
             Searching for relevant trainee, part-time, and junior engineering roles across fragmented Finnish and English job boards is repetitive and noisy. Postings frequently expire without notice, target senior engineers, duplicate across aggregators, or bury eligibility criteria behind third-party redirects.
           </p>
           <p>
-            Job Scout turns Google Workspace documents into a zero-maintenance configuration, state, and telemetry layer orchestrated by Apps Script and grounded Gemini API models — delivering verified, scored opportunities straight to email with one-click motivation letter drafting.
+            Job Scout turns Google Workspace documents into a zero-maintenance configuration, state, and telemetry layer orchestrated by Apps Script and grounded Gemini API models — delivering verified, scored engineering opportunities straight to email.
           </p>
         </div>
       </section>
@@ -103,7 +103,6 @@
             <li class="tag">Google Apps Script (JS)</li>
             <li class="tag">Gemini API (Interactions / Search Grounding / URL Context)</li>
             <li class="tag">Python (google-genai)</li>
-            <li class="tag">Apps Script Web App (doGet/doPost)</li>
             <li class="tag">PropertiesService &amp; LockService</li>
             <li class="tag">Docs / Drive / Gmail / Sheets APIs</li>
           </ul>
@@ -120,18 +119,18 @@
               <tbody>
                 <tr>
                   <td><strong>Input &amp; State</strong></td>
-                  <td>Google Docs (<code>Profile_job_search</code>, <code>Draft Letter Profile</code>, <code>Already Applied List</code>), Sheets, <code>PropertiesService</code> (<code>seen_jobs.json</code>)</td>
-                  <td>Stores XML/Markdown candidate profile, cover-letter proof points, API secrets, and deduplication state excluding already-applied or previously alerted roles.</td>
+                  <td>Google Docs (<code>Profile_job_search</code>, <code>Already Applied List</code>), Sheets, <code>PropertiesService</code> (<code>seen_jobs.json</code>)</td>
+                  <td>Stores XML/Markdown candidate profile, API configuration, and deduplication state excluding already-applied or previously alerted roles.</td>
                 </tr>
                 <tr>
                   <td><strong>Orchestration &amp; AI</strong></td>
                   <td>Time-driven triggers, <code>LockService</code>, <code>UrlFetchApp</code>, Gemini Interactions API (<code>google_search</code>, <code>url_context</code>), Python 3-stage pipeline</td>
-                  <td>Prevents overlapping runs, executes bilingual web-grounded discovery, verifies live URLs, scores candidate fit (1–10), and drafts tailored motivation letters.</td>
+                  <td>Prevents overlapping runs, executes bilingual web-grounded discovery, verifies live URLs, and scores candidate fit (1–10).</td>
                 </tr>
                 <tr>
-                  <td><strong>Output &amp; Action</strong></td>
-                  <td>Multi-tab Google Docs archive (<code>Job Scout Output</code>, <code>Draft Letter Outputs</code>), Gmail HTML digests, Web App (<code>doGet/doPost</code>)</td>
-                  <td>Logs dated run metrics &amp; timing telemetry per tab, sends scannable email alerts, and exposes clickable job-ID buttons triggering on-demand cover letters.</td>
+                  <td><strong>Output &amp; Telemetry</strong></td>
+                  <td>Multi-tab Google Docs archive (<code>Job Scout Output</code>), Gmail HTML digests</td>
+                  <td>Logs dated run metrics, score spreads, and timing telemetry per tab and dispatches scannable HTML email digests.</td>
                 </tr>
               </tbody>
             </table>
@@ -150,7 +149,7 @@
               <tbody>
                 <tr>
                   <td><strong>Apps Script 6-Min Limit</strong></td>
-                  <td>Live web-grounded search + reasoning calls take ~170–250 s, risking timeout when combined with link checks and drafting.</td>
+                  <td>Live web-grounded search + reasoning calls take ~170–250 s, risking timeout when combined with URL verification and scoring.</td>
                   <td>Decoupled discovery from scoring/formatting, added sharded 3-stage pipeline (search shards → batch <code>url_context</code> verify → async <code>background=True</code> deep ranking).</td>
                 </tr>
                 <tr>
@@ -203,7 +202,7 @@
             <tbody>
               <tr><td><strong>v0.1</strong> (Dec 4, 2026)</td><td>Initial Apps Script + Gemini integration &amp; first live web-grounded search</td><td>Smoke test: 1.0 s; first automation/robotics search: 242.35 s, 5 relevant roles.</td></tr>
               <tr><td><strong>v0.2</strong> (Dec 5–6, 2026)</td><td>Stage 2 quantitative evaluation, score-spread telemetry, multi-tab Docs archival</td><td>Stage 1: 189–242 s; Stage 2: 5–10 s; 4–6 matched roles/run (avg fit 7.5/10).</td></tr>
-              <tr><td><strong>v0.3</strong> (Dec 7–8, 2026)</td><td>Bilingual EN/FI rules, Already Applied exclusion, Web App letter drafting</td><td>11–17 verified roles/run (avg 7.2–7.5/10). Negative test (Environmental Sciences profile on engineering query): <strong>0 false positives</strong> (avg 1.33/10) vs. 11 valid matches (avg 6.64/10) when matched.</td></tr>
+              <tr><td><strong>v0.3</strong> (Dec 7–8, 2026)</td><td>Bilingual EN/FI rules, Already Applied exclusion &amp; cross-domain negative testing</td><td>11–17 verified roles/run (avg 7.2–7.5/10). Negative test (Environmental Sciences profile on engineering query): <strong>0 false positives</strong> (avg 1.33/10) vs. 11 valid matches (avg 6.64/10) when matched.</td></tr>
               <tr><td><strong>v1.0</strong> (Dec 11–20, 2026)</td><td>Production stabilization, requisition-ID fallback hardening &amp; scheduled runs</td><td>11–15 roles/run (~173–215 s + 7–10 s) tracking Helsinki-area trainee/junior roles across ABB, AMD, Caruna, Elomatic, GIM Robotics, Gofore, Granlund, ICEYE, Insta, Metsä Group, Siemens, Sweco, UPM, Visual Components &amp; WSP.</td></tr>
             </tbody>
           </table>
@@ -219,8 +218,8 @@
       </section>
 
       <nav class="page-nav" aria-label="Project navigation">
-        <a class="btn btn--secondary" href="./handwriting-recognition-cnn.html">← Previous: Handwriting CNN</a>
-        <a class="btn btn--secondary" href="./fullstack-course-qa-webapp.html">Next: Full-Stack Q&amp;A Web App →</a>
+        <a class="btn btn--secondary" href="./robotic-assembly-welding-cell.html">← Previous: Robotic Welding Cell</a>
+        <a class="btn btn--secondary" href="./decentralized-elevator-iec61499.html">Next: Decentralized Elevator →</a>
       </nav>
     </div>
   </main>

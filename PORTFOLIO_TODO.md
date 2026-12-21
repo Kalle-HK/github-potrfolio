@@ -75,11 +75,11 @@
 - [x] Content/code updated (full verbatim prototype descriptions preserved across `#mergetest`, `#scroondendeerus`, `#hexcitybuilder`)
 - [ ] Missing materials / Open questions: None required (optional repo/playable links)
 
-### 10. Job Scout — Automated AI Job Discovery & Application Pipeline *(Existing — Renamed + Dump #2 Visuals)*
+### 10. Job Scout — Automated AI Job Discovery Pipeline *(Existing — Pruned to Discovery Only, Supporting)*
 - **Page:** `projects/job-search-automation-pipeline.html` | **Media:** `assets/media/job-scout/`
 - [x] Folder & assets copied (`gmail-digest-output.png` 62 KB & `apps-script-modules.png` 27 KB copied from Dump #2)
 - [x] Media processed (privacy-redacted `gmail-digest-output.png` with solid black bar over personal email address; visually verified zero text bleed)
-- [x] Content/code updated (renamed title verbatim; added 3-layer architecture table, challenges table, v0.1→v1.0 telemetry table, and wired both visuals into project page & Home card)
+- [x] Content/code updated (pruned application/cover-letter/Web App drafting per user request; focused purely on bilingual EN/FI discovery, URL verification, scoring, deduplication & telemetry; wired both visuals into project page & card)
 - [ ] Missing materials / Open questions: Review redacted `gmail-digest-output.png` in Section C; optional 3-stage pipeline flowchart & sanitized GitHub repo URL
 
 ### 11. Hourly Junction Traffic Prediction *(Existing)*
