@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C++ City Traffic Simulation — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Object-oriented C++ urban traffic simulator modeling intersection control, vehicle routing, and parking logic, backed by an automated test suite.">
+  <meta name="description" content="Object-oriented C++17 urban traffic simulator (~2,975 LOC, 34 files) featuring A* road-graph routing, daily commuter schedules, templated CSV analytics, decoupled SFML visualization, and CTest suites.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -41,90 +41,118 @@
           <span>cpp-city-traffic-sim</span>
         </div>
         <div class="card-meta">
-          <span class="badge badge--supporting">Supporting · Optional</span>
+          <span class="badge badge--supporting">Supporting</span>
           <span class="badge badge--software">Software, Web &amp; Database Engineering</span>
-          <span class="badge badge--cleanup">Needs Cleanup</span>
+          <span class="badge badge--draft">Needs Visuals &amp; Repo Check</span>
         </div>
         <h1>C++ City Traffic Simulation</h1>
         <p class="project-subtitle">
-          Object-oriented C++ urban traffic simulator modeling intersection control, vehicle routing, and parking logic, backed by an automated test suite.
+          Team-built C++17 urban traffic simulator (~2,975 LOC across 34 files) modeling JSON-configured road networks, A* commuter routing, time-based daily schedules, building parking capacities, decoupled SFML 2D rendering, and templated CSV traffic analytics.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Course</span>
-          <span><strong>Priority:</strong> Supporting (Optional)</span>
-          <span><strong>Stack:</strong> C++ · OOP · Discrete-Event Simulation</span>
+          <span><strong>Type:</strong> Course (4-person team)</span>
+          <span><strong>Stack:</strong> C++17 · CMake / CTest · SFML · nlohmann/json</span>
+          <span><strong>Scale:</strong> 34 C++ files · ~2,975 LOC</span>
         </div>
       </div>
     </section>
 
     <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/cpp-traffic-sim.png" data-asset-alt="C++ City Traffic Simulation diagram and output">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/cpp-traffic-sim.png" data-asset-alt="C++ City Traffic Simulation SFML visualization and class architecture">
             <div class="visual-hook-box">
               <div class="visual-hook-path">assets/images/cpp-traffic-sim.png</div>
-              <div class="thumb-placeholder-note">Planned media: UML/class architecture diagram, simulation output screenshots, and automated test results.</div>
+              <div class="thumb-placeholder-note">Planned media: SFML simulation screenshot (roads, cars &amp; buildings) alongside UML class diagram or CSV congestion output plot.</div>
             </div>
           </div>
           <div class="visual-hook-caption">
             <span>Drop <code>cpp-traffic-sim.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Git repo (Aalto / GitHub)</span>
+            <span>Source: <code>cpp-course-traffic-simulator-6</code> (C++17 / CMake)</span>
           </div>
         </div>
       </section>
 
+      <!-- 2. Problem & Goal -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
         <div class="panel">
           <p>
-            Model multi-agent urban road traffic in modern C++ with clean object-oriented boundaries separating road topology, intersection control policies, vehicle routing, and parking capacity.
-            The project emphasizes deterministic simulation stepping and automated unit/integration testing of parking and intersection edge cases.
+            Simulate nonlinear city traffic flow from configurable JSON city maps to study congestion bottlenecks at roads, intersections, and parking facilities.
+            The architecture intentionally decouples the core discrete-time simulation engine from the optional SFML 2D renderer so large-scale traffic runs and CSV analytics can execute headlessly without GUI overhead.
           </p>
         </div>
       </section>
 
+      <!-- 3. System & Trade-offs -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> System Architecture &amp; My Contributions</h2>
         <div class="panel">
           <ul class="tag-list">
-            <li class="tag">C++</li>
+            <li class="tag">C++17</li>
             <li class="tag">OOP Architecture</li>
-            <li class="tag">Discrete-Event Simulation</li>
-            <li class="tag">Automated Testing</li>
+            <li class="tag">A* Pathfinding</li>
+            <li class="tag">Smart Pointers (weak_ptr)</li>
+            <li class="tag">C++ Templates</li>
+            <li class="tag">CMake &amp; CTest</li>
+            <li class="tag">SFML GUI</li>
+            <li class="tag">nlohmann/json</li>
           </ul>
-          <p><em>Class architecture summary &amp; test suite overview coming soon.</em></p>
+          <p>
+            Built in a 4-person Aalto C++ project team with weekly sprint reviews and Doxygen-documented headers. Core domain classes include <code>City</code>, <code>Road</code>, <code>Intersection</code>, <code>Car</code>, <code>Person</code>, polymorphic <code>Building</code> subclasses (<code>Residential</code>, <code>Commercial</code>, <code>Public</code>), <code>WorldTime</code>/<code>Schedule</code>, <code>Analyze&lt;T&gt;</code>, and <code>Renderer</code>.
+          </p>
+          <p><strong>My primary engineering contributions:</strong></p>
+          <ul class="bullet-list">
+            <li><strong>A* Road-Graph Routing (<code>src/person.cpp</code>):</strong> Implemented weighted A* navigation over connected <code>Road</code> and <code>Intersection</code> nodes, scoring paths using cumulative travel cost (<code>road-&gt;getWeight() + length / speedLimit</code>) plus Euclidean heuristic distance to destination buildings.</li>
+            <li><strong>Daily Commuter Scheduling (<code>src/timeBased/schedule.*</code>, <code>worldTime.*</code>):</strong> Built a state-driven daily schedule system (<code>Home</code>, <code>Work</code>, <code>Outside</code>, <code>Traveling</code>, <code>Idle</code>) with lookahead travel-time buffers triggered by global simulation clock ticks.</li>
+            <li><strong>Smart-Pointer Memory-Leak Resolution:</strong> Diagnosed and broke circular <code>std::shared_ptr</code> reference cycles between roads and intersections by introducing <code>std::weak_ptr</code> ownership (e.g., <code>junctionRoads::myRoad_</code>).</li>
+            <li><strong>Generic Traffic Analytics Engine (<code>template &lt;typename T&gt; class Analyze</code>):</strong> Designed a templated time-series logger compatible with <code>Intersection</code>, <code>Road</code>, and <code>Building</code> entities that exports per-day <code>.csv</code> traffic logs.</li>
+            <li><strong>Automated CTest Verification (<code>tests/</code>):</strong> Contributed CMake-registered CTest targets (<code>personTesting</code>, <code>scheduleTesting</code>, <code>buildingTest</code>) testing commuter routing, time stepping, and parking capacity overflow behavior.</li>
+          </ul>
         </div>
       </section>
 
+      <!-- 4. Concrete Outcomes -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-card-value">OOP C++</div>
-            <div class="metric-card-label">Modular intersection, routing &amp; parking</div>
+            <div class="metric-card-value">~2,975 LOC</div>
+            <div class="metric-card-label">C++17 across 34 source/header/test files</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">Tested</div>
-            <div class="metric-card-label">Automated parking &amp; intersection suite</div>
+            <div class="metric-card-value">A* + Schedules</div>
+            <div class="metric-card-label">Weighted road-graph routing &amp; daily clock</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Analyze&lt;T&gt;</div>
+            <div class="metric-card-label">Templated CSV analytics for 3 entity types</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Decoupled GUI</div>
+            <div class="metric-card-label">Headless core + optional SFML 2D renderer</div>
           </div>
         </div>
       </section>
 
+      <!-- 5. Direct Links -->
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">GitHub Repo / Summary (Verify Public Policy)</span>
+          <span class="btn btn--disabled">GitHub Repo (Verify Course Public Policy)</span>
+          <span class="btn btn--disabled">Project Plan PDF / Demo Clip (Add URL)</span>
         </div>
       </section>
 
       <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Verify whether the course repository can be made public (or summarize architecture &amp; outputs without course boilerplate).
+        <strong>Remaining Items:</strong> Capture a screenshot/GIF of the running SFML simulation (<code>assets/images/cpp-traffic-sim.png</code>), verify whether the Aalto course repo can be made public, and optionally plot one exported daily CSV traffic log.
       </div>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./control-estimation-sysid-labs.html">← Previous: Control &amp; Estimation Labs</a>
-        <a class="btn btn--secondary" href="./index.html">Back to All Projects →</a>
+        <a class="btn btn--secondary" href="./parallel-computing-cpp-cuda.html">Next: Parallel Computing &amp; CUDA →</a>
       </nav>
     </div>
   </main>

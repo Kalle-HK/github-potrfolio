@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel Computing &amp; GPU Optimization (C++ / SIMD / OpenMP / CUDA) — Kalle Huhta-Koivisto</title>
+  <meta name="description" content="High-performance C++ and CUDA GPU implementations across correlation matrices, image segmentation, 2D median filtering, and parallel merge sort using SIMD/AVX vectorization, ILP, OpenMP, and coalesced GPU memory layouts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">KH</span>
+        <span>Kalle Huhta-Koivisto</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./index.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-header">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="./index.html">Projects</a><span>/</span>
+          <span>parallel-computing-cpp-cuda</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge--supporting">Supporting · V1</span>
+          <span class="badge badge--software">Software &amp; Systems Engineering</span>
+          <span class="badge badge--draft">Needs Benchmark Plots</span>
+        </div>
+        <h1>Parallel Computing &amp; GPU Optimization (C++ / SIMD / OpenMP / CUDA)</h1>
+        <p class="project-subtitle">
+          High-performance CPU and GPU algorithm implementations from Aalto's <em>Programming Parallel Computers</em> course — systematically accelerating matrix correlation, image segmentation, 2D median filtering, and parallel sorting through ILP, SIMD/AVX vectorization, OpenMP multithreading, and CUDA kernels.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Type:</strong> Course (Aalto CS-E4580)</span>
+          <span><strong>Stack:</strong> C++ · SIMD / AVX · OpenMP · CUDA</span>
+          <span><strong>Scope:</strong> 4 Algorithm Tracks · 15+ Kernel Iterations</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container container--narrow project-content">
+      <!-- 1. Visual Hook -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/parallel-computing-benchmarks.png" data-asset-alt="Speedup progression across sequential, ILP, OpenMP, SIMD, and CUDA kernels">
+            <div class="visual-hook-box">
+              <div class="visual-hook-path">assets/images/parallel-computing-benchmarks.png</div>
+              <div class="thumb-placeholder-note">Planned media: Speedup progression chart (Baseline → ILP → OpenMP → SIMD/AVX → CUDA GPU) and segmented image output from IS kernels.</div>
+            </div>
+          </div>
+          <div class="visual-hook-caption">
+            <span>Drop <code>parallel-computing-benchmarks.png</code> into <code>assets/images/</code> to render automatically.</span>
+            <span>Source: <code>Programming-Parallel-Computers/course-tasks</code></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Goal -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <div class="panel">
+          <p>
+            Bridge the gap between theoretically clean C++ algorithms and hardware-saturated execution on modern multi-core CPUs and NVIDIA GPUs.
+            Across four computationally intensive problem families, each baseline solution was iteratively redesigned to exploit instruction-level parallelism (ILP), explicit SIMD vector lanes, OpenMP thread parallelism, cache locality, and coalesced CUDA global memory access.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. System & Trade-offs -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">3</span> Optimization Tracks &amp; Techniques</h2>
+        <div class="panel">
+          <ul class="tag-list">
+            <li class="tag">C++</li>
+            <li class="tag">CUDA</li>
+            <li class="tag">OpenMP</li>
+            <li class="tag">SIMD / AVX (&lt;immintrin.h&gt;)</li>
+            <li class="tag">ILP Unrolling</li>
+            <li class="tag">Memory Coalescing</li>
+            <li class="tag">Parallel Merge Sort</li>
+          </ul>
+          <ul class="bullet-list">
+            <li><strong>Correlated Pairs (<code>CP1 → CP2a/b/c → CP3a/b → CP4/CP5</code>):</strong> Computed all-pairs row Pearson correlations via mean/norm preprocessing and upper-triangular matrix multiplication (<code>Y = XXᵀ</code>). Progressed from scalar C++ → ILP loop unrolling (<code>cp2a</code>) → OpenMP (<code>cp2b</code>) → vector registers (<code>cp2c</code>) → combined OpenMP + 8-wide <code>double</code>/<code>float</code> SIMD + ILP (<code>cp3a</code>, <code>cp3b</code> using <code>&lt;immintrin.h&gt;</code>) → CUDA GPU kernels (<code>cp4</code>, <code>cp5</code>) with GPU-side preprocessing storing transposed rows for coalesced warp reads.</li>
+            <li><strong>Optimal Image Segmentation (<code>IS2 → IS4 → IS6a → IS6b</code>):</strong> Exhaustive search for the optimal rectangular foreground/background two-color split minimizing squared RGB error. Accelerated via integral-image / prefix-sum formulations, SIMD + OpenMP vectorization on CPU (<code>is4</code>, <code>is6a</code>), and a dedicated CUDA GPU implementation (<code>is6b</code>).</li>
+            <li><strong>2D Median Filtering (<code>MF1 → MF2</code>):</strong> Sliding-window image median filter replacing full sorting with linear-time <code>std::nth_element</code> selection and OpenMP thread-level parallelization across pixel rows.</li>
+            <li><strong>Parallel CPU Sorting (<code>SO4</code>):</strong> Implemented a multi-threaded parallel merge sort over 64-bit unsigned keys using OpenMP chunk partitioning and parallel merge stages.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Concrete Outcomes -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-value">4 Tracks</div>
+            <div class="metric-card-label">CP, IS, MF &amp; SO optimization suites</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">CPU + GPU</div>
+            <div class="metric-card-label">SIMD/AVX, ILP, OpenMP &amp; CUDA (.cu)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Coalesced CUDA</div>
+            <div class="metric-card-label">GPU-side normalization + transpose</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">TBD Speedup</div>
+            <div class="metric-card-label">Add benchmark ms / GFLOPS numbers</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Direct Links -->
+      <section class="template-block">
+        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
+        <div class="links-row">
+          <span class="btn btn--disabled">Benchmark Summary / Notes (Course Code Kept Private)</span>
+        </div>
+      </section>
+
+      <div class="callout callout--pending">
+        <strong>Planned Additions:</strong> Run the course benchmark inputs (<code>benchmarks/*.txt</code>) across <code>cp1 → cp2a → cp2b → cp2c → cp3a/b → cp4/cp5</code> to capture exact speedup numbers (ms &amp; × speedup) and export a clean bar/log-scale chart to <code>assets/images/parallel-computing-benchmarks.png</code>. <em>(Note: Aalto PPC discourages publishing raw solution code publicly, so presenting benchmark plots + architectural writeups is ideal.)</em>
+      </div>
+
+      <nav class="page-nav" aria-label="Project navigation">
+        <a class="btn btn--secondary" href="./cpp-city-traffic-sim.html">← Previous: C++ City Traffic Simulation</a>
+        <a class="btn btn--secondary" href="./index.html">Back to All Projects →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kalle Huhta-Koivisto · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">All Projects</a>
+        <a href="../about.html">About &amp; Leadership</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

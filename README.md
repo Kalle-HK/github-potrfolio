@@ -22,7 +22,7 @@ Static GitHub Pages portfolio showcasing robotics, control systems, industrial a
 │   ├── js/main.js                              # Theme toggle, category filtering, automatic asset image loader
 │   └── images/                                 # Drop project GIFs, PNGs, diagrams & photos here (see images/README.md)
 └── projects/
-    ├── index.html                              # Filterable catalog of all 15 project pages
+    ├── index.html                              # Filterable catalog of all 16 project pages
     │
     │   # Flagship Projects (V1 Showcase)
     ├── river-rush.html                         # River Rush (2D Indie Game)
@@ -37,6 +37,7 @@ Static GitHub Pages portfolio showcasing robotics, control systems, industrial a
     ├── bsc-thesis-object-search.html           # B.Sc. Thesis: Object Search in Cluttered & Constrained Spaces
     ├── hsl-transit-database.html               # HSL Public Transit Relational Database
     ├── hourly-junction-traffic-ml.html         # Hourly Junction Traffic Prediction
+    ├── parallel-computing-cpp-cuda.html        # Parallel Computing & GPU Optimization (C++ / SIMD / OpenMP / CUDA)
     ├── industrial-hot-water-tank-plc.html      # Industrial Hot Water Tank PLC Control
     ├── control-estimation-sysid-labs.html      # Control, Estimation & System ID Labs
     ├── cpp-city-traffic-sim.html               # C++ City Traffic Simulation

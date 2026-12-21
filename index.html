@@ -49,7 +49,7 @@
         </div>
         <div class="hero-stats">
           <div class="stat-item">
-            <span class="stat-value">20</span>
+            <span class="stat-value">21</span>
             <span class="stat-label">Documented Portfolio Items</span>
           </div>
           <div class="stat-item">
@@ -263,14 +263,14 @@
                 <span class="badge badge--cleanup">Content Pending</span>
               </div>
               <h3 class="card-title"><a href="./projects/fullstack-course-qa-webapp.html">Full-Stack Course &amp; Q&amp;A Web App</a></h3>
-              <p class="card-summary">Containerized full-stack web application supporting nested course and question sub-pages, user accounts, and authentication with SvelteKit, Tailwind CSS, Deno, SQL migrations, Docker Compose, and Playwright E2E tests.</p>
-              <div class="card-metric">SvelteKit + Deno + SQL Migrations (V1–V4) + Docker + Playwright</div>
+              <p class="card-summary">5-service Docker Compose Q&amp;A app with nested course/question threads, upvoting, and HTTP-only JWT cookie auth — built with Svelte 5, SvelteKit, Deno + Hono, Zod, PostgreSQL 17, Flyway 10, and Playwright.</p>
+              <div class="card-metric">5 Docker services · 13 REST endpoints · Postgres 17 + Flyway V1–V4</div>
               <ul class="tag-list">
-                <li class="tag">SvelteKit</li>
-                <li class="tag">Deno</li>
-                <li class="tag">SQL Migrations</li>
-                <li class="tag">Docker</li>
-                <li class="tag">Playwright E2E</li>
+                <li class="tag">Svelte 5</li>
+                <li class="tag">Deno / Hono</li>
+                <li class="tag">PostgreSQL 17</li>
+                <li class="tag">Flyway &amp; Docker</li>
+                <li class="tag">JWT / Zod</li>
               </ul>
               <div class="card-footer">
                 <a class="card-link" href="./projects/fullstack-course-qa-webapp.html">Open Case Study →</a>
@@ -491,11 +491,38 @@
             </div>
           </article>
 
+          <!-- Parallel Computing & GPU Optimization (NEW) -->
+          <article class="project-card" data-category="software" data-tier="supporting">
+            <a class="card-thumb" href="./projects/parallel-computing-cpp-cuda.html" data-asset-src="./assets/images/parallel-computing-benchmarks.png" data-asset-alt="Parallel Computing SIMD OpenMP CUDA benchmarks">
+              <span class="thumb-placeholder-label">assets/images/parallel-computing-benchmarks.png</span>
+              <span class="thumb-placeholder-note">Planned: Speedup progression chart (Baseline → SIMD/OpenMP → CUDA)</span>
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting · V1</span>
+                <span class="badge badge--software">Software &amp; Systems</span>
+              </div>
+              <h3 class="card-title"><a href="./projects/parallel-computing-cpp-cuda.html">Parallel Computing &amp; GPU Optimization</a></h3>
+              <p class="card-summary">High-performance C++ &amp; CUDA kernels accelerating correlation matrices, image segmentation, 2D median filtering, and parallel merge sort via ILP, SIMD/AVX, OpenMP, and coalesced GPU memory layouts.</p>
+              <div class="card-metric">4 HPC tracks · C++ SIMD/AVX + OpenMP + CUDA (.cu)</div>
+              <ul class="tag-list">
+                <li class="tag">C++</li>
+                <li class="tag">CUDA</li>
+                <li class="tag">SIMD / AVX</li>
+                <li class="tag">OpenMP</li>
+              </ul>
+              <div class="card-footer">
+                <a class="card-link" href="./projects/parallel-computing-cpp-cuda.html">Open Case Study →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
           <!-- Optional Supporting: C++ City Traffic Simulation -->
           <article class="project-card" data-category="software" data-tier="optional">
             <a class="card-thumb" href="./projects/cpp-city-traffic-sim.html" data-asset-src="./assets/images/cpp-traffic-sim.png" data-asset-alt="C++ City Traffic Simulation">
               <span class="thumb-placeholder-label">assets/images/cpp-traffic-sim.png</span>
-              <span class="thumb-placeholder-note">Planned: UML/class diagram &amp; simulation output</span>
+              <span class="thumb-placeholder-note">Planned: SFML simulation screenshot &amp; class diagram</span>
             </a>
             <div class="card-body">
               <div class="card-meta">
@@ -503,13 +530,13 @@
                 <span class="badge badge--software">Software &amp; DB</span>
               </div>
               <h3 class="card-title"><a href="./projects/cpp-city-traffic-sim.html">C++ City Traffic Simulation</a></h3>
-              <p class="card-summary">Object-oriented C++ urban traffic simulator modeling intersection control, vehicle routing, and parking logic, backed by an automated test suite.</p>
-              <div class="card-metric">OOP C++ discrete-event simulation with automated test coverage</div>
+              <p class="card-summary">Team-built C++17 urban traffic simulator with JSON-configured maps, A* road-graph routing, daily commuter schedules, templated CSV analytics, decoupled SFML 2D rendering, and CTest suites.</p>
+              <div class="card-metric">~2,975 LOC C++17 (34 files) · A* routing · Analyze&lt;T&gt; CSV · SFML</div>
               <ul class="tag-list">
-                <li class="tag">C++</li>
-                <li class="tag">OOP Architecture</li>
-                <li class="tag">Simulation</li>
-                <li class="tag">Testing</li>
+                <li class="tag">C++17</li>
+                <li class="tag">A* Routing</li>
+                <li class="tag">SFML</li>
+                <li class="tag">CMake / CTest</li>
               </ul>
               <div class="card-footer">
                 <a class="card-link" href="./projects/cpp-city-traffic-sim.html">Open Case Study →</a>

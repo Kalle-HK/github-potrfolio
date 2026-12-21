@@ -42,7 +42,7 @@
         </div>
         <h1>Project Catalog</h1>
         <p class="project-subtitle">
-          All 18 technical projects organized into 15 dedicated pages (7 Flagship case studies, 6 Supporting projects, and 2 Bundled showcases).
+          All 19 technical projects organized into 16 dedicated pages (7 Flagship case studies, 7 Supporting projects, and 2 Bundled showcases).
           Leadership highlights live on the <a href="../about.html#leadership">About &amp; Leadership</a> page.
         </p>
       </div>
@@ -51,10 +51,10 @@
     <section class="section">
       <div class="container">
         <div class="filter-bar" data-filter-bar data-filter-target="all-projects-grid">
-          <button class="filter-btn is-active" type="button" data-filter="all">All (15)</button>
+          <button class="filter-btn is-active" type="button" data-filter="all">All (16)</button>
           <button class="filter-btn" type="button" data-filter="flagship">Flagship (7)</button>
           <button class="filter-btn" type="button" data-filter="robotics">Robotics &amp; Control (6)</button>
-          <button class="filter-btn" type="button" data-filter="software">Software &amp; DB (3)</button>
+          <button class="filter-btn" type="button" data-filter="software">Software, Systems &amp; DB (4)</button>
           <button class="filter-btn" type="button" data-filter="gamedev">Game Dev &amp; Unity (2)</button>
           <button class="filter-btn" type="button" data-filter="ai">AI &amp; Automation (3)</button>
           <button class="filter-btn" type="button" data-filter="scouting">Scouting Tech (1)</button>
@@ -172,8 +172,8 @@
                 <span class="badge badge--cleanup">Needs Cleanup</span>
               </div>
               <h2 class="card-title"><a href="./fullstack-course-qa-webapp.html">Full-Stack Course &amp; Q&amp;A Web App</a></h2>
-              <p class="card-summary">Containerized SvelteKit + Tailwind + Deno + SQL Migrations (V1–V4) + Docker Compose web app with Playwright E2E tests.</p>
-              <div class="card-metric">Nested Q&amp;A + Auth + Controller/Repository + Playwright</div>
+              <p class="card-summary">5-service Docker Compose app with Svelte 5 + SvelteKit, Deno + Hono, Zod validation, HTTP-only JWT cookies, PostgreSQL 17, Flyway 10 (V1–V4), and Playwright.</p>
+              <div class="card-metric">5 Docker services · 13 REST endpoints · Postgres 17 + Flyway</div>
               <div class="card-footer">
                 <a class="card-link" href="./fullstack-course-qa-webapp.html">Open Page →</a>
                 <span class="stat-label">Course</span>
@@ -303,16 +303,33 @@
             </div>
           </article>
 
+          <article class="project-card" data-category="software" data-tier="supporting">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting · V1</span>
+                <span class="badge badge--software">Software &amp; Systems</span>
+                <span class="badge badge--draft">Needs Benchmarks</span>
+              </div>
+              <h2 class="card-title"><a href="./parallel-computing-cpp-cuda.html">Parallel Computing &amp; GPU Optimization</a></h2>
+              <p class="card-summary">High-performance C++ &amp; CUDA kernels accelerating correlation matrices, image segmentation, 2D median filtering, and parallel merge sort via SIMD/AVX, ILP, OpenMP, and coalesced GPU memory.</p>
+              <div class="card-metric">4 HPC tracks · C++ SIMD/AVX + OpenMP + CUDA (.cu)</div>
+              <div class="card-footer">
+                <a class="card-link" href="./parallel-computing-cpp-cuda.html">Open Page →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card" data-category="software" data-tier="optional">
             <div class="card-body">
               <div class="card-meta">
                 <span class="badge badge--supporting">Supporting · Optional</span>
                 <span class="badge badge--software">Software &amp; DB</span>
-                <span class="badge badge--cleanup">Needs Cleanup</span>
+                <span class="badge badge--draft">Needs Visuals</span>
               </div>
               <h2 class="card-title"><a href="./cpp-city-traffic-sim.html">C++ City Traffic Simulation</a></h2>
-              <p class="card-summary">Object-oriented C++ urban traffic simulator modeling intersection control, vehicle routing, and parking logic with automated test coverage.</p>
-              <div class="card-metric">OOP C++ · Discrete-event simulation · Automated tests</div>
+              <p class="card-summary">Team-built C++17 urban traffic simulator (~2,975 LOC, 34 files) with A* road routing, daily commuter schedules, templated CSV analytics, decoupled SFML GUI, and CTest suites.</p>
+              <div class="card-metric">~2,975 LOC C++17 · A* routing · Analyze&lt;T&gt; CSV · SFML</div>
               <div class="card-footer">
                 <a class="card-link" href="./cpp-city-traffic-sim.html">Open Page →</a>
                 <span class="stat-label">Course</span>

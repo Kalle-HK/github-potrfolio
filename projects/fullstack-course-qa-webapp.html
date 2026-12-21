@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Full-Stack Course &amp; Q&amp;A Web App — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="Containerized full-stack web application built with SvelteKit, Tailwind CSS, Deno, SQL migrations (V1-V4), Docker Compose, and Playwright E2E tests.">
+  <meta name="description" content="5-service containerized full-stack Q&A platform built with Svelte 5 + SvelteKit, Tailwind CSS, Deno + Hono REST API, Zod validation, HTTP-only JWT cookies, PostgreSQL 17, Flyway 10 migrations, and Playwright.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -47,12 +47,12 @@
         </div>
         <h1>Full-Stack Course &amp; Q&amp;A Web App</h1>
         <p class="project-subtitle">
-          Containerized full-stack web application supporting nested course and question sub-pages, user accounts, and authentication — built with SvelteKit, Tailwind CSS, Deno, versioned SQL migrations, Docker Compose, and Playwright E2E tests.
+          5-service Docker Compose web application supporting nested course and question sub-pages, upvoting, and JWT cookie authentication — built with Svelte 5 + SvelteKit, Tailwind CSS, Deno + Hono, Zod validation, PostgreSQL 17, Flyway 10 SQL migrations, and Playwright.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Course</span>
+          <span><strong>Type:</strong> Course (Overarching Project)</span>
           <span><strong>Priority:</strong> Flagship / Supporting (V1)</span>
-          <span><strong>Stack:</strong> SvelteKit · Deno · SQL · Docker · Playwright</span>
+          <span><strong>Stack:</strong> Svelte 5 · Deno / Hono · PostgreSQL 17 · Flyway 10 · Docker</span>
         </div>
       </div>
     </section>
@@ -62,15 +62,15 @@
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/webapp-architecture.png" data-asset-alt="Full-Stack Course and Q&A Web App architecture">
+          <div class="visual-hook-stage" data-asset-src="../assets/images/webapp-architecture.png" data-asset-alt="Full-Stack Course and Q&A Web App architecture and UI">
             <div class="visual-hook-box">
               <div class="visual-hook-path">assets/images/webapp-architecture.png</div>
-              <div class="thumb-placeholder-note">Planned media: Containerized full-stack architecture diagram &amp; 2–3 UI screenshots (course pages, nested Q&amp;A, auth flow).</div>
+              <div class="thumb-placeholder-note">Planned media: 5-container Docker architecture diagram + 2–3 UI screenshots (courses list, nested Q&amp;A thread with upvotes, auth view).</div>
             </div>
           </div>
           <div class="visual-hook-caption">
             <span>Drop <code>webapp-architecture.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Local / Git repo + Web Development.docx</span>
+            <span>Source: <code>Web-software-development/overarching-Project</code></span>
           </div>
         </div>
       </section>
@@ -80,8 +80,8 @@
         <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
         <div class="panel">
           <p>
-            Architect and deploy a reproducible multi-service web application where students can navigate nested courses and Q&amp;A threads with authenticated user accounts.
-            The focus was on clean separation of concerns across client, API, and database layers, automated schema evolution, and reliable end-to-end verification.
+            Architect and containerize a full-stack academic Q&amp;A platform where users browse courses, post and upvote nested questions, and authenticate to contribute and vote on answers.
+            The design prioritizes strict layering (controllers, Zod validators, parameterized SQL repositories), reproducible schema evolution via Flyway, and one-command multi-container orchestration.
           </p>
         </div>
       </section>
@@ -91,21 +91,21 @@
         <h2 class="template-block-heading"><span class="step-num">3</span> System &amp; Trade-offs</h2>
         <div class="panel">
           <ul class="tag-list">
-            <li class="tag">SvelteKit</li>
-            <li class="tag">Tailwind CSS</li>
-            <li class="tag">Deno</li>
-            <li class="tag">JavaScript</li>
-            <li class="tag">SQL Migrations (V1–V4)</li>
+            <li class="tag">Svelte 5 &amp; SvelteKit 2</li>
+            <li class="tag">Tailwind CSS &amp; Skeleton UI</li>
+            <li class="tag">Deno &amp; Hono 4</li>
+            <li class="tag">Zod Validation</li>
+            <li class="tag">HTTP-Only JWT Cookies</li>
+            <li class="tag">PostgreSQL 17</li>
+            <li class="tag">Flyway 10 (V1–V4)</li>
             <li class="tag">Docker Compose</li>
-            <li class="tag">Playwright E2E</li>
+            <li class="tag">Playwright</li>
           </ul>
-          <p>
-            <em>Detailed architecture &amp; API design notes coming soon.</em> Planned breakdown:
-          </p>
           <ul class="bullet-list">
-            <li><strong>Frontend (SvelteKit + Tailwind CSS):</strong> Nested dynamic routing for courses and question sub-pages with authenticated session handling.</li>
-            <li><strong>Backend (Deno):</strong> Structured controller/repository pattern cleanly isolating HTTP routing from SQL persistence logic.</li>
-            <li><strong>Database &amp; DevOps:</strong> Versioned SQL schema migrations (V1–V4), multi-container Docker Compose orchestration, and Playwright end-to-end regression suite.</li>
+            <li><strong>Frontend (Svelte 5 + SvelteKit + Tailwind/Skeleton UI):</strong> Dynamic nested routes (<code>/courses</code> → <code>/courses/[id]</code> → <code>/courses/[id]/questions/[qid]</code>, plus <code>/auth/login</code> &amp; <code>/auth/register</code>), modular Svelte 5 rune state stores (<code>courseState</code>, <code>questionState</code>, <code>answerState</code>, <code>userState</code>), and server-side JWT hook verification via <code>jose</code>.</li>
+            <li><strong>Backend API (Deno + Hono 4 + Zod):</strong> Clean Controller/Repository separation across courses, questions, answers, and users. Every write endpoint validates payloads with <code>zod</code> + <code>@hono/zod-validator</code> before hitting parameterized <code>postgres.js</code> tagged-template queries.</li>
+            <li><strong>Authentication &amp; Route Protection:</strong> Password hashing with HTTP-only, <code>SameSite=Lax</code> JWT cookies, token refresh via <code>/api/auth/verify</code>, and layered Hono JWT middleware protecting answer creation and upvoting under <code>/api/courses/:id/questions/:qId/answers/*</code>.</li>
+            <li><strong>Schema &amp; Container Orchestration:</strong> 5-service <code>compose.yaml</code> wiring <code>client</code> (port 5173), <code>server</code> (port 8000), <code>database</code> (PostgreSQL 17), <code>database-migrations</code> (Flyway 10 running V1–V4 with <code>ON DELETE CASCADE</code> foreign keys and case-insensitive <code>UNIQUE INDEX ON users(lower(email))</code>), and <code>e2e-tests</code> (Playwright).</li>
           </ul>
         </div>
       </section>
@@ -115,16 +115,20 @@
         <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-card-value">V1–V4</div>
-            <div class="metric-card-label">Versioned SQL migrations</div>
+            <div class="metric-card-value">5 Services</div>
+            <div class="metric-card-label">Client, API, Postgres 17, Flyway, E2E</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">Dockerized</div>
-            <div class="metric-card-label">One-command Compose stack</div>
+            <div class="metric-card-value">13 Endpoints</div>
+            <div class="metric-card-label">REST CRUD, upvoting &amp; JWT cookie auth</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">Playwright E2E</div>
-            <div class="metric-card-label">Automated browser test suite</div>
+            <div class="metric-card-value">V1–V4 SQL</div>
+            <div class="metric-card-label">Flyway migrations + cascade integrity</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-value">Svelte 5 + Deno</div>
+            <div class="metric-card-label">Runes stores, Zod validation, Hono JWT</div>
           </div>
         </div>
       </section>
@@ -133,13 +137,18 @@
       <section class="template-block">
         <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
         <div class="links-row">
-          <span class="btn btn--disabled">GitHub Repo (Add URL)</span>
+          <span class="btn btn--disabled">Cleaned GitHub Repo (Add URL)</span>
           <span class="btn btn--disabled">Docker Setup / Demo (Add URL)</span>
         </div>
       </section>
 
       <div class="callout callout--pending">
-        <strong>Pre-Launch Hygiene:</strong> Strip leftover <code>.zip</code> archives and scratch files (<code>a</code>, <code>aa</code>, <code>aasas</code>) before publishing repo; add Docker Compose README and capture 2–3 UI screenshots.
+        <strong>Pre-Launch Hygiene (Verified in Workspace):</strong>
+        <ul class="bullet-list" style="margin-top: 0.45rem;">
+          <li>Delete scratch files &amp; zip backups before publishing: <code>server/a</code>, <code>server/aa</code>, <code>server/aasas</code>, <code>server/app*.zip</code>, <code>database-migrations/V1__todos.zip</code>, <code>client/src.zip</code>, and the 21 <code>client/src/hooks.server (*.zip)</code> archives.</li>
+          <li>Move hardcoded <code>JWT_SECRET</code> into environment config (<code>Deno.env.get(...)</code>) and replace the walking-skeleton <code>e2e-tests/tests/example.spec.js</code> with real course/Q&amp;A/auth Playwright assertions.</li>
+          <li>Add a quick-start <code>README.md</code> and capture 2–3 UI screenshots.</li>
+        </ul>
       </div>
 
       <nav class="page-nav" aria-label="Project navigation">

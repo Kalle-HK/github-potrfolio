@@ -15,6 +15,7 @@ Drop project GIFs, screenshots, CAD renders, diagrams, and plots into this direc
 - `bsc-thesis-taxonomy.png` — B.Sc. Thesis: Object Search taxonomy diagram
 - `hsl-uml.png` — HSL Public Transit Relational Database (crisp UML PNG)
 - `traffic-ml-plots.png` — Hourly Junction Traffic Prediction (Figures 6 & 7 plots)
+- `parallel-computing-benchmarks.png` — Parallel Computing & GPU Optimization (CPU/SIMD/OpenMP/CUDA speedup chart)
 - `hot-water-plc.png` — Industrial Hot Water Tank PLC Control (logic & alarm state diagram)
 - `control-estimation-plots.png` — Control, Estimation & System ID Labs (combined trajectory/error plots)
 - `cpp-traffic-sim.png` — C++ City Traffic Simulation (UML / simulation output)
