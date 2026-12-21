@@ -43,7 +43,7 @@
         <div class="card-meta">
           <span class="badge badge--flagship">Flagship</span>
           <span class="badge badge--ai">AI, Machine Learning &amp; Workflow Automation</span>
-          <span class="badge badge--draft">Draft</span>
+          <span class="badge badge--ready">Visuals Added</span>
         </div>
         <h1>Handwriting Recognition CNN</h1>
         <p class="project-subtitle">
@@ -60,18 +60,26 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Sample CNN Predictions &amp; Custom Handwritten Dataset</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/handwriting-cnn.png" data-asset-alt="Handwriting Recognition CNN training curves and predictions">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/handwriting-cnn.png</div>
-              <div class="thumb-placeholder-note">Planned media: Training/validation accuracy &amp; loss curves, confusion matrix, and sample prediction grid.</div>
-            </div>
+          <div class="visual-hook-stage visual-hook-stage--media">
+            <img src="../assets/media/handwriting-recognition-cnn/prediction-grid.png" alt="PyTorch CNN handwriting recognition sample prediction grid showing ground-truth vs predicted labels">
           </div>
           <div class="visual-hook-caption">
-            <span>Drop <code>handwriting-cnn.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: Python / GitHub repo</span>
+            <span><strong>Sample Evaluation Grid:</strong> 81.25% accuracy on the displayed 12-character test subset (~85% overall test accuracy after regularization).</span>
+            <span>Model trained on custom self-collected lowercase handwriting sheets.</span>
           </div>
+        </div>
+
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/handwriting-recognition-cnn/dataset-letter-f-grid.jpg" alt="Self-collected grid of handwritten lowercase f training samples on squared notebook paper">
+            <figcaption><strong>Custom Dataset Curation (Single-Class Grid):</strong> Repeated handwritten lowercase <code>f</code> samples collected on squared paper to capture natural stroke variation.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/handwriting-recognition-cnn/dataset-alphabet-az.jpg" alt="Cropped handwritten a-z alphabet sheet used for dataset sampling">
+            <figcaption><strong>Alphabet Sample Sheet (<code>a–z</code>):</strong> Cropped handwritten character sequence used for training/testing evaluation splits.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -138,7 +146,7 @@
       </section>
 
       <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Export accuracy/loss plots, confusion matrix, and sample prediction grid; attach GitHub repository link.
+        <strong>Planned Additions:</strong> Add training/validation accuracy &amp; loss curves, confusion matrix, exact layer architecture details, and GitHub repository link.
       </div>
 
       <nav class="page-nav" aria-label="Project navigation">

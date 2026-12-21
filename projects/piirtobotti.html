@@ -59,8 +59,33 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Finished Hardware &amp; OnShape 3D CAD</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Live Tic-Tac-Toe Match, Hardware &amp; OnShape CAD</h2>
+        <div class="visual-hook">
+          <div class="visual-hook-stage visual-hook-stage--media">
+            <video controls muted loop playsinline preload="metadata" poster="../assets/media/piirtobotti/completed-game-board.jpg">
+              <source src="../assets/media/piirtobotti/piirtobotti-drawing-grid-cut.mp4" type="video/mp4">
+              <img src="../assets/media/piirtobotti/piirtobotti-gameplay-preview.gif" alt="Piirtobotti drawing a 3x3 Tic-Tac-Toe grid live on A5 paper">
+            </video>
+          </div>
+          <div class="visual-hook-caption">
+            <span><strong>Live Match — Drawing the 3×3 Grid (18 s cut):</strong> Dual DRV8825 steppers and servo pen lift plotting the Tic-Tac-Toe board on A5 paper.</span>
+            <span>Looping GIF preview generated for home card.</span>
+          </div>
+        </div>
+
         <div class="media-gallery">
+          <figure class="media-card">
+            <video controls muted loop playsinline preload="metadata">
+              <source src="../assets/media/piirtobotti/piirtobotti-human-move-scan-cut.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Human Move &amp; Optical Scanning (18 s cut):</strong> Player places a red marker and the robot traverses the board with its TCS34725 RGB color sensor.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls muted loop playsinline preload="metadata" poster="../assets/media/piirtobotti/serial-monitor-win-state.jpg">
+              <source src="../assets/media/piirtobotti/piirtobotti-winning-move-serial-cut.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Winning Move &amp; Serial Board Matrix (20 s cut):</strong> Robot draws its winning mark and logs the detected 3×3 board state (<code>"Piirtobotti voittaa"</code>) on Arduino Serial Monitor.</figcaption>
+          </figure>
           <figure class="media-card">
             <img src="../assets/media/piirtobotti/finished-robot-overview.jpg" alt="Finished Piirtobotti drawing robot with 3x3 grid">
             <figcaption>Finished Group 30 Piirtobotti assembly wired on the A5 drawing frame.</figcaption>
@@ -108,6 +133,10 @@
 
           <h3 class="sub-heading">Build Progression, Gameplay &amp; Schematics</h3>
           <div class="media-gallery">
+            <figure class="media-card">
+              <img src="../assets/media/piirtobotti/serial-monitor-win-state.jpg" alt="Arduino Serial Monitor showing detected 3x3 board matrix and Piirtobotti win message">
+              <figcaption>Arduino Serial Monitor printing the optically scanned 3×3 board matrix and <code>"Piirtobotti voittaa"</code> win confirmation.</figcaption>
+            </figure>
             <figure class="media-card">
               <img src="../assets/media/piirtobotti/tic-tac-toe-gameplay.jpg" alt="Piirtobotti actively playing Tic-Tac-Toe">
               <figcaption>Active Tic-Tac-Toe test match with colored board tokens and breadboard wiring.</figcaption>

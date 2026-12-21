@@ -1,8 +1,10 @@
 # PORTFOLIO_TODO.md — Master Portfolio Integration Tracker
 
-**Raw materials source (read-only, untouched):** `C:\Users\kalle\Downloads\Portfolio preparation dump`  
+**Raw materials sources (read-only, untouched):**
+- Dump #1: `C:\Users\kalle\Downloads\Portfolio preparation dump` (37 files)
+- Dump #2: `C:\Users\kalle\Downloads\Portfolio additional information` (34 files)  
 **Portfolio workspace:** `c:\Users\kalle\Documents\Työhaku\Portfolio`  
-**Media convention:** Per-project folders under `assets/media/<project-slug>/`; approved downloadable PDFs in `assets/docs/` (`piirtobotti-report.pdf` & `hourly-junction-traffic-prediction-report.pdf` only).  
+**Media convention:** Per-project folders under `assets/media/<project-slug>/`; approved downloadable PDFs in `assets/docs/` (`piirtobotti-report.pdf` & `hourly-junction-traffic-prediction-report.pdf` only); raw `.csv`/`.xlsx`/`.json`/`.vcmx`/`.zip`/`.docx` excluded from repo.  
 **Media rules:** Videos >20s trimmed with cuts only (no effects/grading/speed/overlays); GIFs ≤800px, 10–12 fps, <5 MB; video still frames extracted for heading covers when no dedicated cover exists.
 
 ---
@@ -23,12 +25,12 @@
 - [x] Content/code updated (full summary, architecture comparison table, 44–72 Hz physical sampling-rate bounds, sim-to-real table)
 - [ ] Missing materials / Open questions: Optional MATLAB/Simulink plots, GitHub/Drive links for uncut 45s/38s runs
 
-### 3. Piirtobotti (Tic-Tac-Toe Drawing Robot) *(Existing — Finnish Translated)*
+### 3. Piirtobotti (Tic-Tac-Toe Drawing Robot) *(Existing — Finnish Translated + Dump #2 Match Video)*
 - **Page:** `projects/piirtobotti.html` | **Media:** `assets/media/piirtobotti/` | **Download:** `assets/docs/piirtobotti-report.pdf`
 - [x] Folder & assets copied (downloadable `piirtobotti-report.pdf`, `wiring-diagram.jpg`, + 8 extracted DOCX photos/CAD/block diagram; `Arduino koodi.docx` read for specs only, not published)
-- [x] Media processed (extracted all clean photos, OnShape CAD render, wiring & block diagrams with web-safe names)
-- [x] Content/code updated (translated Finnish report to English, corrected CAD tool to OnShape + live OnShape URL, added TCS34725/DRV8825/610×890 workspace firmware details)
-- [ ] Missing materials / Open questions: Optional short video/GIF of robot drawing if archived separately
+- [x] Media processed (extracted all clean photos, OnShape CAD render, wiring & block diagrams; Dump #2 4K match video trimmed into 3 cuts `piirtobotti-drawing-grid-cut.mp4` 18s / 12.99 MB, `piirtobotti-human-move-scan-cut.mp4` 18s / 12.70 MB, `piirtobotti-winning-move-serial-cut.mp4` 20s / 13.31 MB; looping GIF `piirtobotti-gameplay-preview.gif` 3.60 MB; match stills `completed-game-board.jpg` at `04:26` & `serial-monitor-win-state.jpg` at `04:32`)
+- [x] Content/code updated (translated Finnish report to English, corrected CAD tool to OnShape + live OnShape URL, added TCS34725/DRV8825/610×890 workspace firmware details; wired 3 match clips + both stills into project page and upgraded Home card to live drawing GIF)
+- [ ] Missing materials / Open questions: Review new Piirtobotti cuts/GIF/stills in Section C; optional external link to full uncut 04:34 match video
 
 ### 4. B.Sc. Thesis: Object Search in Cluttered & Constrained Spaces *(Existing)*
 - **Page:** `projects/bsc-thesis-object-search.html` | **Media:** `assets/media/bsc-thesis-object-search/` *(PDF NOT hosted directly)*
@@ -44,19 +46,19 @@
 - [x] Content/code updated (new Supporting page created with cell architecture & engineering challenges tables)
 - [ ] Missing materials / Open questions: Optional Drive/YouTube link for full 2:55 walkthrough; review & prune the 3 cuts if desired
 
-### 6. Decentralized Modular Elevator Control System (IEC 61499) *(NEW — Supporting)*
+### 6. Decentralized Modular Elevator Control System (IEC 61499) *(NEW — Supporting + Dump #2 HMI)*
 - **Page:** `projects/decentralized-elevator-iec61499.html` | **Media:** `assets/media/decentralized-elevator-iec61499/`
-- [x] Folder & assets copied (text-only summary in dump; folder created)
-- [x] Media processed (N/A — no visual assets provided in dump)
-- [x] Content/code updated (new Supporting page created with `Btn_Lock`/`CabinControl`/`DoorControl` ECC table, Hard PLC vs. softPLC partitioning, and trade-offs)
-- [ ] Missing materials / Open questions: **Missing cover image** (`cover-elevator-architecture.png` — EAE `ControlSBA` diagram, ECC screenshot, or HMI clip)
+- [x] Folder & assets copied (`cover-elevator-hmi.png` — 114 KB HMI visualization copied from Dump #2)
+- [x] Media processed (web-safe filename `cover-elevator-hmi.png` verified and integrated as hero cover & card thumbnail)
+- [x] Content/code updated (new Supporting page created with `Btn_Lock`/`CabinControl`/`DoorControl` ECC table, Hard PLC vs. softPLC partitioning, trade-offs, and HMI visual integrated on project, Home, and Catalog pages)
+- [ ] Missing materials / Open questions: Optional EAE `ControlSBA` / ECC block diagram screenshot or short HMI simulation clip
 
-### 7. Autonomous Robot Sensor Fusion & EKF Localization *(NEW — Supporting)*
+### 7. Autonomous Robot Sensor Fusion & EKF Localization *(NEW — Supporting + Dump #2 Plots)*
 - **Page:** `projects/autonomous-robot-ekf-localization.html` | **Media:** `assets/media/autonomous-robot-ekf-localization/`
-- [x] Folder & assets copied (text-only summary in dump; folder created)
-- [x] Media processed (N/A — no visual assets provided in dump)
-- [x] Content/code updated (new Supporting page created with full TurtleBot 4 Lite calibration, analytical Jacobians, EKF results & 1.41 m recovery test; cross-linked from `control-estimation-sysid-labs.html`)
-- [ ] Missing materials / Open questions: **Missing cover plot** (`cover-ekf-trajectory.png` — Matplotlib EKF vs. dead-reckoning trajectory / perturbation recovery plot) + optional repo link
+- [x] Folder & assets copied (7 Matplotlib plots copied from Dump #2: `task7-ekf-nominal.png`, `task7-ekf-offset.png`, `task5-localization.png`, `task6-trajectory.png`, `task6-heading.png`, `task6-velocity.png`, `grid-search-example.png`)
+- [x] Media processed (all 7 PNG plots renamed cleanly and wired into hero visual, gallery, and Home card thumbnail)
+- [x] Content/code updated (new Supporting page created with full TurtleBot 4 Lite calibration, analytical Jacobians, EKF results & 1.41 m recovery test, full 7-plot visual showcase; cross-linked from `control-estimation-sysid-labs.html`)
+- [ ] Missing materials / Open questions: Optional GitHub repository link
 
 ### 8. River Rush (2D Indie Game) *(Existing — Flagship)*
 - **Page:** `projects/river-rush.html` | **Media:** `assets/media/river-rush/`
@@ -72,12 +74,12 @@
 - [x] Content/code updated (full verbatim prototype descriptions preserved across `#mergetest`, `#scroondendeerus`, `#hexcitybuilder`)
 - [ ] Missing materials / Open questions: None required (optional repo/playable links)
 
-### 10. Job Scout — Automated AI Job Discovery & Application Pipeline *(Existing — Renamed)*
+### 10. Job Scout — Automated AI Job Discovery & Application Pipeline *(Existing — Renamed + Dump #2 Visuals)*
 - **Page:** `projects/job-search-automation-pipeline.html` | **Media:** `assets/media/job-scout/`
-- [x] Folder & assets copied (text-only summary in dump; folder created)
-- [x] Media processed (N/A — no images/videos included in dump)
-- [x] Content/code updated (renamed title verbatim; added 3-layer architecture table, challenges table, and v0.1→v1.0 telemetry table)
-- [ ] Missing materials / Open questions: **Missing cover visual** (`cover-job-scout-flow.png` — 3-stage pipeline flowchart / anonymized Gmail digest) + sanitized GitHub repo URL
+- [x] Folder & assets copied (`gmail-digest-output.png` 62 KB & `apps-script-modules.png` 27 KB copied from Dump #2)
+- [x] Media processed (privacy-redacted `gmail-digest-output.png` with solid black bar over personal email address; visually verified zero text bleed)
+- [x] Content/code updated (renamed title verbatim; added 3-layer architecture table, challenges table, v0.1→v1.0 telemetry table, and wired both visuals into project page & Home card)
+- [ ] Missing materials / Open questions: Review redacted `gmail-digest-output.png` in Section C; optional 3-stage pipeline flowchart & sanitized GitHub repo URL
 
 ### 11. Hourly Junction Traffic Prediction *(Existing)*
 - **Page:** `projects/hourly-junction-traffic-ml.html` | **Media:** `assets/media/hourly-junction-traffic-ml/` | **Download:** `assets/docs/hourly-junction-traffic-prediction-report.pdf`
@@ -107,12 +109,12 @@
 - [x] Content/code updated (merged Digiroad GeoJSON extensibility, Gaussian schedules & smart traffic light overview with verified WSL C++17 contributions)
 - [ ] Missing materials / Open questions: Verify Aalto repo public policy; optional running SFML GUI screenshot
 
-### 15. Google Workspace Automation *(Existing Bundle — Expanded to 3 Pipelines)*
+### 15. Google Workspace Automation *(Existing Bundle — Expanded to 3 Pipelines + Dump #2 Visuals)*
 - **Page:** `projects/google-workspace-automation.html` | **Media:** `assets/media/google-workspace-automation/`
-- [x] Folder & assets copied (text-only summaries for Meeting Reminder & Tapahtuma Kalenteri in dump; folder created)
-- [x] Media processed (N/A — no images/videos included in dump)
-- [x] Content/code updated (full **Meeting Reminder** technical architecture + added **Pipeline #3: Tapahtuma Kalenteri Automaatti Muistutukset** with 40+ events/yr production telemetry)
-- [ ] Missing materials / Open questions: **Missing visuals** (workflow diagrams / anonymized email or sheet screenshots for all 3 pipelines), full summary for Pipeline #1 (Scout Newsletter Sync), sanitized script repo & live Toimen Pojat site URL
+- [x] Folder & assets copied (`meeting-reminder-gmail.png` 36 KB & `event-attendance-reminder-gmail.png` 30 KB copied from Dump #2)
+- [x] Media processed (privacy-redacted both Gmail outputs with solid black bars over personal email address and Google Drive folder ID; visually verified zero text bleed)
+- [x] Content/code updated (full **Meeting Reminder** technical architecture + **Pipeline #3: Tapahtuma Kalenteri Automaatti Muistutukset** with 40+ events/yr production telemetry + both redacted Gmail outputs wired into Pipelines #2 & #3 and Home card)
+- [ ] Missing materials / Open questions: Review redacted Gmail screenshots in Section C; full summary & diagram for Pipeline #1 (Scout Newsletter Sync), sanitized script repo & live Toimen Pojat site URL
 
 ### 16. Kimara 2024 Summer Camp — Wilderness Valley Master *(Existing on About Page — Finnish Translated)*
 - **Page:** `about.html#kimara-2024` | **Media:** `assets/media/kimara-2024/`
@@ -123,15 +125,21 @@
 
 ---
 
-## B. Existing Projects Without New Materials in This Dump (Tracked for Completeness)
+## B. Additional Projects (Updated in Dump #2 or Waiting on Materials)
 
-### 17. Handwriting Recognition CNN
-- **Page:** `projects/handwriting-recognition-cnn.html`
-- [ ] Missing materials: Training curves, confusion matrix, sample prediction grid, GitHub URL, detailed architecture/regularization notes.
+### 17. Handwriting Recognition CNN *(Updated in Dump #2)*
+- **Page:** `projects/handwriting-recognition-cnn.html` | **Media:** `assets/media/handwriting-recognition-cnn/`
+- [x] Folder & assets copied (`prediction-grid.png` 432 KB, `dataset-alphabet-az.jpg` 83 KB, `dataset-letter-f-grid.jpg` 222 KB from Dump #2)
+- [x] Media processed (cropped `dataset-alphabet-az.jpg` to `a–z` alphabet grid only at 1600×359; resized `dataset-letter-f-grid.jpg` to 1600×608; verified clean crops)
+- [x] Content/code updated (wired prediction grid showing 81.25% on displayed subset alongside overall ~85% claim + both custom dataset visuals into project page, Home card, and Catalog card)
+- [ ] Missing materials / Open questions: Review cropped `dataset-alphabet-az.jpg` in Section C; optional training/validation curves, confusion matrix, GitHub repo URL, and architecture/regularization notes
 
-### 18. Parallel Computing & GPU Optimization (C++ / SIMD / OpenMP / CUDA)
-- **Page:** `projects/parallel-computing-cpp-cuda.html` *(Core writeup populated from WSL)*
-- [ ] Missing materials: Benchmark timings / speedup chart (`parallel-computing-benchmarks.png`).
+### 18. Parallel Computing & GPU Optimization (C++ / SIMD / OpenMP / CUDA) *(Updated in Dump #2)*
+- **Page:** `projects/parallel-computing-cpp-cuda.html` | **Media:** `assets/media/parallel-computing-cpp-cuda/` *(Raw `.csv`/`.xlsx`/`.json` excluded per rules)*
+- [x] Folder & assets copied (6 benchmark PNG plots copied from Dump #2: `01-course-overview-dashboard.png`, `02-cp-progression.png`, `03-cp-scaling-by-size.png`, `04-is-progression.png`, `05-mf-so-comparison.png`, `06-thread-scaling-efficiency.png`; `BENCHMARK_SUMMARY.md` used for HTML tables only; no `.csv`/`.xlsx`/`.json` committed)
+- [x] Media processed (all 6 benchmark plots renamed cleanly and wired into hero dashboard, gallery, Home card, and Catalog card)
+- [x] Content/code updated (added verified hardware benchmark tables: 426.2× CP / 1.82 TOPS, 124.4× IS / 330 Grect/s, 17.8× MF, 4.2× SO across CPU/SIMD/OpenMP/CUDA)
+- [ ] Missing materials / Open questions: Optional GitHub repo link (if Aalto course policy permits)
 
 ### 19. Industrial Hot Water Tank PLC Control
 - **Page:** `projects/industrial-hot-water-tank-plc.html`
@@ -155,23 +163,31 @@
 
 | Project | Generated Asset | Source & Exact Timestamps | Size | Review Status |
 |---|---|---|---|---|
-| Pick-and-Place IEC 61499 | `pnp-stop-interlock-demo.mp4` | Copied verbatim (`00:00–00:09`, ≤20s) | 2.86 MB | [ ] Approve |
-| Pick-and-Place IEC 61499 | `pnp-stop-interlock-demo.gif` | Full 9s loop (800px, 10 fps) | 1.04 MB | [ ] Approve |
-| Pick-and-Place IEC 61499 | `cover-hmi-demo.png` | Still frame at `00:04` | 685 KB | [ ] Approve cover |
-| MinSeg Balancing Robot | `minseg-full-observer-cut.mp4` | `full_observer (2).mp4` (`00:02–00:22`, 20s) | 6.98 MB | [ ] Approve / prune |
-| MinSeg Balancing Robot | `minseg-full-observer-preview.gif` | `full_observer (2).mp4` (`00:05–00:11`, 6s, 10 fps) | 4.02 MB | [ ] Approve |
-| MinSeg Balancing Robot | `minseg-lqr-kalman-cut.mp4` | `30 sec balancing video (1).mp4` (`00:02–00:22`, 20s) | 6.37 MB | [ ] Approve / prune |
-| MinSeg Balancing Robot | `minseg-lqr-kalman-preview.gif` | `30 sec balancing video (1).mp4` (`00:04–00:10`, 6s, 10 fps) | 3.89 MB | [ ] Approve |
-| MinSeg Balancing Robot | `cover-minseg-balancing.jpg` | `full_observer (2).mp4` still at `00:18` | 204 KB | [ ] Approve cover |
-| Robotic Welding Cell | `welding-cell-closeup-cut.mp4` | `Robot Simulation.mp4` (`00:38–00:56`, 18s) | 5.60 MB | [ ] Approve / prune |
-| Robotic Welding Cell | `welding-cell-handling-cut.mp4` | `Robot Simulation.mp4` (`00:10–00:28`, 18s) | 3.45 MB | [ ] Approve / prune |
-| Robotic Welding Cell | `welding-cell-dispatch-cut.mp4` | `Robot Simulation.mp4` (`02:36–02:54`, 18s) | 3.41 MB | [ ] Approve / prune |
-| Robotic Welding Cell | `welding-cell-preview.gif` | `Robot Simulation.mp4` (`00:44–00:54`, 10s, 760px, 10 fps) | 2.81 MB | [ ] Approve |
-| Robotic Welding Cell | `cover-welding-cell.jpg` & `cell-layout-overview.jpg` | `Robot Simulation.mp4` stills at `00:50` & `00:04` | 132 KB / 167 KB | [ ] Approve covers |
-| River Rush | `river-rapids-hydrodynamics-cut.mp4` | `Cut2.mp4` (`00:02:05–00:02:25`, 20s) | 20.36 MB | [ ] Approve / prune |
-| River Rush | `town-foraging-inventory-cut.mp4` | `Cut1.mp4` (`00:00:22–00:00:40`, 18s) | 3.21 MB | [ ] Approve / prune |
-| River Rush | `downstream-town-dialogue-cut.mp4` | `Cut3.mp4` (`00:00:10–00:00:28`, 18s) | 5.10 MB | [ ] Approve / prune |
-| River Rush | `character-customization-cut.mp4` | `River Rush Full Run Day 1.mp4` (`00:00:05–00:00:25`, 20s) | 2.52 MB | [ ] Approve / prune |
-| River Rush | `weather-rapids-exploration-cut.mp4` | `River Rush Full Run Day 2.mp4` (`00:07:30–00:07:48`, 18s) | 14.25 MB | [ ] Approve / prune |
-| River Rush | `river-rush-rapids-preview.gif` | `Cut2.mp4` (`00:02:14–00:02:20`, 6s, 600px, 10 fps) | 4.73 MB | [ ] Approve |
-| River Rush | `cover-river-rapids.jpg` | `Cut2.mp4` still at `00:02:20` | 370 KB | [ ] Approve cover |
+| Pick-and-Place IEC 61499 | `pnp-stop-interlock-demo.mp4` | Copied verbatim (`00:00–00:09`, ≤20s) | 2.86 MB | [x] Approve |
+| Pick-and-Place IEC 61499 | `pnp-stop-interlock-demo.gif` | Full 9s loop (800px, 10 fps) | 1.04 MB | [ ] Not Approvet, Take a different clip from the original video file |
+| Pick-and-Place IEC 61499 | `cover-hmi-demo.png` | Still frame at `00:04` | 685 KB | [x] Approve cover |
+| MinSeg Balancing Robot | `minseg-full-observer-cut.mp4` | `full_observer (2).mp4` (`00:02–00:22`, 20s) | 6.98 MB | [x] Approve  |
+| MinSeg Balancing Robot | `minseg-full-observer-preview.gif` | `full_observer (2).mp4` (`00:05–00:11`, 6s, 10 fps) | 4.02 MB | [x] Approve |
+| MinSeg Balancing Robot | `minseg-lqr-kalman-cut.mp4` | `30 sec balancing video (1).mp4` (`00:02–00:22`, 20s) | 6.37 MB | [x] Approve  |
+| MinSeg Balancing Robot | `minseg-lqr-kalman-preview.gif` | `30 sec balancing video (1).mp4` (`00:04–00:10`, 6s, 10 fps) | 3.89 MB | [x] Approve |
+| MinSeg Balancing Robot | `cover-minseg-balancing.jpg` | `full_observer (2).mp4` still at `00:18` | 204 KB | [x] Approve cover |
+| Robotic Welding Cell | `welding-cell-closeup-cut.mp4` | `Robot Simulation.mp4` (`00:38–00:56`, 18s) | 5.60 MB | [x] Approve  |
+| Robotic Welding Cell | `welding-cell-handling-cut.mp4` | `Robot Simulation.mp4` (`00:10–00:28`, 18s) | 3.45 MB | [x] Approve  |
+| Robotic Welding Cell | `welding-cell-dispatch-cut.mp4` | `Robot Simulation.mp4` (`02:36–02:54`, 18s) | 3.41 MB | [x] Approve  |
+| Robotic Welding Cell | `welding-cell-preview.gif` | `Robot Simulation.mp4` (`00:44–00:54`, 10s, 760px, 10 fps) | 2.81 MB | [x] Approve |
+| Robotic Welding Cell | `cover-welding-cell.jpg` & `cell-layout-overview.jpg` | `Robot Simulation.mp4` stills at `00:50` & `00:04` | 132 KB / 167 KB | [x] Approve covers |
+| River Rush | `river-rapids-hydrodynamics-cut.mp4` | `Cut2.mp4` (`00:02:05–00:02:25`, 20s) | 20.36 MB | [x] Approve  |
+| River Rush | `town-foraging-inventory-cut.mp4` | `Cut1.mp4` (`00:00:22–00:00:40`, 18s) | 3.21 MB | [x] Approve  |
+| River Rush | `downstream-town-dialogue-cut.mp4` | `Cut3.mp4` (`00:00:10–00:00:28`, 18s) | 5.10 MB | [x] Approve  |
+| River Rush | `character-customization-cut.mp4` | `River Rush Full Run Day 1.mp4` (`00:00:05–00:00:25`, 20s) | 2.52 MB | [x] Approve  |
+| River Rush | `weather-rapids-exploration-cut.mp4` | `River Rush Full Run Day 2.mp4` (`00:07:30–00:07:48`, 18s) | 14.25 MB | [x] Approve |
+| River Rush | `river-rush-rapids-preview.gif` | `Cut2.mp4` (`00:02:14–00:02:20`, 6s, 600px, 10 fps) | 4.73 MB | [x] Approve |
+| River Rush | `cover-river-rapids.jpg` | `Cut2.mp4` still at `00:02:20` | 370 KB | [x] Approve cover |
+| Piirtobotti *(Dump #2)* | `piirtobotti-drawing-grid-cut.mp4` | `Piirtobotti a full game.mp4` (`00:00:06–00:00:24`, 18s) | 12.99 MB | [ ] Approve / prune |
+| Piirtobotti *(Dump #2)* | `piirtobotti-human-move-scan-cut.mp4` | `Piirtobotti a full game.mp4` (`00:02:58–00:03:16`, 18s) | 12.70 MB | [ ] Approve / prune |
+| Piirtobotti *(Dump #2)* | `piirtobotti-winning-move-serial-cut.mp4` | `Piirtobotti a full game.mp4` (`00:04:14–00:04:34`, 20s) | 13.31 MB | [ ] Approve / prune |
+| Piirtobotti *(Dump #2)* | `piirtobotti-gameplay-preview.gif` | `Piirtobotti a full game.mp4` (`00:00:10–00:00:17`, 7s, 300px, 10 fps) | 3.60 MB | [ ] Approve |
+| Piirtobotti *(Dump #2)* | `completed-game-board.jpg` & `serial-monitor-win-state.jpg` | `Piirtobotti a full game.mp4` stills at `00:04:26` & `00:04:32` | 302 KB / 264 KB | [ ] Approve stills |
+| Job Scout *(Dump #2)* | `gmail-digest-output.png` | Redacted black bar over personal email | 62 KB | [ ] Approve redaction |
+| Google Workspace Automation *(Dump #2)* | `meeting-reminder-gmail.png` & `event-attendance-reminder-gmail.png` | Redacted black bars over email & Drive folder ID | 36 KB / 30 KB | [ ] Approve redactions |
+| Handwriting CNN *(Dump #2)* | `dataset-alphabet-az.jpg` | Cropped to `a–z` alphabet grid only (1600×359) | 83 KB | [ ] Approve crop |

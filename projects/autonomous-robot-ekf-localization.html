@@ -43,7 +43,7 @@
         <div class="card-meta">
           <span class="badge badge--supporting">Supporting · V1</span>
           <span class="badge badge--robotics">Robotics · State Estimation · Sensor Fusion</span>
-          <span class="badge badge--draft">Needs Trajectory Plots</span>
+          <span class="badge badge--ready">Updated</span>
         </div>
         <h1>Autonomous Robot Sensor Fusion &amp; EKF Localization</h1>
         <p class="project-subtitle">
@@ -59,18 +59,16 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
-        <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/media/autonomous-robot-ekf-localization/cover-ekf-trajectory.png" data-asset-alt="EKF vs Dead-Reckoning trajectory plot inside 1.20m arena">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/media/autonomous-robot-ekf-localization/cover-ekf-trajectory.png</div>
-              <div class="thumb-placeholder-note">Visual pending: Matplotlib trajectory plot comparing open-loop dead reckoning vs. EKF fusion (and the +1.0 m, +1.0 m perturbation recovery curve).</div>
-            </div>
-          </div>
-          <div class="visual-hook-caption">
-            <span>Drop <code>cover-ekf-trajectory.png</code> into <code>assets/media/autonomous-robot-ekf-localization/</code> to display automatically.</span>
-            <span>No image or video was included in the dump for this project.</span>
-          </div>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — EKF Sensor Fusion &amp; Out-of-Arena Recovery Plots</h2>
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/autonomous-robot-ekf-localization/task7-ekf-nominal.png" alt="Nominal EKF vs Open-Loop Dead Reckoning trajectory inside 1.20 m arena">
+            <figcaption><strong>Task 7 — Nominal EKF vs. Dead Reckoning:</strong> Fusing 9,566 asynchronous AprilTag detections eliminates multi-lap drift and locks onto a tight rounded-square path inside the 1.20 m × 1.20 m arena.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/autonomous-robot-ekf-localization/task7-ekf-offset.png" alt="EKF recovering from 1.41 m out-of-arena initial pose offset">
+            <figcaption><strong>Task 7 — Global Perturbation Recovery (+1.0 m, +1.0 m):</strong> Dead reckoning stays permanently displaced by 1.41 m, while EKF pulls the state estimate back onto the true trajectory within the first lap.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -195,6 +193,30 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <h3 class="sub-heading">Additional Experimental Diagnostics (Tasks 5–6 &amp; Covariance Grid Search)</h3>
+        <div class="media-gallery">
+          <figure class="media-card">
+            <img src="../assets/media/autonomous-robot-ekf-localization/task5-localization.png" alt="Task 5 static global localization comparing Gauss-Newton, Gradient Descent, and LiDAR reference">
+            <figcaption><strong>Task 5 — Static Localization:</strong> Damped Gauss-Newton (1.35 / 2.49 cm) and Gradient Descent converging onto the LiDAR ground-truth pose from 8 visible AprilTags.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/autonomous-robot-ekf-localization/task6-trajectory.png" alt="Task 6 open-loop dead-reckoning trajectory showing multi-lap drift">
+            <figcaption><strong>Task 6 — Open-Loop Dead Reckoning:</strong> Multi-centimeter lap-to-lap drift over 91.31 s (~2.85 laps) without visual AprilTag corrections.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/autonomous-robot-ekf-localization/task6-heading.png" alt="Task 6 cumulative heading angle over 91.31 seconds">
+            <figcaption><strong>Task 6 — Cumulative Heading:</strong> Bias-corrected ~250 Hz OAK-D Lite gyroscope integration totaling 17.89 rad across ~2.85 counterclockwise laps.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/autonomous-robot-ekf-localization/task6-velocity.png" alt="Task 6 wheel encoder speed profile over time">
+            <figcaption><strong>Task 6 — Wheel Speed Profile:</strong> Calibrated ~31.25 Hz Create 3 wheel-encoder velocity profile synchronized via Zero-Order Hold.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/autonomous-robot-ekf-localization/grid-search-example.png" alt="Covariance grid search example illustrating over-trusted camera jitter">
+            <figcaption><strong>Covariance Grid Search Example (<code>1e-05</code>):</strong> Illustrating how poorly scaled <code>Q/R</code> covariances induce heavy visual noise jitter before tuning converged on <code>Q = 10⁻⁶ I₄, R = diag(0.1, 0.05)</code>.</figcaption>
+          </figure>
         </div>
       </section>
 

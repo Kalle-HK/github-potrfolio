@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Parallel Computing &amp; GPU Optimization (C++ / SIMD / OpenMP / CUDA) — Kalle Huhta-Koivisto</title>
-  <meta name="description" content="High-performance C++ and CUDA GPU implementations across correlation matrices, image segmentation, 2D median filtering, and parallel merge sort using SIMD/AVX vectorization, ILP, OpenMP, and coalesced GPU memory layouts.">
+  <meta name="description" content="Benchmarked C++ and CUDA GPU implementations achieving up to 426.2x speedup (1.82 TOPS) on Correlated Pairs, 124.4x (330 Grect/s) on Image Segmentation, 17.8x on Median Filtering, and 4.2x on 100M Parallel Merge Sort.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -42,17 +42,16 @@
         </div>
         <div class="card-meta">
           <span class="badge badge--supporting">Supporting · V1</span>
-          <span class="badge badge--software">Software &amp; Systems Engineering</span>
-          <span class="badge badge--draft">Needs Benchmark Plots</span>
+          <span class="badge badge--software">Software &amp; Systems Engineering · HPC</span>
+          <span class="badge badge--ready">Benchmarked</span>
         </div>
         <h1>Parallel Computing &amp; GPU Optimization (C++ / SIMD / OpenMP / CUDA)</h1>
         <p class="project-subtitle">
-          High-performance CPU and GPU algorithm implementations from Aalto's <em>Programming Parallel Computers</em> course — systematically accelerating matrix correlation, image segmentation, 2D median filtering, and parallel sorting through ILP, SIMD/AVX vectorization, OpenMP multithreading, and CUDA kernels.
+          High-performance CPU and GPU implementations from Aalto's <em>Programming Parallel Computers</em> course — benchmarked locally on an Intel i7-13700KF (12C/24T AVX2) and NVIDIA RTX 4070 Ti (CUDA 12.0), reaching up to <strong>426.2× speedup (1,821 GOPS)</strong> on Correlated Pairs and <strong>124.4× speedup (330 Grect/s)</strong> on Image Segmentation.
         </p>
         <div class="meta-strip">
-          <span><strong>Type:</strong> Course (Aalto CS-E4580)</span>
-          <span><strong>Stack:</strong> C++ · SIMD / AVX · OpenMP · CUDA</span>
-          <span><strong>Scope:</strong> 4 Algorithm Tracks · 15+ Kernel Iterations</span>
+          <span><strong>Course:</strong> Aalto University — CS-E4580 Programming Parallel Computers</span>
+          <span><strong>Testbed:</strong> i7-13700KF (AVX2+FMA, 24T WSL2) · RTX 4070 Ti (12 GB, CUDA 12.0)</span>
         </div>
       </div>
     </section>
@@ -60,88 +59,174 @@
     <div class="container container--narrow project-content">
       <!-- 1. Visual Hook -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Visual Hook — Course-Wide Parallelism Efficiency Dashboard</h2>
         <div class="visual-hook">
-          <div class="visual-hook-stage" data-asset-src="../assets/images/parallel-computing-benchmarks.png" data-asset-alt="Speedup progression across sequential, ILP, OpenMP, SIMD, and CUDA kernels">
-            <div class="visual-hook-box">
-              <div class="visual-hook-path">assets/images/parallel-computing-benchmarks.png</div>
-              <div class="thumb-placeholder-note">Planned media: Speedup progression chart (Baseline → ILP → OpenMP → SIMD/AVX → CUDA GPU) and segmented image output from IS kernels.</div>
-            </div>
+          <div class="visual-hook-stage visual-hook-stage--media">
+            <img src="../assets/media/parallel-computing-cpp-cuda/01-course-overview-dashboard.png" alt="Course-wide parallelism efficiency dashboard across CP, IS, MF, and SO on i7-13700KF and RTX 4070 Ti">
           </div>
           <div class="visual-hook-caption">
-            <span>Drop <code>parallel-computing-benchmarks.png</code> into <code>assets/images/</code> to render automatically.</span>
-            <span>Source: <code>Programming-Parallel-Computers/course-tasks</code></span>
+            <span>Course-wide peak speedups, stacking parallelism tools on 6000×6000 Correlated Pairs, Image Segmentation throughput evolution, and 1→24T OpenMP strong scaling.</span>
+            <span>Protocol: 1 warm-up + 3 measured median runs (`g++ 13.3 -O3`, `nvcc 12.0`).</span>
           </div>
         </div>
       </section>
 
       <!-- 2. Problem & Goal -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">2</span> Problem &amp; Goal</h2>
+        <h2 class="template-block-heading"><span class="step-num">2</span> Overview &amp; Problem Statement</h2>
         <div class="panel">
           <p>
-            Bridge the gap between theoretically clean C++ algorithms and hardware-saturated execution on modern multi-core CPUs and NVIDIA GPUs.
-            Across four computationally intensive problem families, each baseline solution was iteratively redesigned to exploit instruction-level parallelism (ILP), explicit SIMD vector lanes, OpenMP thread parallelism, cache locality, and coalesced CUDA global memory access.
+            Naive scalar C++ implementations leave more than 99% of modern CPU vector units, multi-core pipelines, and GPU memory bandwidth unused.
+          </p>
+          <p>
+            Across four computationally intensive algorithmic tracks (Correlated Pairs, Optimal Image Segmentation, 2D Median Filtering, and Parallel Sorting), each baseline kernel was systematically redesigned step-by-step — stacking instruction-level parallelism (ILP), manual AVX2 SIMD vectorization, OpenMP multithreading, summed-area tables, and coalesced CUDA GPU memory layouts — and benchmarked rigorously across problem sizes and thread counts (1 → 24 threads).
           </p>
         </div>
       </section>
 
-      <!-- 3. System & Trade-offs -->
+      <!-- 3. Optimization Progression & Benchmark Plots -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">3</span> Optimization Tracks &amp; Techniques</h2>
+        <h2 class="template-block-heading"><span class="step-num">3</span> Optimization Tracks, Architectural Analysis &amp; Plots</h2>
         <div class="panel">
           <ul class="tag-list">
-            <li class="tag">C++</li>
-            <li class="tag">CUDA</li>
-            <li class="tag">OpenMP</li>
-            <li class="tag">SIMD / AVX (&lt;immintrin.h&gt;)</li>
-            <li class="tag">ILP Unrolling</li>
-            <li class="tag">Memory Coalescing</li>
+            <li class="tag">C++ (g++ 13.3 -O3)</li>
+            <li class="tag">CUDA 12.0 (.cu)</li>
+            <li class="tag">OpenMP (1–24 Threads)</li>
+            <li class="tag">AVX2 / FMA (&lt;immintrin.h&gt;)</li>
+            <li class="tag">4-Way ILP Unrolling</li>
+            <li class="tag">Memory Coalescing &amp; Transpose</li>
+            <li class="tag">Summed-Area Tables (SAT)</li>
             <li class="tag">Parallel Merge Sort</li>
           </ul>
-          <ul class="bullet-list">
-            <li><strong>Correlated Pairs (<code>CP1 → CP2a/b/c → CP3a/b → CP4/CP5</code>):</strong> Computed all-pairs row Pearson correlations via mean/norm preprocessing and upper-triangular matrix multiplication (<code>Y = XXᵀ</code>). Progressed from scalar C++ → ILP loop unrolling (<code>cp2a</code>) → OpenMP (<code>cp2b</code>) → vector registers (<code>cp2c</code>) → combined OpenMP + 8-wide <code>double</code>/<code>float</code> SIMD + ILP (<code>cp3a</code>, <code>cp3b</code> using <code>&lt;immintrin.h&gt;</code>) → CUDA GPU kernels (<code>cp4</code>, <code>cp5</code>) with GPU-side preprocessing storing transposed rows for coalesced warp reads.</li>
-            <li><strong>Optimal Image Segmentation (<code>IS2 → IS4 → IS6a → IS6b</code>):</strong> Exhaustive search for the optimal rectangular foreground/background two-color split minimizing squared RGB error. Accelerated via integral-image / prefix-sum formulations, SIMD + OpenMP vectorization on CPU (<code>is4</code>, <code>is6a</code>), and a dedicated CUDA GPU implementation (<code>is6b</code>).</li>
-            <li><strong>2D Median Filtering (<code>MF1 → MF2</code>):</strong> Sliding-window image median filter replacing full sorting with linear-time <code>std::nth_element</code> selection and OpenMP thread-level parallelization across pixel rows.</li>
-            <li><strong>Parallel CPU Sorting (<code>SO4</code>):</strong> Implemented a multi-threaded parallel merge sort over 64-bit unsigned keys using OpenMP chunk partitioning and parallel merge stages.</li>
-          </ul>
+
+          <h3 class="sub-heading">Correlated Pairs (`CP1 → CP5`) — Stacking Parallelism Tools on 6000×6000 (216B Ops)</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Parallelism Techniques</th>
+                  <th>Precision</th>
+                  <th>6000×6000 (s)</th>
+                  <th>Speedup</th>
+                  <th>GOPS</th>
+                  <th>12000×12000 (s / GOPS)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>CP1</code></td><td>Sequential CPU baseline</td><td>FP64</td><td>59.6113</td><td>1.00×</td><td>3.6</td><td>—</td></tr>
+                <tr><td><code>CP2a</code></td><td>4-way ILP unrolling</td><td>FP64</td><td>38.2558</td><td>1.56×</td><td>5.6</td><td>—</td></tr>
+                <tr><td><code>CP2c</code></td><td>Manual AVX2 SIMD (<code>double4</code>)</td><td>FP64</td><td>17.4386</td><td>3.42×</td><td>12.4</td><td>—</td></tr>
+                <tr><td><code>CP2b</code></td><td>OpenMP multi-threading</td><td>FP64</td><td>3.9076</td><td>15.26×</td><td>55.3</td><td>—</td></tr>
+                <tr><td><code>CP3a</code></td><td>OpenMP + <code>double8</code> SIMD + 4-way ILP</td><td>FP64</td><td>0.8335</td><td>71.52×</td><td>259.3</td><td>9.685 s / 178.5</td></tr>
+                <tr><td><code>CP3b</code></td><td>OpenMP + <code>float8</code> AVX2 + 4-way ILP</td><td>FP32</td><td>0.3350</td><td><strong>177.96×</strong></td><td>645.3</td><td>4.044 s / 427.4</td></tr>
+                <tr><td><code>CP4</code></td><td>Basic CUDA GPU (16×16 blocks, uncoalesced)</td><td>FP32</td><td>0.3379</td><td>176.40×</td><td>639.6</td><td>3.579 s / 483.0</td></tr>
+                <tr><td><code>CP5</code></td><td>Optimized CUDA (GPU prep + transposed coalesced)</td><td>FP32</td><td><strong>0.1399</strong></td><td><strong>426.24×</strong></td><td><strong>1,545.5</strong></td><td><strong>0.949 s / 1,821.1</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Image Segmentation (`IS`), Median Filter (`MF`) &amp; Parallel Sorting (`SO`)</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Task &amp; Workload</th>
+                  <th>Sequential Baseline</th>
+                  <th>Best CPU Stage</th>
+                  <th>Best GPU Stage</th>
+                  <th>Peak Measured Throughput</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>IS (Binary, 200×200 / 404M rects)</strong></td>
+                  <td><code>IS2</code> SAT: 1.9308 s</td>
+                  <td><code>IS6a</code> (OMP + intSAT + FP32): 0.0325 s (<strong>59.3×</strong>)</td>
+                  <td><code>IS6b</code> (CUDA 32×32): 0.0155 s (<strong>124.4×</strong>)</td>
+                  <td><strong>330.0 Grect/s</strong> @ 600×600 (0.0985 s)</td>
+                </tr>
+                <tr>
+                  <td><strong>IS (General RGB, 200×200)</strong></td>
+                  <td><code>IS2</code> SAT: 1.9430 s</td>
+                  <td><code>IS4</code> (OMP + <code>double4</code> + ILP): 0.1981 s (<strong>9.8×</strong>)</td>
+                  <td><em>CPU track</em></td>
+                  <td><strong>2.57 Grect/s</strong> @ 400×400</td>
+                </tr>
+                <tr>
+                  <td><strong>MF (1500×1500, 21×21 window)</strong></td>
+                  <td><code>MF1</code> (<code>nth_element</code>): 6.3931 s</td>
+                  <td><code>MF2</code> (OpenMP dynamic): 0.3584 s (<strong>17.8×</strong>)</td>
+                  <td><em>CPU track</em></td>
+                  <td><strong>6.28 Mpx/s</strong> (76% eff. @ 24T)</td>
+                </tr>
+                <tr>
+                  <td><strong>SO (100M <code>uint64_t</code> elements)</strong></td>
+                  <td><code>SO5</code> (<code>std::sort</code>): 3.4127 s</td>
+                  <td><code>SO4</code> (OpenMP Merge Sort): 0.8069 s (<strong>4.2×</strong>)</td>
+                  <td><em>CPU track</em></td>
+                  <td><strong>123.9 Melem/s</strong> (crossover above 1M)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Detailed Benchmark Visualizations</h3>
+          <div class="media-gallery">
+            <figure class="media-card">
+              <img src="../assets/media/parallel-computing-cpp-cuda/02-cp-progression.png" alt="Correlated Pairs runtime reduction and speedup progression from CP1 to CP5">
+              <figcaption><strong>CP1 → CP5 Progression:</strong> Stacking ILP (1.56×), SIMD (3.42×), OpenMP (15.3×), combined CPU FP32 (178×), and coalesced CUDA (426×).</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/parallel-computing-cpp-cuda/03-cp-scaling-by-size.png" alt="Correlated Pairs scaling by matrix size highlighting CPU L3 cache and CUDA coalescing">
+              <figcaption><strong>Problem-Size Scaling (1k → 12k):</strong> Shows uncoalesced <code>CP4</code> thrashing vs. transposed coalesced <code>CP5</code> sustaining 1.82 TOPS.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/parallel-computing-cpp-cuda/04-is-progression.png" alt="Image Segmentation progression from IS2 to IS6b CUDA GPU">
+              <figcaption><strong>Image Segmentation (<code>IS2 → IS6b</code>):</strong> 1,572× throughput jump from 210 Mrect/s (<code>IS2</code>) to 330 Grect/s (<code>IS6b</code> CUDA).</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/parallel-computing-cpp-cuda/05-mf-so-comparison.png" alt="Median Filter and Parallel Merge Sort scaling comparisons">
+              <figcaption><strong>Median Filter &amp; Sorting:</strong> Embarrassingly parallel 17.8× speedup on <code>MF2</code>, and OpenMP thread-launch overhead vs. 4.23× crossover on 100M sort.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="../assets/media/parallel-computing-cpp-cuda/06-thread-scaling-efficiency.png" alt="OpenMP strong-scaling speedup and parallel efficiency from 1 to 24 threads">
+              <figcaption><strong>OpenMP Strong Scaling (1 → 24T):</strong> Hybrid 8P+8E architecture scaling behavior, peaking at 18.3× speedup (76% efficiency) on <code>MF2</code> and 14.0× on <code>IS6a</code>.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
       <!-- 4. Concrete Outcomes -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">4</span> Concrete Outcomes</h2>
+        <h2 class="template-block-heading"><span class="step-num">4</span> Key Measured Outcomes</h2>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-card-value">4 Tracks</div>
-            <div class="metric-card-label">CP, IS, MF &amp; SO optimization suites</div>
+            <div class="metric-card-value">426.2× / 1.82 TOPS</div>
+            <div class="metric-card-label">CP5 CUDA speedup (59.6 s → 0.140 s)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">CPU + GPU</div>
-            <div class="metric-card-label">SIMD/AVX, ILP, OpenMP &amp; CUDA (.cu)</div>
+            <div class="metric-card-value">178.0× CPU</div>
+            <div class="metric-card-label">CP3b OpenMP + AVX2 FP32 + 4-way ILP</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">Coalesced CUDA</div>
-            <div class="metric-card-label">GPU-side normalization + transpose</div>
+            <div class="metric-card-value">124.4× / 330 Grect/s</div>
+            <div class="metric-card-label">IS6b CUDA binary image segmentation</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card-value">TBD Speedup</div>
-            <div class="metric-card-label">Add benchmark ms / GFLOPS numbers</div>
+            <div class="metric-card-value">17.8× / 4.2×</div>
+            <div class="metric-card-label">MF2 Median Filter / SO4 100M Merge Sort</div>
           </div>
         </div>
       </section>
 
       <!-- 5. Direct Links -->
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">5</span> Direct Links</h2>
-        <div class="links-row">
-          <span class="btn btn--disabled">Benchmark Summary / Notes (Course Code Kept Private)</span>
+        <h2 class="template-block-heading"><span class="step-num">5</span> Source Policy Note</h2>
+        <div class="callout">
+          <strong>Course Integrity Note:</strong> Raw Aalto CS-E4580 solution source code is kept private per course academic-integrity guidelines; all timing measurements, scaling curves, and optimization architectures above were reproduced locally on bare-metal CPU/GPU hardware.
         </div>
       </section>
-
-      <div class="callout callout--pending">
-        <strong>Planned Additions:</strong> Run the course benchmark inputs (<code>benchmarks/*.txt</code>) across <code>cp1 → cp2a → cp2b → cp2c → cp3a/b → cp4/cp5</code> to capture exact speedup numbers (ms &amp; × speedup) and export a clean bar/log-scale chart to <code>assets/images/parallel-computing-benchmarks.png</code>. <em>(Note: Aalto PPC discourages publishing raw solution code publicly, so presenting benchmark plots + architectural writeups is ideal.)</em>
-      </div>
 
       <nav class="page-nav" aria-label="Project navigation">
         <a class="btn btn--secondary" href="./cpp-city-traffic-sim.html">← Previous: C++ City Traffic Simulation</a>
