@@ -15,7 +15,7 @@ Static portfolio showcasing engineering projects across robotics, control system
 ├── index.html                                  # Featured flagship showcase, supporting projects, and leadership teaser
 ├── about.html                                  # Profile, technical stack, and scouting leadership highlights
 ├── assets/
-│   ├── favicon.svg                             # KHK monogram favicon
+│   ├── favicon.svg                             # K monogram tab favicon
 │   ├── css/style.css                           # Light/dark responsive stylesheet and lightbox viewer
 │   ├── js/main.js                              # Theme toggle, category filters, and click-to-zoom lightbox
 │   ├── docs/                                   # Downloadable technical reports (PDF)

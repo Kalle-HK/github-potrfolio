@@ -29,7 +29,6 @@
           <li><a href="../index.html">Home</a></li>
           <li><a href="./index.html" aria-current="page">Projects</a></li>
           <li><a href="../about.html">About &amp; Leadership</a></li>
-          <li><a href="https://github.com/Kalle-HK" target="_blank" rel="noopener">GitHub ↗</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -62,18 +61,31 @@
 
     <div class="container container--narrow project-content">
       <section class="template-block">
-        <h2 class="template-block-heading"><span class="step-num">1</span> Live HMI Simulation &amp; Stop Interlock Demo</h2>
+        <h2 class="template-block-heading"><span class="step-num">1</span> Live HMI Simulation: Multi-Workpiece Queue &amp; Stop Interlock</h2>
         <div class="visual-hook">
           <div class="visual-hook-stage visual-hook-stage--media">
-            <video controls muted loop playsinline poster="../assets/media/pick-and-place-iec61499/cover-hmi-demo.png">
-              <source src="../assets/media/pick-and-place-iec61499/pnp-stop-interlock-demo.mp4" type="video/mp4">
-              <img src="../assets/media/pick-and-place-iec61499/pnp-stop-interlock-demo.gif" alt="IEC 61499 3-cylinder pick-and-place HMI stop interlock demo">
+            <video controls muted loop playsinline preload="metadata" poster="../assets/media/pick-and-place-iec61499/cover-hmi-demo.png">
+              <source src="../assets/media/pick-and-place-iec61499/pnp-multi-queue-cut.mp4" type="video/mp4">
+              <img src="../assets/media/pick-and-place-iec61499/pnp-multi-queue-preview.gif" alt="IEC 61499 3-cylinder pick-and-place multi-workpiece HMI demo">
             </video>
           </div>
           <div class="visual-hook-caption">
-            <span>EcoStruxure Automation Expert (EAE) HMI verification run (9 s) showing atomic cycle completion and Stop interlock (R8 &amp; R43).</span>
-            <span>Looping GIF preview also generated for home card.</span>
+            <span><strong>Multi-Workpiece Queue Cycle (20 s cut):</strong> Autonomous EAE HMI execution clearing Trays 1, 2, and 3 sequentially via twin horizontal cylinders, vertical lift, and vacuum gripper.</span>
+            <span>Cropped HMI looping GIF generated for home card.</span>
           </div>
+        </div>
+
+        <div class="media-gallery">
+          <figure class="media-card">
+            <video controls muted loop playsinline preload="metadata" poster="../assets/media/pick-and-place-iec61499/cover-hmi-demo.png">
+              <source src="../assets/media/pick-and-place-iec61499/pnp-stop-interlock-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Atomic Cycle Completion &amp; Stop Interlock (9 s clip):</strong> Live EAE verification of requirements R8 and R43 — completing the active drop safely before halting at Tray 0.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="../assets/media/pick-and-place-iec61499/pnp-multi-queue-preview.gif" alt="Cropped HMI loop showing Tray 2 multi-stage pick-and-place sequence while Tray 3 waits in queue">
+            <figcaption><strong>HMI Close-Up Loop (8 s):</strong> Cropped view of the Tray 2 multi-stage transfer (<code>2 → 1 → 3 → 0</code>) while Tray 3 waits queued.</figcaption>
+          </figure>
         </div>
       </section>
 
