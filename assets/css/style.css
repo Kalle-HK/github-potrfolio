@@ -556,6 +556,16 @@ code {
   object-fit: cover;
 }
 
+.card-thumb--contain {
+  background: var(--bg-subtle);
+  background-image: none;
+}
+
+.card-thumb--contain img {
+  object-fit: contain;
+  padding: 0.35rem;
+}
+
 .thumb-placeholder-label {
   font-family: var(--font-mono);
   font-size: 0.74rem;
