@@ -1,81 +1,12 @@
 /* ==========================================================================
    Kalle Huhta-Koivisto — Technical Engineering Portfolio
-   Refined Precision Engineering Design System (Light + Dark Mode)
+   Refined Precision Engineering Design System (Dark Mode)
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
+
   /* Surface & Canvas */
-  --bg: #f8fafc;
-  --bg-subtle: #f1f5f9;
-  --surface: #ffffff;
-  --surface-hover: #ffffff;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-
-  /* Typography */
-  --text: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-
-  /* Brand & Accents */
-  --accent: #0f766e;
-  --accent-hover: #0d9488;
-  --accent-soft: #f0fdfa;
-  --accent-border: #99f6e4;
-
-  /* Category Badges */
-  --cat-robotics-bg: #f0fdfa;
-  --cat-robotics-fg: #0f766e;
-  --cat-robotics-bd: #99f6e4;
-
-  --cat-software-bg: #eef2ff;
-  --cat-software-fg: #4338ca;
-  --cat-software-bd: #c7d2fe;
-
-  --cat-gamedev-bg: #fff7ed;
-  --cat-gamedev-fg: #c2410c;
-  --cat-gamedev-bd: #fed7aa;
-
-  --cat-ai-bg: #f5f3ff;
-  --cat-ai-fg: #6d28d9;
-  --cat-ai-bd: #ddd6fe;
-
-  --cat-scouting-bg: #ecfdf5;
-  --cat-scouting-fg: #047857;
-  --cat-scouting-bd: #a7f3d0;
-
-  /* Status */
-  --status-draft-bg: #fefce8;
-  --status-draft-fg: #854d0e;
-  --status-draft-bd: #fde047;
-
-  --status-cleanup-bg: #fff1f2;
-  --status-cleanup-fg: #be123c;
-  --status-cleanup-bd: #fecdd3;
-
-  --status-ready-bg: #ecfdf5;
-  --status-ready-fg: #047857;
-  --status-ready-bd: #a7f3d0;
-
-  /* Shadows & Radii */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-
-  /* Grid Pattern */
-  --grid-dot: rgba(15, 23, 42, 0.055);
-
-  /* Fonts */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --max-width: 1120px;
-  --content-width: 840px;
-}
-
-[data-theme="dark"] {
   --bg: #0b1120;
   --bg-subtle: #111827;
   --surface: #131c2e;
@@ -83,15 +14,18 @@
   --border: #1e293b;
   --border-strong: #334155;
 
+  /* Typography */
   --text: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
 
+  /* Brand & Accents */
   --accent: #2dd4bf;
   --accent-hover: #5eead4;
   --accent-soft: rgba(45, 212, 191, 0.1);
   --accent-border: rgba(45, 212, 191, 0.3);
 
+  /* Category Badges */
   --cat-robotics-bg: rgba(45, 212, 191, 0.12);
   --cat-robotics-fg: #5eead4;
   --cat-robotics-bd: rgba(45, 212, 191, 0.28);
@@ -112,6 +46,7 @@
   --cat-scouting-fg: #6ee7b7;
   --cat-scouting-bd: rgba(52, 211, 153, 0.28);
 
+  /* Status */
   --status-draft-bg: rgba(250, 204, 21, 0.12);
   --status-draft-fg: #fde047;
   --status-draft-bd: rgba(250, 204, 21, 0.28);
@@ -124,9 +59,22 @@
   --status-ready-fg: #6ee7b7;
   --status-ready-bd: rgba(52, 211, 153, 0.28);
 
+  /* Shadows & Radii */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Grid Pattern */
   --grid-dot: rgba(148, 163, 184, 0.09);
+
+  /* Fonts */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --max-width: 1120px;
+  --content-width: 840px;
 }
 
 /* Reset & Base */

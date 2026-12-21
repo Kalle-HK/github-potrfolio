@@ -121,7 +121,7 @@
 - **Page:** `about.html#kimara-2024` | **Media:** `assets/media/kimara-2024/`
 - [x] Folder & assets copied (web-optimized copy of `20240726_114107.jpg` → `kimara-2024-camp-photo.jpg`, plus extracted `eramaalaakso-badge.png`)
 - [x] Media processed (EXIF-corrected & resized 6.23 MB photo to 1200×1600 web JPEG; badge integrated cleanly)
-- [x] Content/code updated (translated Finnish `Kimara Kesäleiri.docx` faithfully into English: 26.7.–3.8.2024, 5,500 attendees, 2,500+ youth across 20 stations, 4-tier hierarchy, 12 station leads & 50–80 concurrent volunteers)
+- [x] Content/code updated (translated Finnish `Kimara Kesäleiri.docx` faithfully into English: 26.7.–3.8.2024, 2,500+ youth across 20 stations, 4-tier hierarchy, 12 station leads & 50–80 concurrent volunteers; removed inaccurate 5,500 attendee count)
 - [ ] Missing materials / Open questions: None required!
 
 ---
