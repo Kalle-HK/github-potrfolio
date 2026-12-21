@@ -57,7 +57,7 @@
             <span class="stat-label">Engineering Projects &amp; Highlights</span>
           </div>
           <div class="stat-item">
-            <span class="stat-value">7</span>
+            <span class="stat-value">6</span>
             <span class="stat-label">Flagship Engineering Builds</span>
           </div>
           <div class="stat-item">
@@ -84,27 +84,27 @@
         </div>
 
         <div class="card-grid">
-          <article class="project-card" data-category="gamedev" data-tier="flagship">
-            <a class="card-thumb" href="./projects/river-rush.html">
-              <img src="./assets/media/river-rush/river-rush-rapids-preview.gif" alt="River Rush modular raft navigating procedural rapids" loading="lazy">
+          <article class="project-card" data-category="robotics" data-tier="flagship">
+            <a class="card-thumb" href="./projects/minseg-balancing-robot.html">
+              <img src="./assets/media/minseg-balancing-robot/minseg-full-observer-preview.gif" alt="MinSeg self-balancing robot untethered hardware run" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-meta">
                 <span class="badge badge--flagship">Flagship</span>
-                <span class="badge badge--gamedev">Game Dev &amp; Unity</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
               </div>
-              <h3 class="card-title"><a href="./projects/river-rush.html">River Rush (2D Indie Game)</a></h3>
-              <p class="card-summary">Solo-developed 2D pixel-art Unity 6.3 LTS game featuring modular raft building, keel/rudder hydrodynamics, multithreaded river chunks, 227 items, 51 recipes, F1 debug CLI, and 75% save-file optimization.</p>
-              <div class="card-metric">48,601 LOC C# · 312 files · 95 asmdefs · 1,200 KB → 300 KB</div>
+              <h3 class="card-title"><a href="./projects/minseg-balancing-robot.html">Self-Balancing Robot (MinSeg) — Digital &amp; Optimal Control</a></h3>
+              <p class="card-summary">Pole placement, Luenberger observer, and discrete-time LQR + custom embedded Kalman Filter (LQE) deployed at 70 Hz on an Arduino Mega 2560 for 38–45+ second untethered balancing runs.</p>
+              <div class="card-metric">45+ s Observer / 38 s LQR+Kalman · 44–72 Hz mapped bounds</div>
               <ul class="tag-list">
-                <li class="tag">C#</li>
-                <li class="tag">Unity 6.3 LTS</li>
-                <li class="tag">Burst/Jobs</li>
-                <li class="tag">2D Hydrodynamics</li>
+                <li class="tag">LQR &amp; Kalman (LQE)</li>
+                <li class="tag">Luenberger Observer</li>
+                <li class="tag">MATLAB / Simulink</li>
+                <li class="tag">Arduino Mega</li>
               </ul>
               <div class="card-footer">
-                <a class="card-link" href="./projects/river-rush.html">Open Case Study →</a>
-                <span class="stat-label">Personal</span>
+                <a class="card-link" href="./projects/minseg-balancing-robot.html">Open Case Study →</a>
+                <span class="stat-label">Course</span>
               </div>
             </div>
           </article>
@@ -160,25 +160,25 @@
           </article>
 
           <article class="project-card" data-category="robotics" data-tier="flagship">
-            <a class="card-thumb" href="./projects/minseg-balancing-robot.html">
-              <img src="./assets/media/minseg-balancing-robot/minseg-full-observer-preview.gif" alt="MinSeg self-balancing robot untethered hardware run" loading="lazy">
+            <a class="card-thumb" href="./projects/autonomous-robot-ekf-localization.html">
+              <img src="./assets/media/autonomous-robot-ekf-localization/task7-ekf-nominal.png" alt="TurtleBot 4 Lite EKF vs Dead Reckoning trajectory plot" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-meta">
                 <span class="badge badge--flagship">Flagship</span>
                 <span class="badge badge--robotics">Robotics &amp; Control</span>
               </div>
-              <h3 class="card-title"><a href="./projects/minseg-balancing-robot.html">Self-Balancing Robot (MinSeg) — Digital &amp; Optimal Control</a></h3>
-              <p class="card-summary">Pole placement, Luenberger observer, and discrete-time LQR + custom embedded Kalman Filter (LQE) deployed at 70 Hz on an Arduino Mega 2560 for 38–45+ second untethered balancing runs.</p>
-              <div class="card-metric">45+ s Observer / 38 s LQR+Kalman · 44–72 Hz mapped bounds</div>
+              <h3 class="card-title"><a href="./projects/autonomous-robot-ekf-localization.html">Autonomous Robot Sensor Fusion &amp; EKF Localization</a></h3>
+              <p class="card-summary">End-to-end LiDAR-free localization on a TurtleBot 4 Lite calibrating IMU, encoders, and RGB camera from scratch and fusing 9,566 AprilTag observations via a NumPy EKF with exact analytical Jacobians.</p>
+              <div class="card-metric">1.35 / 2.49 cm vs. LiDAR · 9,566 tags · 1.41 m error recovery</div>
               <ul class="tag-list">
-                <li class="tag">LQR &amp; Kalman (LQE)</li>
-                <li class="tag">Luenberger Observer</li>
-                <li class="tag">MATLAB / Simulink</li>
-                <li class="tag">Arduino Mega</li>
+                <li class="tag">EKF</li>
+                <li class="tag">Gauss-Newton</li>
+                <li class="tag">AprilTags</li>
+                <li class="tag">TurtleBot 4 Lite</li>
               </ul>
               <div class="card-footer">
-                <a class="card-link" href="./projects/minseg-balancing-robot.html">Open Case Study →</a>
+                <a class="card-link" href="./projects/autonomous-robot-ekf-localization.html">Open Case Study →</a>
                 <span class="stat-label">Course</span>
               </div>
             </div>
@@ -209,52 +209,27 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="ai" data-tier="flagship">
-            <a class="card-thumb" href="./projects/job-search-automation-pipeline.html">
-              <img src="./assets/media/job-scout/gmail-digest-output.png" alt="Job Scout automated Gmail digest output" loading="lazy">
+          <article class="project-card" data-category="gamedev" data-tier="flagship">
+            <a class="card-thumb" href="./projects/river-rush.html">
+              <img src="./assets/media/river-rush/river-rush-rapids-preview.gif" alt="River Rush modular raft navigating procedural rapids" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-meta">
                 <span class="badge badge--flagship">Flagship</span>
-                <span class="badge badge--ai">AI &amp; Automation</span>
+                <span class="badge badge--gamedev">Game Dev &amp; Unity</span>
               </div>
-              <h3 class="card-title"><a href="./projects/job-search-automation-pipeline.html">Job Scout — Automated AI Job Discovery &amp; Application Pipeline</a></h3>
-              <p class="card-summary">Serverless Google Apps Script + Gemini API pipeline searching bilingual EN/FI openings, deduplicating in Docs/Sheets, logging run telemetry, and drafting cover letters via Web App links.</p>
-              <div class="card-metric">11–17 verified roles/run · 7.2–7.5/10 avg fit · 0 false pos.</div>
+              <h3 class="card-title"><a href="./projects/river-rush.html">River Rush (2D Indie Game)</a></h3>
+              <p class="card-summary">Solo-developed 2D pixel-art Unity 6.3 LTS game featuring modular raft building, keel/rudder hydrodynamics, multithreaded river chunks, 227 items, 51 recipes, F1 debug CLI, and 75% save-file optimization.</p>
+              <div class="card-metric">48,601 LOC C# · 312 files · 95 asmdefs · 1,200 KB → 300 KB</div>
               <ul class="tag-list">
-                <li class="tag">Google Apps Script</li>
-                <li class="tag">Gemini API</li>
-                <li class="tag">Python (google-genai)</li>
-                <li class="tag">Web App</li>
+                <li class="tag">C#</li>
+                <li class="tag">Unity 6.3 LTS</li>
+                <li class="tag">Burst/Jobs</li>
+                <li class="tag">2D Hydrodynamics</li>
               </ul>
               <div class="card-footer">
-                <a class="card-link" href="./projects/job-search-automation-pipeline.html">Open Case Study →</a>
+                <a class="card-link" href="./projects/river-rush.html">Open Case Study →</a>
                 <span class="stat-label">Personal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="software" data-tier="flagship">
-            <a class="card-thumb" href="./projects/fullstack-course-qa-webapp.html">
-              <img src="./assets/media/fullstack-course-qa-webapp/ui-course-questions-upvotes.png" alt="Full-Stack Course and Q&A Web App live questions and upvote interface" loading="lazy">
-            </a>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="badge badge--flagship">Flagship</span>
-                <span class="badge badge--software">Software &amp; DB</span>
-              </div>
-              <h3 class="card-title"><a href="./projects/fullstack-course-qa-webapp.html">Full-Stack Course &amp; Q&amp;A Web App</a></h3>
-              <p class="card-summary">5-service Docker Compose Q&amp;A app with nested course/question threads, upvoting, and HTTP-only JWT cookie auth — built with Svelte 5, SvelteKit, Deno + Hono, Zod, PostgreSQL 17, Flyway 10, and Playwright.</p>
-              <div class="card-metric">5 Docker services · 13 REST endpoints · Postgres 17 + Flyway V1–V4</div>
-              <ul class="tag-list">
-                <li class="tag">Svelte 5</li>
-                <li class="tag">Deno / Hono</li>
-                <li class="tag">PostgreSQL 17</li>
-                <li class="tag">Flyway &amp; Docker</li>
-              </ul>
-              <div class="card-footer">
-                <a class="card-link" href="./projects/fullstack-course-qa-webapp.html">Open Case Study →</a>
-                <span class="stat-label">Course</span>
               </div>
             </div>
           </article>
@@ -273,10 +248,10 @@
         </div>
 
         <div class="filter-bar" data-filter-bar data-filter-target="supporting-grid">
-          <button class="filter-btn is-active" type="button" data-filter="all">All (12)</button>
-          <button class="filter-btn" type="button" data-filter="robotics">Robotics &amp; Control (6)</button>
-          <button class="filter-btn" type="button" data-filter="software">Software, Systems &amp; DB (2)</button>
-          <button class="filter-btn" type="button" data-filter="ai">AI &amp; ML (2)</button>
+          <button class="filter-btn is-active" type="button" data-filter="all">All (13)</button>
+          <button class="filter-btn" type="button" data-filter="robotics">Robotics &amp; Control (5)</button>
+          <button class="filter-btn" type="button" data-filter="software">Software, Systems &amp; DB (3)</button>
+          <button class="filter-btn" type="button" data-filter="ai">AI &amp; ML (3)</button>
           <button class="filter-btn" type="button" data-filter="gamedev">Unity Prototypes (1)</button>
           <button class="filter-btn" type="button" data-filter="scouting">Workspace Automation (1)</button>
         </div>
@@ -307,27 +282,27 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="robotics" data-tier="supporting">
-            <a class="card-thumb" href="./projects/autonomous-robot-ekf-localization.html">
-              <img src="./assets/media/autonomous-robot-ekf-localization/task7-ekf-nominal.png" alt="TurtleBot 4 Lite EKF vs Dead Reckoning trajectory plot" loading="lazy">
+          <article class="project-card" data-category="ai" data-tier="supporting">
+            <a class="card-thumb" href="./projects/job-search-automation-pipeline.html">
+              <img src="./assets/media/job-scout/gmail-digest-output.png" alt="Job Scout automated Gmail digest output" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-meta">
                 <span class="badge badge--supporting">Supporting</span>
-                <span class="badge badge--robotics">Robotics &amp; Control</span>
+                <span class="badge badge--ai">AI &amp; Automation</span>
               </div>
-              <h3 class="card-title"><a href="./projects/autonomous-robot-ekf-localization.html">Autonomous Robot Sensor Fusion &amp; EKF Localization</a></h3>
-              <p class="card-summary">End-to-end LiDAR-free localization on a TurtleBot 4 Lite calibrating IMU, encoders, and RGB camera from scratch and fusing 9,566 AprilTag observations via a NumPy EKF with exact analytical Jacobians.</p>
-              <div class="card-metric">1.35 / 2.49 cm vs. LiDAR · 9,566 tags · 1.41 m error recovery</div>
+              <h3 class="card-title"><a href="./projects/job-search-automation-pipeline.html">Job Scout — Automated AI Job Discovery Pipeline</a></h3>
+              <p class="card-summary">Serverless Google Apps Script + Gemini API pipeline searching bilingual EN/FI openings, verifying live URLs, deduplicating in Docs/Sheets, scoring fit, and logging run telemetry.</p>
+              <div class="card-metric">11–17 verified roles/run · 7.2–7.5/10 avg fit · 0 false pos.</div>
               <ul class="tag-list">
-                <li class="tag">EKF</li>
-                <li class="tag">Gauss-Newton</li>
-                <li class="tag">AprilTags</li>
-                <li class="tag">TurtleBot 4 Lite</li>
+                <li class="tag">Google Apps Script</li>
+                <li class="tag">Gemini API</li>
+                <li class="tag">Python (google-genai)</li>
+                <li class="tag">URL Verification</li>
               </ul>
               <div class="card-footer">
-                <a class="card-link" href="./projects/autonomous-robot-ekf-localization.html">Open Case Study →</a>
-                <span class="stat-label">Course</span>
+                <a class="card-link" href="./projects/job-search-automation-pipeline.html">Open Case Study →</a>
+                <span class="stat-label">Personal</span>
               </div>
             </div>
           </article>
@@ -357,26 +332,52 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="robotics" data-tier="supporting">
-            <a class="card-thumb" href="./projects/bsc-thesis-object-search.html">
-              <img src="./assets/media/bsc-thesis-object-search/thesis-cover-title.png" alt="Aalto University B.Sc. Thesis title cover: Object search in cluttered and constrained spaces" loading="lazy">
+          <article class="project-card" data-category="software" data-tier="supporting">
+            <a class="card-thumb" href="./projects/cpp-city-traffic-sim.html">
+              <img src="./assets/media/cpp-city-traffic-sim/junction-queue-analysis.png" alt="C++ City Traffic Simulation 7-day junction congestion chart" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-meta">
                 <span class="badge badge--supporting">Supporting</span>
-                <span class="badge badge--robotics">Robotics &amp; Control</span>
+                <span class="badge badge--software">Software &amp; DB</span>
               </div>
-              <h3 class="card-title"><a href="./projects/bsc-thesis-object-search.html">B.Sc. Thesis: Object Search in Cluttered &amp; Constrained Spaces</a></h3>
-              <p class="card-summary">35-page Aalto University comparative literature review synthesizing 20 peer-reviewed studies (2014–2025) across probabilistic, model-based, semantic, and RL robotic mechanical search.</p>
-              <div class="card-metric">35 pages · 20 studies · 4-pillar taxonomy &amp; benchmark</div>
+              <h3 class="card-title"><a href="./projects/cpp-city-traffic-sim.html">C++ City Traffic Simulation</a></h3>
+              <p class="card-summary">Team-built C++17 urban traffic simulator with JSON-configured maps (Digiroad-extensible), A* road-graph routing, Gaussian daily schedules, templated CSV analytics, decoupled SFML 2D GUI, and CTest suites.</p>
+              <div class="card-metric">~2,975 LOC C++17 (34 files) · A* routing · Analyze&lt;T&gt; CSV · SFML</div>
               <ul class="tag-list">
-                <li class="tag">Mechanical Search</li>
-                <li class="tag">POMDP / MPC</li>
-                <li class="tag">LLMs &amp; Deep RL</li>
+                <li class="tag">C++17</li>
+                <li class="tag">A* Routing</li>
+                <li class="tag">SFML</li>
+                <li class="tag">CMake / CTest</li>
               </ul>
               <div class="card-footer">
-                <a class="card-link" href="./projects/bsc-thesis-object-search.html">Read Summary →</a>
-                <span class="stat-label">Thesis</span>
+                <a class="card-link" href="./projects/cpp-city-traffic-sim.html">Open Case Study →</a>
+                <span class="stat-label">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="software" data-tier="supporting">
+            <a class="card-thumb" href="./projects/fullstack-course-qa-webapp.html">
+              <img src="./assets/media/fullstack-course-qa-webapp/ui-course-questions-upvotes.png" alt="Full-Stack Course and Q&A Web App live questions and upvote interface" loading="lazy">
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting</span>
+                <span class="badge badge--software">Software &amp; DB</span>
+              </div>
+              <h3 class="card-title"><a href="./projects/fullstack-course-qa-webapp.html">Full-Stack Course &amp; Q&amp;A Web App</a></h3>
+              <p class="card-summary">5-service Docker Compose Q&amp;A app with nested course/question threads, upvoting, and HTTP-only JWT cookie auth — built with Svelte 5, SvelteKit, Deno + Hono, Zod, PostgreSQL 17, Flyway 10, and Playwright.</p>
+              <div class="card-metric">5 Docker services · 13 REST endpoints · Postgres 17 + Flyway V1–V4</div>
+              <ul class="tag-list">
+                <li class="tag">Svelte 5</li>
+                <li class="tag">Deno / Hono</li>
+                <li class="tag">PostgreSQL 17</li>
+                <li class="tag">Flyway &amp; Docker</li>
+              </ul>
+              <div class="card-footer">
+                <a class="card-link" href="./projects/fullstack-course-qa-webapp.html">Open Case Study →</a>
+                <span class="stat-label">Course</span>
               </div>
             </div>
           </article>
@@ -406,6 +407,30 @@
             </div>
           </article>
 
+          <article class="project-card" data-category="robotics" data-tier="supporting">
+            <a class="card-thumb" href="./projects/bsc-thesis-object-search.html">
+              <img src="./assets/media/bsc-thesis-object-search/thesis-cover-title.png" alt="Aalto University B.Sc. Thesis title cover: Object search in cluttered and constrained spaces" loading="lazy">
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
+              </div>
+              <h3 class="card-title"><a href="./projects/bsc-thesis-object-search.html">B.Sc. Thesis: Object Search in Cluttered &amp; Constrained Spaces</a></h3>
+              <p class="card-summary">35-page Aalto University comparative literature review synthesizing 20 peer-reviewed studies (2014–2025) across probabilistic, model-based, semantic, and RL robotic mechanical search.</p>
+              <div class="card-metric">35 pages · 20 studies · 4-pillar taxonomy &amp; benchmark</div>
+              <ul class="tag-list">
+                <li class="tag">Mechanical Search</li>
+                <li class="tag">POMDP / MPC</li>
+                <li class="tag">LLMs &amp; Deep RL</li>
+              </ul>
+              <div class="card-footer">
+                <a class="card-link" href="./projects/bsc-thesis-object-search.html">Read Summary →</a>
+                <span class="stat-label">Thesis</span>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card" data-category="ai" data-tier="supporting">
             <a class="card-thumb" href="./projects/hourly-junction-traffic-ml.html">
               <img src="./assets/media/hourly-junction-traffic-ml/hourly-predictions-fig6.jpg" alt="Hourly junction vehicle prediction plot" loading="lazy">
@@ -431,27 +456,26 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="ai" data-tier="supporting">
-            <a class="card-thumb" href="./projects/handwriting-recognition-cnn.html">
-              <img src="./assets/media/handwriting-recognition-cnn/prediction-grid.png" alt="Handwriting Recognition CNN sample prediction grid" loading="lazy">
+          <article class="project-card" data-category="scouting" data-tier="bundle">
+            <a class="card-thumb" href="./projects/google-workspace-automation.html">
+              <img src="./assets/media/google-workspace-automation/meeting-reminder-gmail.png" alt="Google Workspace Automation live Gmail output" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-meta">
-                <span class="badge badge--supporting">Supporting</span>
-                <span class="badge badge--ai">AI &amp; ML</span>
+                <span class="badge badge--bundle">Bundle · 3 Pipelines</span>
+                <span class="badge badge--scouting">Scouting Tech</span>
               </div>
-              <h3 class="card-title"><a href="./projects/handwriting-recognition-cnn.html">Handwriting Recognition CNN</a></h3>
-              <p class="card-summary">Convolutional Neural Network built in PyTorch and trained on a self-collected handwriting dataset, reaching ~85% accuracy through systematic regularization and evaluation.</p>
-              <div class="card-metric">~85% accuracy on custom self-collected handwriting dataset</div>
+              <h3 class="card-title"><a href="./projects/google-workspace-automation.html">Google Workspace Automation</a></h3>
+              <p class="card-summary">Three production Google Apps Script pipelines for Toimen Pojat: Drive-to-Website Newsletter Sync, Calendar-driven Meeting Reminder (<code>JH x/26</code>), and two-phase Event Lifecycle &amp; Attendance Automation (40+ events/yr).</p>
+              <div class="card-metric">3 serverless pipelines · 40+ events/yr · 30+ automated emails</div>
               <ul class="tag-list">
-                <li class="tag">PyTorch</li>
-                <li class="tag">Computer Vision</li>
-                <li class="tag">CNNs</li>
-                <li class="tag">Regularization</li>
+                <li class="tag">Google Apps Script</li>
+                <li class="tag">Calendar / Drive / Docs</li>
+                <li class="tag">Sheets / Mail APIs</li>
               </ul>
               <div class="card-footer">
-                <a class="card-link" href="./projects/handwriting-recognition-cnn.html">Open Case Study →</a>
-                <span class="stat-label">Personal / Course</span>
+                <a class="card-link" href="./projects/google-workspace-automation.html">Explore 3 Pipelines →</a>
+                <span class="stat-label">Scouting Ops</span>
               </div>
             </div>
           </article>
@@ -481,50 +505,48 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="scouting" data-tier="bundle">
-            <a class="card-thumb" href="./projects/google-workspace-automation.html">
-              <img src="./assets/media/google-workspace-automation/meeting-reminder-gmail.png" alt="Google Workspace Automation live Gmail output" loading="lazy">
-            </a>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="badge badge--bundle">Bundle · 3 Pipelines</span>
-                <span class="badge badge--scouting">Scouting Tech</span>
-              </div>
-              <h3 class="card-title"><a href="./projects/google-workspace-automation.html">Google Workspace Automation</a></h3>
-              <p class="card-summary">Three production Google Apps Script pipelines for Toimen Pojat: Drive-to-Website Newsletter Sync, Calendar-driven Meeting Reminder (<code>JH x/26</code>), and two-phase Event Lifecycle &amp; Attendance Automation (40+ events/yr).</p>
-              <div class="card-metric">3 serverless pipelines · 40+ events/yr · 30+ automated emails</div>
-              <ul class="tag-list">
-                <li class="tag">Google Apps Script</li>
-                <li class="tag">Calendar / Drive / Docs</li>
-                <li class="tag">Sheets / Mail APIs</li>
-              </ul>
-              <div class="card-footer">
-                <a class="card-link" href="./projects/google-workspace-automation.html">Explore 3 Pipelines →</a>
-                <span class="stat-label">Scouting Ops</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="software" data-tier="supporting">
-            <a class="card-thumb" href="./projects/cpp-city-traffic-sim.html">
-              <img src="./assets/media/cpp-city-traffic-sim/junction-queue-analysis.png" alt="C++ City Traffic Simulation 7-day junction congestion chart" loading="lazy">
+          <article class="project-card" data-category="ai" data-tier="supporting">
+            <a class="card-thumb" href="./projects/handwriting-recognition-cnn.html">
+              <img src="./assets/media/handwriting-recognition-cnn/prediction-grid.png" alt="Handwriting Recognition CNN sample prediction grid" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-meta">
                 <span class="badge badge--supporting">Supporting</span>
-                <span class="badge badge--software">Software &amp; DB</span>
+                <span class="badge badge--ai">AI &amp; ML</span>
               </div>
-              <h3 class="card-title"><a href="./projects/cpp-city-traffic-sim.html">C++ City Traffic Simulation</a></h3>
-              <p class="card-summary">Team-built C++17 urban traffic simulator with JSON-configured maps (Digiroad-extensible), A* road-graph routing, Gaussian daily schedules, templated CSV analytics, decoupled SFML 2D GUI, and CTest suites.</p>
-              <div class="card-metric">~2,975 LOC C++17 (34 files) · A* routing · Analyze&lt;T&gt; CSV · SFML</div>
+              <h3 class="card-title"><a href="./projects/handwriting-recognition-cnn.html">Handwriting Recognition CNN</a></h3>
+              <p class="card-summary">Convolutional Neural Network built in PyTorch and trained on a self-collected handwriting dataset, reaching ~85% accuracy through systematic regularization and evaluation.</p>
+              <div class="card-metric">~85% accuracy on custom self-collected handwriting dataset</div>
               <ul class="tag-list">
-                <li class="tag">C++17</li>
-                <li class="tag">A* Routing</li>
-                <li class="tag">SFML</li>
-                <li class="tag">CMake / CTest</li>
+                <li class="tag">PyTorch</li>
+                <li class="tag">Computer Vision</li>
+                <li class="tag">CNNs</li>
+                <li class="tag">Regularization</li>
               </ul>
               <div class="card-footer">
-                <a class="card-link" href="./projects/cpp-city-traffic-sim.html">Open Case Study →</a>
+                <a class="card-link" href="./projects/handwriting-recognition-cnn.html">Open Case Study →</a>
+                <span class="stat-label">Personal / Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="robotics" data-tier="supporting">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge--supporting">Supporting</span>
+                <span class="badge badge--robotics">Robotics &amp; Control</span>
+              </div>
+              <h3 class="card-title"><a href="./projects/control-estimation-sysid-labs.html">Control, Estimation &amp; System ID Labs</a></h3>
+              <p class="card-summary">Master's implementations covering MPC/QP optimal control, Lyapunov stability, ARX, and SINDy (with the dedicated TurtleBot EKF project broken out into its own showcase).</p>
+              <div class="card-metric">Graduate-level optimal control &amp; system identification</div>
+              <ul class="tag-list">
+                <li class="tag">MPC/QP</li>
+                <li class="tag">Lyapunov</li>
+                <li class="tag">ARX &amp; SINDy</li>
+                <li class="tag">MATLAB / Python</li>
+              </ul>
+              <div class="card-footer">
+                <a class="card-link" href="./projects/control-estimation-sysid-labs.html">Open Case Study →</a>
                 <span class="stat-label">Course</span>
               </div>
             </div>
@@ -547,28 +569,6 @@
               </ul>
               <div class="card-footer">
                 <a class="card-link" href="./projects/industrial-hot-water-tank-plc.html">Open Case Study →</a>
-                <span class="stat-label">Course</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="robotics" data-tier="supporting">
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="badge badge--supporting">Supporting</span>
-                <span class="badge badge--robotics">Robotics &amp; Control</span>
-              </div>
-              <h3 class="card-title"><a href="./projects/control-estimation-sysid-labs.html">Control, Estimation &amp; System ID Labs</a></h3>
-              <p class="card-summary">Master's implementations covering MPC/QP optimal control, Lyapunov stability, ARX, and SINDy (with the dedicated TurtleBot EKF project broken out into its own showcase).</p>
-              <div class="card-metric">Graduate-level optimal control &amp; system identification</div>
-              <ul class="tag-list">
-                <li class="tag">MPC/QP</li>
-                <li class="tag">Lyapunov</li>
-                <li class="tag">ARX &amp; SINDy</li>
-                <li class="tag">MATLAB / Python</li>
-              </ul>
-              <div class="card-footer">
-                <a class="card-link" href="./projects/control-estimation-sysid-labs.html">Open Case Study →</a>
                 <span class="stat-label">Course</span>
               </div>
             </div>

@@ -22,23 +22,25 @@ Static portfolio showcasing engineering projects across robotics, control system
 │   └── media/<project-slug>/                   # Project demos, plots, schematics, and screenshots
 └── projects/
     ├── index.html                              # Filterable catalog of all 19 project pages
-    ├── river-rush.html
+    │   # Flagship Projects (6)
+    ├── minseg-balancing-robot.html
     ├── llm-soft-plc-robotic-arm.html
     ├── piirtobotti.html
-    ├── minseg-balancing-robot.html
-    ├── parallel-computing-cpp-cuda.html
-    ├── job-search-automation-pipeline.html
-    ├── fullstack-course-qa-webapp.html
-    ├── robotic-assembly-welding-cell.html
     ├── autonomous-robot-ekf-localization.html
+    ├── parallel-computing-cpp-cuda.html
+    ├── river-rush.html
+    │   # Supporting & Bundled Projects (13)
+    ├── robotic-assembly-welding-cell.html
+    ├── job-search-automation-pipeline.html
     ├── decentralized-elevator-iec61499.html
-    ├── bsc-thesis-object-search.html
-    ├── hsl-transit-database.html
-    ├── hourly-junction-traffic-ml.html
-    ├── handwriting-recognition-cnn.html
     ├── cpp-city-traffic-sim.html
-    ├── industrial-hot-water-tank-plc.html
-    ├── control-estimation-sysid-labs.html
+    ├── fullstack-course-qa-webapp.html
+    ├── hsl-transit-database.html
+    ├── bsc-thesis-object-search.html
+    ├── hourly-junction-traffic-ml.html
+    ├── google-workspace-automation.html
     ├── unity-systems-prototypes.html
-    └── google-workspace-automation.html
+    ├── handwriting-recognition-cnn.html
+    ├── control-estimation-sysid-labs.html
+    └── industrial-hot-water-tank-plc.html
 ```
